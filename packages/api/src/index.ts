@@ -3,7 +3,7 @@ import { app } from './app.ts'
 
 const fastify = app({
   logger: {
-    level: 'info',
+    level: env.LOG_LEVEL,
     transport: {
       target: 'pino-pretty',
     },
