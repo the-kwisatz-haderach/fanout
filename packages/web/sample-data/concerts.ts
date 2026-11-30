@@ -1,4 +1,10 @@
-import { addDays, type Concert, type IsoDate, type TicketState } from "@fanout/shared";
+import {
+  addDays,
+  startOfDay,
+  type Concert,
+  type IsoDatetime,
+  type TicketState,
+} from "@fanout/shared";
 import {
   DEFAULT_CITY_ID,
   SAMPLE_BAND_SPECS,
@@ -10,15 +16,16 @@ import {
 const TOUR_WINDOW_DAYS = 180;
 
 /**
- * Every sample concert, dated relative to `today` so the data never
- * goes stale. Deterministic: the same `today` always gives the same concerts, and
- * concert ids don't depend on `today`.
+ * Every sample concert, dated relative to `now` so the data never
+ * goes stale. Deterministic: the same day always gives the same concerts, and
+ * concert ids don't depend on `now`.
  */
-export function sampleConcerts(today: IsoDate): Concert[] {
-  return SAMPLE_BAND_SPECS.flatMap((spec) => tour(spec, today));
+export function sampleConcerts(now: IsoDatetime): Concert[] {
+  const firstDay = startOfDay(now);
+  return SAMPLE_BAND_SPECS.flatMap((spec) => tour(spec, firstDay));
 }
 
-function tour(spec: SampleBandSpec, today: IsoDate): Concert[] {
+function tour(spec: SampleBandSpec, firstDay: IsoDatetime): Concert[] {
   const random = seededRandom(spec.band.id);
   const venues = spec.skipsDefaultCity
     ? SAMPLE_VENUES.filter((v) => v.city.id !== DEFAULT_CITY_ID)
@@ -36,7 +43,7 @@ function tour(spec: SampleBandSpec, today: IsoDate): Concert[] {
       id: `${spec.band.id}-${index + 1}`,
       band: spec.band,
       venue,
-      date: addDays(today, offset),
+      startsAt: addDays(firstDay, offset),
       tickets: ticketState(random),
       fans: { going, sharesYourBands: Math.floor(going * random() * 0.6) },
     };

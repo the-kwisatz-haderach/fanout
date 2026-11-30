@@ -15,3 +15,4 @@ catalog:
   'typescript-eslint': '^8.72.1'
   '@fanout/eslint-config': 'workspace:*'
   'eslint-plugin-n': '^18.5.0'
+  'zod': '^4.6.7'

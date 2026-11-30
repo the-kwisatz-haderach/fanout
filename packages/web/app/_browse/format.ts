@@ -1,8 +1,14 @@
-import { plural, type DateSpan, type IsoDate, type TourSummary } from "@fanout/shared";
+import {
+  isSameDay,
+  plural,
+  type DateSpan,
+  type IsoDatetime,
+  type TourSummary,
+} from "@fanout/shared";
 
 /*
- * Presentation-only formatting of browse results. Dates are calendar dates
- * (`IsoDate`), formatted in UTC so server and browser agree on the day.
+ * Presentation-only formatting of browse results. Dates are formatted in UTC so
+ * server and browser agree on the day.
  */
 
 const weekdayDay = new Intl.DateTimeFormat("en-GB", {
@@ -24,17 +30,15 @@ const full = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
-const utc = (isoDate: IsoDate) => new Date(`${isoDate}T00:00:00Z`);
-
 /** Short parts for a date row, e.g. `{ day: "Fri 4", month: "Dec" }`. */
-export function dateParts(isoDate: IsoDate): { day: string; month: string } {
-  const date = utc(isoDate);
+export function dateParts(datetime: IsoDatetime): { day: string; month: string } {
+  const date = new Date(datetime);
   return { day: weekdayDay.format(date), month: month.format(date) };
 }
 
 /** Unambiguous date for screen readers and `<time>` titles. */
-export function fullDate(isoDate: IsoDate): string {
-  return full.format(utc(isoDate));
+export function fullDate(datetime: IsoDatetime): string {
+  return full.format(new Date(datetime));
 }
 
 /** e.g. "12 dates · 7 cities · 3 Dec – 14 Apr". */
@@ -46,14 +50,14 @@ export function tourSummaryLine({ dateCount, cityCount, span }: TourSummary): st
 
 /** e.g. "28 Nov – 15 Dec", or "28 Nov" for a single day. */
 export function dateSpanLabel(span: DateSpan): string {
-  const first = dayMonth.format(utc(span.firstDate));
-  return span.firstDate === span.lastDate
+  const first = dayMonth.format(new Date(span.first));
+  return isSameDay(span.first, span.last)
     ? first
-    : `${first} – ${dayMonth.format(utc(span.lastDate))}`;
+    : `${first} – ${dayMonth.format(new Date(span.last))}`;
 }
 
 /** Day heading for by-date results, e.g. "Fri 4 Dec". */
-export function dayHeading(isoDate: IsoDate): string {
-  const { day, month } = dateParts(isoDate);
+export function dayHeading(datetime: IsoDatetime): string {
+  const { day, month } = dateParts(datetime);
   return `${day} ${month}`;
 }

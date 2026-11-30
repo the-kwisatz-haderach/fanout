@@ -1,26 +1,40 @@
-/**
- * A calendar date as `YYYY-MM-DD`, with no time or zone. Sorts and compares as a
- * string, so `<`, `>` and `.sort()` order dates correctly.
- */
-export type IsoDate = string
+import * as z from 'zod'
 
-/** An inclusive range of calendar dates. */
+export const IsoDatetime = z.iso.datetime()
+export type IsoDatetime = z.infer<typeof IsoDatetime>
+
+const DAY_MS = 24 * 60 * 60 * 1000
+
 export interface DateSpan {
-  firstDate: IsoDate
-  lastDate: IsoDate
+  first: IsoDatetime
+  last: IsoDatetime
 }
 
-/** The earliest and latest of some dates, in any order; `null` when there are none. */
-export function dateSpan(dates: Iterable<IsoDate>): DateSpan | null {
-  const sorted = [...dates].sort()
-  const firstDate = sorted[0]
-  const lastDate = sorted.at(-1)
-  return firstDate !== undefined && lastDate !== undefined ? { firstDate, lastDate } : null
+// Calendar days are taken in UTC so server and browser agree on the day.
+export function startOfDay(datetime: IsoDatetime): IsoDatetime {
+  const date = new Date(datetime)
+  date.setUTCHours(0, 0, 0, 0)
+  return date.toISOString()
 }
 
-/** The date `days` later (or earlier, when negative), counted in UTC. */
-export function addDays(date: IsoDate, days: number): IsoDate {
-  const utc = new Date(`${date}T00:00:00Z`)
-  utc.setUTCDate(utc.getUTCDate() + days)
-  return utc.toISOString().slice(0, 10)
+export function isSameDay(a: IsoDatetime, b: IsoDatetime): boolean {
+  return startOfDay(a) === startOfDay(b)
+}
+
+export function addDays(datetime: IsoDatetime, days: number): IsoDatetime {
+  return new Date(Date.parse(datetime) + days * DAY_MS).toISOString()
+}
+
+// Compares instants, not strings: equal instants can be written with or without milliseconds.
+export function compareDatetimes(a: IsoDatetime, b: IsoDatetime): number {
+  return Date.parse(a) - Date.parse(b)
+}
+
+export function dateSpan(dates: Iterable<IsoDatetime>): DateSpan | null {
+  const sorted = [...dates].sort(compareDatetimes)
+  const first = sorted[0]
+  const last = sorted.at(-1)
+  return first !== undefined && last !== undefined
+    ? { first, last }
+    : null
 }

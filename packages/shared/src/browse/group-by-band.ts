@@ -31,7 +31,7 @@ export function groupByBand(
     const summary: TourSummary = {
       dateCount: dates.length,
       cityCount: new Set(bandConcerts.map((concert) => concert.venue.city.id)).size,
-      span: { firstDate: first.date, lastDate: last.date },
+      span: { first: first.startsAt, last: last.startsAt },
     }
     return [{ band, summary, dates, noDatesNear: hasNoDatesNear(dates, query) }]
   })

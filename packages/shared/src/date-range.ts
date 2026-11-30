@@ -1,3 +1,9 @@
+import * as z from 'zod'
+
+/** Which preset window of upcoming dates is selected. */
+export const DateRangeId = z.enum(['next-30-days', 'next-3-months', 'next-12-months'])
+export type DateRangeId = z.infer<typeof DateRangeId>
+
 /** A preset window of upcoming dates a visitor can browse. */
 export interface DateRange {
   id: DateRangeId
@@ -5,8 +11,6 @@ export interface DateRange {
   /** Length of the window in days, counted from today. */
   days: number
 }
-
-export type DateRangeId = 'next-30-days' | 'next-3-months' | 'next-12-months'
 
 export const DATE_RANGES: readonly DateRange[] = [
   { id: 'next-30-days', label: 'Next 30 days', days: 30 },

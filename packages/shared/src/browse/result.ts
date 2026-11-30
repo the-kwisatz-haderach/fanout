@@ -1,5 +1,5 @@
 import type { Band, Concert } from '../concert.ts'
-import type { DateSpan, IsoDate } from '../iso-date.ts'
+import type { DateSpan, IsoDatetime } from '../iso-date.ts'
 import type { FansTag } from './fans-tag.ts'
 import type { TicketNote } from './ticket-note.ts'
 
@@ -69,7 +69,7 @@ export interface DateGroupedResult {
 
 /** One day heading and its dates, in the by-band result's band order. */
 export interface DayGroup {
-  date: IsoDate
+  dayStart: IsoDatetime
   dates: DateEntry[]
 }
 

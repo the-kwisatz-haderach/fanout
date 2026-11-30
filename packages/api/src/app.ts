@@ -2,12 +2,14 @@ import Fastify, {
   type FastifyInstance,
   type FastifyServerOptions,
 } from 'fastify'
+import { getAllConcerts } from './db/concerts.ts'
 
 export function app(options: FastifyServerOptions): FastifyInstance {
   const fastify = Fastify(options)
 
-  fastify.get('/', function (request, reply) {
-    reply.send({ hello: 'world' })
+  fastify.get('/', async function (request, reply) {
+    const concerts = await getAllConcerts()
+    reply.send({ concerts })
   })
 
   return fastify

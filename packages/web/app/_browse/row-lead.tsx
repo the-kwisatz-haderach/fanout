@@ -24,11 +24,11 @@ export function RowLead({
     );
   }
 
-  const { day, month } = dateParts(concert.date);
+  const { day, month } = dateParts(concert.startsAt);
   return (
     <time
-      dateTime={concert.date}
-      title={fullDate(concert.date)}
+      dateTime={concert.startsAt}
+      title={fullDate(concert.startsAt)}
       className={`font-display text-2xl leading-none font-extrabold whitespace-nowrap uppercase ${className}`}
     >
       {day} {month}

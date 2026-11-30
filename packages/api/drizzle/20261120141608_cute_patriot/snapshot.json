@@ -1,0 +1,38 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "075231e0-58ca-4471-a2ab-9c9e2fdcfbb3",
+  "prevIds": [
+    "a8cb8348-aa72-463a-9b1f-b38ebc0d94ea"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "concerts",
+        "added_at"
+      ],
+      "writes": [
+        "s|colprop|public.concerts.added_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.concerts",
+        "n|sch|public",
+        "n|col|public.concerts.added_at"
+      ],
+      "sqlHash": "b8559bd2479e67ea"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"concerts\",\"added_at\"]",
+      "set": {
+        "default": "now()"
+      }
+    }
+  ]
+}

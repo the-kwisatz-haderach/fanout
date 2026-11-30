@@ -9,7 +9,7 @@ import {
   type BrowseResult,
   type Concert,
   type Genre,
-  type IsoDate,
+  type IsoDatetime,
   type Venue,
 } from "@fanout/shared";
 import { BandColumns } from "./band-columns";
@@ -38,7 +38,7 @@ export function BrowseClient({
   bands,
   genres,
   venues,
-  today,
+  now,
 }: {
   concerts: readonly Concert[];
   bands: readonly Band[];
@@ -46,7 +46,7 @@ export function BrowseClient({
   /** Every venue, to name the one chosen from the top-bar search. */
   venues: readonly Venue[];
   /** From the server, so date ranges count from the same day. */
-  today: IsoDate;
+  now: IsoDatetime;
 }) {
   const {
     query,
@@ -59,7 +59,7 @@ export function BrowseClient({
     setVenueId,
     clearFilters,
   } = useBrowseQueryContext();
-  const result = useMemo(() => browse(concerts, query, { today }), [concerts, query, today]);
+  const result = useMemo(() => browse(concerts, query, { now }), [concerts, query, now]);
   const resultsRef = useRef<HTMLDivElement>(null);
   const inView = useDatesInView(resultsRef, result);
 

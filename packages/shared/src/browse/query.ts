@@ -1,27 +1,31 @@
-import { DEFAULT_DATE_RANGE_ID, type DateRangeId } from '../date-range.ts'
-import type { IsoDate } from '../iso-date.ts'
+import * as z from 'zod'
 
-export type Grouping = 'band' | 'date'
+import { DEFAULT_DATE_RANGE_ID, DateRangeId } from '../date-range.ts'
+import type { IsoDatetime } from '../iso-date.ts'
+
+export const Grouping = z.enum(['band', 'date'])
+export type Grouping = z.infer<typeof Grouping>
 
 /** What the visitor asked to see. `browse()` applies every field. */
-export interface BrowseQuery {
+export const BrowseQuery = z.object({
   /** The visitor's bands, in the order they chose them. One column per known band. */
-  bandIds: string[]
+  bandIds: z.array(z.string()),
   /** Only show bands in any of these genres. Empty means all genres. */
-  genreIds: string[]
+  genreIds: z.array(z.string()),
   /** The visitor's city; dates there are "near you". `null` is any city. */
-  cityId: string | null
-  /** Window of upcoming dates to show, counted from `BrowseContext.today`. */
-  dateRangeId: DateRangeId
+  cityId: z.string().nullable(),
+  /** Window of upcoming dates to show, counted from the day of `BrowseContext.now`. */
+  dateRangeId: DateRangeId,
   /** Hide dates that aren't near you. Ignored when no city is selected. */
-  nearMeOnly: boolean
+  nearMeOnly: z.boolean(),
   /** Keep only dates where a going fan shares your bands. */
-  fansLikeMeOnly: boolean
+  fansLikeMeOnly: z.boolean(),
   /** Columns by band, or day headings by date. */
-  grouping: Grouping
+  grouping: Grouping,
   /** Only show dates at this venue (chosen from the top-bar search). `null` is any venue. */
-  venueId: string | null
-}
+  venueId: z.string().nullable(),
+})
+export type BrowseQuery = z.infer<typeof BrowseQuery>
 
 export const DEFAULT_BROWSE_QUERY: BrowseQuery = {
   bandIds: [],
@@ -36,6 +40,6 @@ export const DEFAULT_BROWSE_QUERY: BrowseQuery = {
 
 /** Facts about the moment of browsing that aren't the visitor's choice. */
 export interface BrowseContext {
-  /** Today's calendar date. Dates before it are past. */
-  today: IsoDate
+  /** Shows on days before this one are past. */
+  now: IsoDatetime
 }

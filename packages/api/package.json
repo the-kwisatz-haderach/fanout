@@ -11,8 +11,11 @@
     "dev": "node --env-file-if-exists=.env.local --watch src/index.ts",
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.json",
-    "db:push": "npx drizzle-kit push",
-    "db:migrate": "npx drizzle-kit migrate"
+    "db:migrate": "npx drizzle-kit migrate",
+    "db:generate": "npx drizzle-kit generate",
+    "db:seed": "node --env-file-if-exists=.env.local src/db/seed.ts",
+    "db:drop": "node --env-file-if-exists=.env.local src/db/drop.ts",
+    "db:reset": "pnpm db:drop && pnpm db:seed"
   },
   "keywords": [],
   "author": "",
@@ -23,7 +26,7 @@
     "drizzle-orm": "1.0.0-rc.5",
     "fastify": "^5.12.8",
     "pg": "^8.23.1",
-    "zod": "^4.6.7"
+    "zod": "catalog:"
   },
   "exports": {
     "./*": {

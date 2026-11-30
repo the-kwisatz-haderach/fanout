@@ -1,8 +1,10 @@
 # fanout
 
-pnpm + Turborepo monorepo. Every package lives under `packages/` and is scoped `@fanout/*`.
+Fanout allows users to browse concerts based on their location, preferred genres and bands. They can connect with other users with similar interestes.
 
 ## Packages
+
+pnpm + Turborepo monorepo. Every package lives under `packages/` and is scoped `@fanout/*`.
 
 - `web`: the frontend.
 - `api`: the backend.
@@ -13,6 +15,7 @@ pnpm + Turborepo monorepo. Every package lives under `packages/` and is scoped `
 
 - Run tasks from the root so Turborepo orchestrates them across packages; root `package.json` lists the tasks.
 - Declare dependency versions shared by more than one package in the `catalog` in `pnpm-workspace.yaml`, and reference them with `catalog:`.
+- Write **self-documenting** code: names and types carry the meaning. Comment only what the code can't say, such as a non-obvious _why_, a workaround or a gotcha.
 
 ## Agent skills
 

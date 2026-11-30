@@ -8,14 +8,14 @@ import { TicketNoteLabel, ticketNoteClass } from "./ticket-note";
 
 /**
  * One tour date: date (or band, when grouped by date), city and, when near you, venue,
- * linking to its concert, with a toggle to mark the show. `data-date` lets the sticky
+ * linking to its concert, with a toggle to mark the show. `data-starts-at` lets the sticky
  * bar track which dates are in view.
  */
 export function DateRow({ entry, lead = "date" }: { entry: DateEntry; lead?: RowLeadKind }) {
   const { concert } = entry;
 
   return (
-    <li data-date={concert.date} className="flex items-start gap-2">
+    <li data-starts-at={concert.startsAt} className="flex items-start gap-2">
       <Link
         href={`/concerts/${concert.id}`}
         prefetch={false}

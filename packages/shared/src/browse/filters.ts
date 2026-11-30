@@ -1,6 +1,6 @@
 import type { Band, Concert } from '../concert.ts'
 import { DATE_RANGES } from '../date-range.ts'
-import { addDays } from '../iso-date.ts'
+import { addDays, compareDatetimes, startOfDay } from '../iso-date.ts'
 import type { BrowseContext, BrowseQuery } from './query.ts'
 
 /** Decides whether one concert is shown for a query. */
@@ -22,10 +22,14 @@ export function isInChosenGenres(band: Band, query: BrowseQuery): boolean {
 
 const isInGenres: ConcertFilter = (concert, query) => isInChosenGenres(concert.band, query)
 
-/** Upcoming dates in the chosen window: from today, for the range's number of days. */
-const isInDateRange: ConcertFilter = (concert, query, { today }) => {
+/** Upcoming dates in the chosen window: from the start of today, for the range's number of days. */
+const isInDateRange: ConcertFilter = (concert, query, { now }) => {
   const range = DATE_RANGES.find((r) => r.id === query.dateRangeId)
-  return concert.date >= today && (range === undefined || concert.date < addDays(today, range.days))
+  const firstDay = startOfDay(now)
+  return (
+    compareDatetimes(concert.startsAt, firstDay) >= 0 &&
+    (range === undefined || compareDatetimes(concert.startsAt, addDays(firstDay, range.days)) < 0)
+  )
 }
 
 /** With "only shows with fans like me" on, dates where a going fan shares your bands. */
