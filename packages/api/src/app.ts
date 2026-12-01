@@ -8,6 +8,8 @@ import {
 } from 'fastify-type-provider-zod'
 
 import type { Database } from './db/index.ts'
+import { createCatalogRepository } from './modules/catalog/repository.ts'
+import { catalogRoutes } from './modules/catalog/routes.ts'
 import { createConcertsRepository } from './modules/concerts/repository.ts'
 import { concertsRoutes } from './modules/concerts/routes.ts'
 
@@ -29,6 +31,7 @@ export function app(
     prefix: '/concerts',
     concerts: createConcertsRepository(db),
   })
+  fastify.register(catalogRoutes, { catalog: createCatalogRepository(db) })
 
   return fastify
 }

@@ -52,3 +52,15 @@ test("choosing an Artist from the top search shows only that Artist", async ({ p
   await expect(artistHeading(page, inesVarga.name)).toBeHidden();
   await expect(popularArtistsHeading(page)).toBeHidden();
 });
+
+test("starts with no City, and offers every City from the api", async ({ page }) => {
+  await openBrowsePage(page);
+
+  const citySelect = page.getByRole("combobox", { name: "Your city" });
+  await expect(citySelect).toHaveValue("");
+  await expect(citySelect.getByRole("option", { name: "Any city" })).toBeAttached();
+  await expect(citySelect.getByRole("option", { name: "Los Angeles" })).toBeAttached();
+  // On phones the filter panel starts collapsed.
+  const nearMe = page.getByRole("checkbox", { name: /Only concerts near me/, includeHidden: true });
+  await expect(nearMe).not.toBeChecked();
+});

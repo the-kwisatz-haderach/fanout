@@ -25,7 +25,16 @@ const GROUPS = [
  * by kind. Choosing an artist adds it (or scrolls to its column if already yours),
  * a genre checks that genre filter, a venue filters to that venue's concerts.
  */
-export function TopSearch({ catalog, className }: { catalog: SearchCatalog; className: string }) {
+export function TopSearch({
+  catalog,
+  className,
+  disabled = false,
+}: {
+  catalog: SearchCatalog;
+  className: string;
+  /** While the catalog is still loading. */
+  disabled?: boolean;
+}) {
   const id = useId();
   const { query, setArtistIds, setGenreIds, setVenueId, setGrouping } = useBrowseQueryContext();
   const [text, setText] = useState("");
@@ -117,6 +126,7 @@ export function TopSearch({ catalog, className }: { catalog: SearchCatalog; clas
         onBlur={() => setOpen(false)}
         onFocus={() => setOpen(true)}
         placeholder="Search artists, genres or venues"
+        disabled={disabled}
         className={`${className} w-full placeholder:text-bone/60`}
       />
       <p id={`${id}-status`} role="status" className="sr-only">

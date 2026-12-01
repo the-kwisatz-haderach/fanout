@@ -7,6 +7,7 @@ import {
   findById,
   type Artist,
   type BrowseResult,
+  type City,
   type Concert,
   type Genre,
   type IsoDatetime,
@@ -14,7 +15,6 @@ import {
 } from "@fanout/shared";
 import { ArtistColumns } from "./artist-columns";
 import { BrowseLayout } from "./browse-layout";
-import { CITY_OPTIONS } from "./cities";
 import { DateRangeBar } from "./date-range-bar";
 import { DayColumns } from "./day-columns";
 import { EmptyResult } from "./empty-result";
@@ -37,6 +37,7 @@ export function BrowseClient({
   artists,
   genres,
   venues,
+  cities,
   now,
 }: {
   concerts: readonly Concert[];
@@ -44,6 +45,8 @@ export function BrowseClient({
   genres: readonly Genre[];
   /** Every venue, to name the one chosen from the top-bar search. */
   venues: readonly Venue[];
+  /** Every City, to name Your City. */
+  cities: readonly City[];
   /** From the server, so date ranges count from the same day. */
   now: IsoDatetime;
 }) {
@@ -98,7 +101,7 @@ export function BrowseClient({
               ) : (
                 <Results
                   result={result}
-                  cityName={findById(CITY_OPTIONS, query.cityId)?.name ?? null}
+                  cityName={findById(cities, query.cityId)?.name ?? null}
                 />
               )}
             </div>
