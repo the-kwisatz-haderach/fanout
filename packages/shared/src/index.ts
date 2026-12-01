@@ -63,4 +63,4 @@ export type {
   TourSummary,
 } from './browse/result.ts'
 
-export { toggleMarkedShow } from './marked-shows.ts'
+export { toggleMarkedConcert } from './marked-concerts.ts'

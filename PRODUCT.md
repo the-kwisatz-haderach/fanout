@@ -8,15 +8,15 @@ web
 
 ## Users
 
-People who care a lot about music and go to many concerts. They often don't know anyone else who likes the same bands, so they go alone or miss shows. They come to fanout to find concerts worth going to and to meet people who are into the same music, especially people going to the same show.
+People who care a lot about music and go to many concerts. They often don't know anyone else who likes the same bands, so they go alone or miss concerts. They come to fanout to find concerts worth going to and to meet people who are into the same music, especially people going to the same concert.
 
 ## Product Purpose
 
-Fanout lets people find concerts and connect with others who are interested in the same concerts and bands. It succeeds when a fan finds a show they want to see and also finds people to share it with.
+Fanout lets people find concerts and connect with others who are interested in the same concerts and bands. It succeeds when a fan finds a concert they want to see and also finds people to share it with.
 
 ## Positioning
 
-Fanout puts concert discovery, setlists, merch, and meeting other fans in one shared interface. Today these live in separate apps. The social side is tied to a specific concert and to shared bands, not to a general social graph: the reason two people connect is that they're going to the same show or love the same artists.
+Fanout puts concert discovery, setlists, merch, and meeting other fans in one shared interface. Today these live in separate apps. The social side is tied to a specific concert and to shared bands, not to a general social graph: the reason two people connect is that they're going to the same concert or love the same artists.
 
 ## Operating Context
 
@@ -48,7 +48,7 @@ None yet. There are no users, testimonials, partner venues or artists, or real c
 
 ## Product Principles
 
-1. **The concert is the anchor.** Discovery, setlists, merch, and people all gather around a specific show, so every path should lead back to a concert or come out of one.
+1. **The concert is the anchor.** Discovery, setlists, merch, and people all gather around a specific concert, so every path should lead back to a concert or come out of one.
 2. **Shared taste is the reason to connect.** Suggest people because of shared concerts and bands, never just because they're on the platform.
 3. **One place, not a bundle.** The features should feel like one product with a shared model, not separate tools placed side by side.
-4. **Make it easy to go together.** Success isn't only finding a show. It's not having to go alone.
+4. **Make it easy to go together.** Success isn't only finding a concert. It's not having to go alone.
