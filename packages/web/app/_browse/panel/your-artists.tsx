@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type SubmitEvent } from "react";
 import { plural, searchArtists, type Artist } from "@fanout/shared";
 
 const focusRing =
@@ -44,7 +44,7 @@ export function YourArtists({
     next?.focus();
   }
 
-  function onSubmit(event: FormEvent) {
+  function onSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (matches[0]) add(matches[0]);
   }

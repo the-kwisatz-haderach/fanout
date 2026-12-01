@@ -6,10 +6,12 @@
     },
     "build": {
       "outputs": ["dist/**", ".next/**", "!.next/cache/**"],
-      "dependsOn": ["typecheck", "^build"]
+      "dependsOn": ["typecheck", "^build"],
+      "env": ["API_URL"]
     },
     "typecheck": {
-      "dependsOn": ["^typecheck"]
+      "dependsOn": ["^typecheck"],
+      "passThroughEnv": ["API_URL"]
     },
     "dev": {
       "dependsOn": ["^dev"],

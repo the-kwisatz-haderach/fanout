@@ -7,7 +7,7 @@ import { ResultsPlaceholder } from './_browse/results-placeholder'
 import { STARTER_QUERY } from './_browse/starter-query'
 import { TopBar } from './top-bar'
 
-export default async function Home(_: PageProps<'/'>) {
+export default function Home() {
   return (
     <BrowseQueryProvider defaults={STARTER_QUERY}>
       <TopBar />

@@ -6,6 +6,7 @@
  */
 import { sql } from 'drizzle-orm'
 
+import { defined } from '../defined.ts'
 import { env } from '../env.ts'
 import { createDatabase, migrateDatabase } from './index.ts'
 import { assertLocalDatabase } from './local-only.ts'
@@ -36,7 +37,7 @@ const GENRES = [
 type GenreName = (typeof GENRES)[number]
 
 /** Artist name, its genres, and how many tour dates to generate. */
-const ARTISTS: ReadonlyArray<[string, GenreName[], number]> = [
+const ARTISTS: readonly [string, GenreName[], number][] = [
   ['Moth Parade', ['Post-punk'], 12],
   ['Holloway Static', ['Hardcore', 'Post-punk'], 9],
   ['Saltglass', ['Shoegaze', 'Dream pop'], 7],
@@ -57,7 +58,7 @@ const ARTISTS: ReadonlyArray<[string, GenreName[], number]> = [
 ]
 
 /** [venue, city] */
-const VENUES: ReadonlyArray<[string, string]> = [
+const VENUES: readonly [string, string][] = [
   ['Northgate Hall', 'Stockholm'],
   ['Södra Lampan', 'Stockholm'],
   ['Kollektiv', 'Gothenburg'],
@@ -94,10 +95,10 @@ try {
     .returning()
 
   const artistGenres = artists.flatMap((artist, i) => {
-    const [, genreNames] = ARTISTS[i]!
+    const [, genreNames] = defined(ARTISTS[i], `ARTISTS[${i}]`)
     return genreNames.map((name) => ({
       artistId: artist.id,
-      genreId: genreId.get(name)!,
+      genreId: defined(genreId.get(name), `Genre ${name}`),
     }))
   })
   await db.insert(artistGenresTable).values(artistGenres)
@@ -111,16 +112,22 @@ try {
   const venues = await db
     .insert(venuesTable)
     .values(
-      VENUES.map(([name, city]) => ({ name, cityId: cityId.get(city)! })),
+      VENUES.map(([name, city]) => ({
+        name,
+        cityId: defined(cityId.get(city), `City ${city}`),
+      })),
     )
     .returning()
 
   const now = Date.now()
   const concerts = artists.flatMap((artist, i) => {
-    const [, , dates] = ARTISTS[i]!
+    const [, , dates] = defined(ARTISTS[i], `ARTISTS[${i}]`)
     const random = seededRandom(artist.name)
     return tourOffsets(dates, random).map((offset) => {
-      const venue = venues[Math.floor(random() * venues.length)]!
+      const venue = defined(
+        venues[Math.floor(random() * venues.length)],
+        'a random Venue',
+      )
       const date = new Date(now + offset * DAY_MS)
       date.setUTCHours(19, 0, 0, 0)
       return {
@@ -153,10 +160,10 @@ function tourOffsets(count: number, random: () => number): number[] {
 
 /** Deterministic PRNG (mulberry32) seeded from a string, so tours are stable. */
 function seededRandom(seed: string): () => number {
-  let state = [...seed].reduce(
-    (h, ch) => Math.imul(h ^ ch.charCodeAt(0), 16777619),
-    2166136261,
-  )
+  let state = 2166136261
+  for (let i = 0; i < seed.length; i++) {
+    state = Math.imul(state ^ seed.charCodeAt(i), 16777619)
+  }
   return () => {
     state = (state + 0x6d2b79f5) | 0
     let t = Math.imul(state ^ (state >>> 15), 1 | state)
