@@ -1,6 +1,6 @@
 # fanout
 
-Fanout allows users to browse concerts based on their location, preferred genres and artists. They can connect with other users with similar interestes.
+Fanout allows users to browse concerts based on their location, preferred genres and artists. They can connect with other users with similar interests.
 
 ## Packages
 

@@ -2,7 +2,7 @@
 
 import type { Concert } from "@fanout/shared";
 import { fullDate } from "./format";
-import { useMarkedConcert } from "./use-marked-concerts";
+import { useMarkedConcert } from "./use-marked-concert";
 
 /**
  * Toggle to mark a concert for the visitor's shortlist. The visible word stays "Mark" so
