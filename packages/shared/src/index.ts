@@ -22,6 +22,13 @@ export {
   ConcertResponse,
 } from './concert.ts'
 
+export {
+  ArtistResponse,
+  CityResponse,
+  GenreResponse,
+  VenueResponse,
+} from './catalog.ts'
+
 export { browse } from './browse/browse.ts'
 export { searchArtists } from './browse/artist-search.ts'
 export {

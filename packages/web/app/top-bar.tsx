@@ -1,16 +1,12 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import type { SearchCatalog } from "@fanout/shared";
+import { fetchArtists, fetchCities, fetchGenres, fetchVenues } from "@/lib/api";
 import { CitySelect } from "./_browse/city-select";
 import { DateRangeSelect } from "./_browse/date-range-select";
 import { TopSearch } from "./_browse/top-search";
-import { SAMPLE_ARTIST_SPECS, SAMPLE_GENRES, SAMPLE_VENUES } from "@/sample-data";
 
-/** Everything the top-bar search looks through. */
-const SEARCH_CATALOG: SearchCatalog = {
-  artists: SAMPLE_ARTIST_SPECS.map((spec) => spec.artist),
-  genres: Object.values(SAMPLE_GENRES),
-  venues: SAMPLE_VENUES,
-};
+const EMPTY_SEARCH_CATALOG: SearchCatalog = { artists: [], genres: [], venues: [] };
 
 const control =
   "h-10 border border-bone/40 bg-ink px-3 text-bone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-process";
@@ -29,11 +25,17 @@ export function TopBar() {
         Fanout
       </Link>
 
-      <TopSearch catalog={SEARCH_CATALOG} className={control} />
+      <Suspense
+        fallback={<TopSearch catalog={EMPTY_SEARCH_CATALOG} className={control} disabled />}
+      >
+        <LoadedTopSearch className={control} />
+      </Suspense>
 
       {/* On phones: a row of its own under logo and sign-in, the two selects sharing it. */}
       <div className="order-1 flex w-full gap-3 *:flex-1 md:order-none md:w-auto md:gap-4 md:*:flex-none">
-        <CitySelect className={`${control} w-full md:w-auto`} />
+        <Suspense fallback={<CitySelect cities={[]} className={`${control} w-full md:w-auto`} />}>
+          <LoadedCitySelect className={`${control} w-full md:w-auto`} />
+        </Suspense>
         <DateRangeSelect className={`${control} w-full md:w-auto`} />
       </div>
 
@@ -46,4 +48,18 @@ export function TopBar() {
       </Link>
     </header>
   );
+}
+
+/** The top-bar search over every Artist, Genre and Venue. */
+async function LoadedTopSearch({ className }: { className: string }) {
+  const [artists, genres, venues] = await Promise.all([
+    fetchArtists(),
+    fetchGenres(),
+    fetchVenues(),
+  ]);
+  return <TopSearch catalog={{ artists, genres, venues }} className={className} />;
+}
+
+async function LoadedCitySelect({ className }: { className: string }) {
+  return <CitySelect cities={await fetchCities()} className={className} />;
 }

@@ -1,7 +1,0 @@
-export {
-  DEFAULT_CITY_ID,
-  SAMPLE_ARTIST_SPECS,
-  SAMPLE_CITIES,
-  SAMPLE_GENRES,
-  SAMPLE_VENUES,
-} from "./catalog";

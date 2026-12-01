@@ -1,10 +1,10 @@
 "use client";
 
-import { CITY_OPTIONS } from "./cities";
+import type { City } from "@fanout/shared";
 import { useBrowseQueryContext } from "./use-browse-query";
 
 /** Where "near you" is: concerts in this city stand out. */
-export function CitySelect({ className }: { className: string }) {
+export function CitySelect({ cities, className }: { cities: readonly City[]; className: string }) {
   const { query, setCityId } = useBrowseQueryContext();
 
   return (
@@ -17,7 +17,7 @@ export function CitySelect({ className }: { className: string }) {
         className={className}
       >
         <option value="">Any city</option>
-        {CITY_OPTIONS.map((city) => (
+        {cities.map((city) => (
           <option key={city.id} value={city.id}>
             {city.name}
           </option>
