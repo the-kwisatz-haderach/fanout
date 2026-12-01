@@ -68,7 +68,7 @@ export function BrowseClient({
         <>
           <YourArtists
             artists={artists}
-            chosenIds={artistsReady ? query.artistIds : null}
+            yourArtistIds={artistsReady ? query.artistIds : null}
             onChange={setArtistIds}
           />
           <VenueFilter venues={venues} venueId={query.venueId} onClear={() => setVenueId(null)} />

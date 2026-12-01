@@ -3,7 +3,7 @@
 import { CITY_OPTIONS } from "./cities";
 import { useBrowseQueryContext } from "./use-browse-query";
 
-/** Where "near you" is: dates in this city stand out. */
+/** Where "near you" is: concerts in this city stand out. */
 export function CitySelect({ className }: { className: string }) {
   const { query, setCityId } = useBrowseQueryContext();
 

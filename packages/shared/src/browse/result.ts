@@ -2,32 +2,32 @@ import type { Artist, Concert } from '../concert.ts'
 import type { DateSpan, IsoDatetime } from '../iso-date.ts'
 
 /**
- * One date as the page renders it. Per-date render facts (near you, ...)
+ * One concert as the page renders it. Per-concert render facts (near you, ...)
  * are added here as fields, so components never derive them.
  */
-export interface DateEntry {
+export interface ConcertEntry {
   concert: Concert
   /** In the visitor's selected city. Always `false` when no city is selected. */
   near: boolean
 }
 
-/** One artist column: the artist and its shown dates in date order. Never empty. */
+/** One artist column: the artist and its shown concerts, soonest first. Never empty. */
 export interface ArtistGroup {
   artist: Artist
-  summary: TourSummary
-  dates: DateEntry[]
+  summary: ShownConcertsSummary
+  concerts: ConcertEntry[]
   /**
-   * A city is selected and none of the artist's shown dates are near it; they are all
-   * shown quieter. With "only dates near me" on, they are its `nearestDates`.
+   * A city is selected and none of the artist's shown concerts are near it; they are all
+   * shown quieter. With "only concerts near me" on, they are its `nearestConcerts`.
    */
-  noDatesNear: boolean
+  noConcertsNear: boolean
 }
 
-/** Facts for an artist's tour summary line, over its shown dates. */
-export interface TourSummary {
-  dateCount: number
+/** Facts for the summary line of an artist's shown concerts. */
+export interface ShownConcertsSummary {
+  concertCount: number
   cityCount: number
-  /** First and last shown date. */
+  /** Start times of the first and last shown concert. */
   span: DateSpan
 }
 
@@ -36,7 +36,7 @@ export type BrowseResult = ArtistGroupedResult | DateGroupedResult
 
 /**
  * Where the shown artists come from: the visitor's own (`'yours'`), or popular artists
- * standing in because they haven't chosen any yet (`'popular'`).
+ * standing in because they haven't picked any yet (`'popular'`).
  */
 export type ArtistSource = 'yours' | 'popular'
 
@@ -44,34 +44,34 @@ export interface ArtistGroupedResult {
   grouping: 'artist'
   source: ArtistSource
   artists: ArtistGroup[]
-  /** First and last shown date, or `null` when nothing is shown. */
+  /** Start times of the first and last shown concert, or `null` when nothing is shown. */
   span: DateSpan | null
-  /** Why nothing is shown, or `null` when there are dates to show. */
+  /** Why nothing is shown, or `null` when there are concerts to show. */
   empty: EmptyReason | null
 }
 
-/** The same shown dates as by artist, under day headings in date order. */
+/** The same shown concerts as by artist, under Day headings in date order. */
 export interface DateGroupedResult {
   grouping: 'date'
   source: ArtistSource
   days: DayGroup[]
-  /** First and last shown date, or `null` when nothing is shown. */
+  /** Start times of the first and last shown concert, or `null` when nothing is shown. */
   span: DateSpan | null
-  /** Why nothing is shown, or `null` when there are dates to show. */
+  /** Why nothing is shown, or `null` when there are concerts to show. */
   empty: EmptyReason | null
 }
 
-/** One day heading and its dates, in the by-artist result's artist order. */
+/** One Day heading and its concerts, in the by-artist result's artist order. */
 export interface DayGroup {
   dayStart: IsoDatetime
-  dates: DateEntry[]
+  concerts: ConcertEntry[]
 }
 
 /**
- * Why a result has no dates:
- * - `'no-artists'`: filters are not the cause. There are no upcoming dates at all for
- *   the artists in question: the visitor's chosen artists, or, with none chosen, any artist.
- * - `'filters-too-narrow'`: there are upcoming dates, but the filters exclude them
+ * Why a result has no concerts:
+ * - `'no-artists'`: filters are not the cause. There are no upcoming concerts at all
+ *   for the artists in question: Your Artists, or, with none picked, any artist.
+ * - `'filters-too-narrow'`: there are upcoming concerts, but the filters exclude them
  *   all (whether the artists are the visitor's own or popular stand-ins).
  */
 export type EmptyReason = 'no-artists' | 'filters-too-narrow'

@@ -1,10 +1,10 @@
 import { bySoonest, type Artist, type Concert } from '../concert.ts'
-import { hasNoDatesNear, isNear } from './near-me.ts'
+import { hasNoConcertsNear, isNear } from './near-me.ts'
 import type { BrowseQuery } from './query.ts'
-import type { ArtistGroup, DateEntry, TourSummary } from './result.ts'
+import type { ArtistGroup, ConcertEntry, ShownConcertsSummary } from './result.ts'
 
 /**
- * One group per artist, in the given artist order, each with its concerts in date order.
+ * One group per artist, in the given artist order, each with its concerts soonest first.
  * An artist with no shown concerts gets no group: the page never shows an empty column.
  */
 export function groupByArtist(
@@ -19,16 +19,23 @@ export function groupByArtist(
     const first = artistConcerts[0]
     const last = artistConcerts.at(-1)
     if (first === undefined || last === undefined) return []
-    const dates: DateEntry[] = artistConcerts.map((concert) => ({
+    const entries: ConcertEntry[] = artistConcerts.map((concert) => ({
       concert,
       near: isNear(concert, query),
     }))
-    const summary: TourSummary = {
-      dateCount: dates.length,
+    const summary: ShownConcertsSummary = {
+      concertCount: entries.length,
       cityCount: new Set(artistConcerts.map((concert) => concert.venue.city.id))
         .size,
       span: { first: first.date, last: last.date },
     }
-    return [{ artist, summary, dates, noDatesNear: hasNoDatesNear(dates, query) }]
+    return [
+      {
+        artist,
+        summary,
+        concerts: entries,
+        noConcertsNear: hasNoConcertsNear(entries, query),
+      },
+    ]
   })
 }

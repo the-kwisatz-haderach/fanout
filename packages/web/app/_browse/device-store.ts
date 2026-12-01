@@ -17,18 +17,29 @@ export interface SavedValue<T> {
  * A value saved in this browser's local storage under `key`. `parse` checks what
  * was stored and returns `null` when it isn't a valid value, in which case
  * `fallback` is used. If storage is unavailable the value lasts for this visit only.
+ *
+ * A value still stored under `formerKey` is moved to `key` on first use, unless `key`
+ * already holds one, so renaming a key keeps what visitors saved.
  */
 export function deviceValue<T>(
   key: string,
   fallback: T,
   parse: (stored: unknown) => T | null,
+  { formerKey }: { formerKey?: string } = {},
 ): SavedValue<T> {
   const listeners = new Set<() => void>();
   let cachedRaw: string | null = null;
   let cached: T = fallback;
   /** Used when storage throws (blocked, private mode, full). */
   let memory: T | null = null;
+  // Deferred to first use: the module is also loaded on the server, which has no storage.
+  let formerKeyMoved = false;
 
+  const moveFormerKeyOnce = () => {
+    if (formerKeyMoved || formerKey === undefined) return;
+    formerKeyMoved = true;
+    moveStored(formerKey, key);
+  };
   const notify = () => listeners.forEach((listener) => listener());
   const onStorage = (event: StorageEvent) => {
     if (event.key === key) notify();
@@ -36,6 +47,7 @@ export function deviceValue<T>(
 
   return {
     read() {
+      moveFormerKeyOnce();
       if (memory !== null) return memory;
       const raw = readRaw(key);
       if (raw !== cachedRaw) {
@@ -45,6 +57,7 @@ export function deviceValue<T>(
       return cached;
     },
     write(value) {
+      moveFormerKeyOnce();
       try {
         localStorage.setItem(key, JSON.stringify(value));
       } catch {
@@ -61,6 +74,17 @@ export function deviceValue<T>(
       };
     },
   };
+}
+
+function moveStored(fromKey: string, toKey: string): void {
+  try {
+    const stored = localStorage.getItem(fromKey);
+    if (stored === null) return;
+    if (localStorage.getItem(toKey) === null) localStorage.setItem(toKey, stored);
+    localStorage.removeItem(fromKey);
+  } catch {
+    // Storage is unavailable, so there is nothing to move.
+  }
 }
 
 function readRaw(key: string): string | null {
@@ -83,7 +107,7 @@ function decode<T>(raw: string | null, parse: (stored: unknown) => T | null): T 
 const isStringArray = (stored: unknown): string[] | null =>
   Array.isArray(stored) && stored.every((item) => typeof item === "string") ? stored : null;
 
-/** The visitor's chosen artist ids, in the order they added them. */
+/** Ids of Your Artists, in the order the visitor picked them. */
 export const savedArtistIds = deviceValue<string[]>("fanout:artist-ids", [], isStringArray);
 
 /**
@@ -92,5 +116,10 @@ export const savedArtistIds = deviceValue<string[]>("fanout:artist-ids", [], isS
  */
 export const savedFilters = deviceValue<unknown>("fanout:filters", null, (stored) => stored);
 
-/** Concert ids of the concerts the visitor has marked, in the order they marked them. */
-export const savedMarkedConcertIds = deviceValue<string[]>("fanout:marked-concert-ids", [], isStringArray);
+/** Ids of the concerts the visitor is interested in, in the order they added them. */
+export const savedInterestedConcertIds = deviceValue<string[]>(
+  "fanout:interested-concert-ids",
+  [],
+  isStringArray,
+  { formerKey: "fanout:marked-concert-ids" },
+);

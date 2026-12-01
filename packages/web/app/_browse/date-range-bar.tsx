@@ -10,7 +10,7 @@ export function DateRangeBar({
   span,
   children,
 }: {
-  /** `null` when no dates are shown; `undefined` while results load. */
+  /** `null` when no concerts are shown; `undefined` while results load. */
   span: DateSpan | null | undefined;
   children?: ReactNode;
 }) {
@@ -21,7 +21,7 @@ export function DateRangeBar({
       ) : (
         <p className="font-display text-2xl leading-none font-extrabold uppercase">
           <span className="sr-only">Dates in view: </span>
-          {span ? dateSpanLabel(span) : "No dates"}
+          {span ? dateSpanLabel(span) : "No concerts"}
         </p>
       )}
       {children}

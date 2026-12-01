@@ -109,7 +109,7 @@ export function searchAction(
         kind: 'filter-venue',
         venueId: option.item.id,
         label: query.venueId === option.item.id ? 'Filtered' : 'Filter',
-        announcement: `Showing dates at ${option.item.name}.`,
+        announcement: `Showing concerts at ${option.item.name}.`,
       }
   }
 }

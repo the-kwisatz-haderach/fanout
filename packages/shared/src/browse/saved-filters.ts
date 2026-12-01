@@ -4,7 +4,7 @@ import { DATE_RANGES } from '../date-range.ts'
 import { BrowseQuery } from './query.ts'
 
 /**
- * The parts of a BrowseQuery that are filters: every field except the chosen artists
+ * The parts of a BrowseQuery that are filters: every field except Your Artists
  * and the grouping. A filter added to BrowseQuery later is included automatically.
  */
 export const BrowseFilters = BrowseQuery.omit({ artistIds: true, grouping: true })

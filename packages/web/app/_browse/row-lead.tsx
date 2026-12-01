@@ -1,10 +1,10 @@
 import type { Concert } from "@fanout/shared";
 import { dateParts, fullDate } from "./format";
 
-/** What a date row leads with: its date (by artist) or its artist (by date). */
+/** What a concert row leads with: its start time (by artist) or its artist (by date). */
 export type RowLeadKind = "date" | "artist";
 
-/** The row's large lead type. `className` carries per-date treatments (e.g. near you). */
+/** The row's large lead type. `className` carries per-concert treatments (e.g. near you). */
 export function RowLead({
   kind,
   concert,

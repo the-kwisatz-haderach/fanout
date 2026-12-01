@@ -2,27 +2,27 @@ import type { ArtistSource, EmptyReason } from "@fanout/shared";
 
 /**
  * Copy for each reason, worded for whose artists were in question: the visitor's own
- * (`yours`) or, with none chosen yet, any artist (`popular`).
+ * (`yours`) or, with none picked yet, any artist (`popular`).
  */
 const MESSAGES: Record<EmptyReason, Record<ArtistSource, { heading: string; body: string }>> = {
   "no-artists": {
     yours: {
-      heading: "No dates to show",
-      body: "None of your artists have upcoming dates. Add more artists in the filter panel.",
+      heading: "No concerts to show",
+      body: "None of your artists have upcoming concerts. Add more artists in the filter panel.",
     },
     popular: {
-      heading: "No dates to show",
-      body: "You haven't chosen any artists, and there are no upcoming dates to suggest any from yet. Add the artists you love in the filter panel.",
+      heading: "No concerts to show",
+      body: "You haven't picked any artists, and there are no upcoming concerts to suggest any from yet. Add the artists you love in the filter panel.",
     },
   },
   "filters-too-narrow": {
     yours: {
       heading: "Nothing matches",
-      body: "Your filters leave no dates for your artists. Clear them to start over; your artists stay.",
+      body: "Your filters leave no concerts for your artists. Clear them to start over; your artists stay.",
     },
     popular: {
       heading: "Nothing matches",
-      body: "Your filters leave no dates to suggest artists from. Clear them to see popular artists again, or add your own artists in the filter panel.",
+      body: "Your filters leave no concerts to suggest artists from. Clear them to see popular artists again, or add your own artists in the filter panel.",
     },
   },
 };

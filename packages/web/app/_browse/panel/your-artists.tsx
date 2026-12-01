@@ -8,16 +8,16 @@ const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 /**
- * The visitor's artists as removable chips, a search to add more, and a note that
- * they're kept on this device. `chosenIds` is `null` until saved artists are read.
+ * Your Artists as removable chips, a search to add more, and a note that
+ * they're kept on this device. `yourArtistIds` is `null` until saved artists are read.
  */
 export function YourArtists({
   artists,
-  chosenIds,
+  yourArtistIds,
   onChange,
 }: {
   artists: readonly Artist[];
-  chosenIds: readonly string[] | null;
+  yourArtistIds: readonly string[] | null;
   onChange: (artistIds: string[]) => void;
 }) {
   const id = useId();
@@ -25,19 +25,19 @@ export function YourArtists({
   const inputRef = useRef<HTMLInputElement>(null);
   const chipsRef = useRef<HTMLUListElement>(null);
 
-  const chosen = chosenIds ?? [];
+  const artistIds = yourArtistIds ?? [];
   const byId = new Map(artists.map((artist) => [artist.id, artist]));
-  const chosenArtists = chosen.flatMap((artistId) => byId.get(artistId) ?? []);
-  const matches = searchArtists(artists, text, chosen);
+  const yourArtists = artistIds.flatMap((artistId) => byId.get(artistId) ?? []);
+  const matches = searchArtists(artists, text, artistIds);
 
   function add(artist: Artist) {
-    onChange([...chosen, artist.id]);
+    onChange([...artistIds, artist.id]);
     setText("");
     inputRef.current?.focus();
   }
 
   function remove(index: number) {
-    onChange(chosen.filter((_, i) => i !== index));
+    onChange(artistIds.filter((_, i) => i !== index));
     // Keep focus in the list: the chip that slides into place, else the one before, else search.
     const chips = chipsRef.current?.querySelectorAll("button");
     const next = chips?.[index + 1] ?? chips?.[index - 1] ?? inputRef.current;
@@ -62,13 +62,13 @@ export function YourArtists({
         Your artists
       </h2>
 
-      {chosenIds !== null && chosen.length === 0 && (
-        <p className="mt-2 font-semibold">Add the artists you love to see their upcoming dates.</p>
+      {yourArtistIds !== null && artistIds.length === 0 && (
+        <p className="mt-2 font-semibold">Add the artists you love to see their upcoming concerts.</p>
       )}
 
-      {chosenArtists.length > 0 && (
+      {yourArtists.length > 0 && (
         <ul ref={chipsRef} aria-label="Your artists" className="mt-3 flex flex-wrap gap-2">
-          {chosenArtists.map((artist, index) => (
+          {yourArtists.map((artist, index) => (
             <li key={artist.id} className="min-w-0">
               <button
                 type="button"
