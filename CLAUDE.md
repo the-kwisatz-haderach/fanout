@@ -16,6 +16,17 @@ pnpm + Turborepo monorepo. Every package lives under `packages/` and is scoped `
 - Run tasks from the root so Turborepo orchestrates them across packages; root `package.json` lists the tasks.
 - Coding standards live in `CODING_STANDARDS.md`. Read it before writing or reviewing code, or adding or bumping a dependency.
 
+## Checks
+
+Run from the root. Every command must pass before work is done.
+
+```bash
+export API_URL=http://localhost:3001   # web's next.config.ts refuses to load without it; nothing is fetched
+pnpm lint
+pnpm typecheck
+pnpm test
+```
+
 ## Agent skills
 
 ### Issue tracker
