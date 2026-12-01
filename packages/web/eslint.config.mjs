@@ -4,9 +4,10 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
 const eslintConfig = defineConfig([
-  ...base,
   ...nextVitals,
   ...nextTs,
+  // Last, so the shared strict rules win over eslint-config-next's looser defaults.
+  ...base,
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

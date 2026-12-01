@@ -7,6 +7,7 @@
     "./node": "./node.js"
   },
   "dependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
     "@eslint/js": "catalog:",
     "eslint-plugin-n": "catalog:",
     "typescript-eslint": "catalog:"
