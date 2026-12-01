@@ -1,3 +1,4 @@
+import { ConcertResponse } from '@fanout/shared'
 import { describe, expect, it } from 'vitest'
 import { setupTestApp } from '../../test-helpers/app.ts'
 import { insertConcert } from '../../test-helpers/factories.ts'
@@ -79,5 +80,21 @@ describe('GET /concerts', () => {
       '00000000-0000-4000-8000-000000000002',
       '00000000-0000-4000-8000-000000000003',
     ])
+  })
+
+  it('returns dates as ISO datetime strings that satisfy ConcertResponse', async () => {
+    await insertConcert(db, {
+      addedAt: new Date('2030-01-15T09:30:00.000Z'),
+      date: new Date('2030-04-20T19:00:00.000Z'),
+    })
+
+    const response = await app.inject({ method: 'GET', url: '/concerts' })
+
+    expect(response.statusCode).toBe(200)
+    const body = ConcertResponse.parse(response.json())
+    expect(body.concerts[0]).toMatchObject({
+      addedAt: '2030-01-15T09:30:00.000Z',
+      date: '2030-04-20T19:00:00.000Z',
+    })
   })
 })
