@@ -1,10 +1,8 @@
 import Link from "next/link";
 import type { DateEntry } from "@fanout/shared";
-import { FansTag } from "./fans-tag";
 import { MarkToggle } from "./mark-toggle";
 import { nearLeadClass, NearYouLabel } from "./near-you";
 import { RowLead, type RowLeadKind } from "./row-lead";
-import { TicketNoteLabel, ticketNoteClass } from "./ticket-note";
 
 /**
  * One tour date: date (or band, when grouped by date), city and, when near you, venue,
@@ -15,7 +13,7 @@ export function DateRow({ entry, lead = "date" }: { entry: DateEntry; lead?: Row
   const { concert } = entry;
 
   return (
-    <li data-starts-at={concert.startsAt} className="flex items-start gap-2">
+    <li data-starts-at={concert.date} className="flex items-start gap-2">
       <Link
         href={`/concerts/${concert.id}`}
         prefetch={false}
@@ -24,9 +22,8 @@ export function DateRow({ entry, lead = "date" }: { entry: DateEntry; lead?: Row
         <RowLead
           kind={lead}
           concert={concert}
-          className={`${nearLeadClass(entry.near)} ${ticketNoteClass(entry.ticketNote)}`}
+          className={nearLeadClass(entry.near)}
         />
-        <TicketNoteLabel note={entry.ticketNote} />
         <span className={`min-w-0 break-words ${entry.near ? "" : "text-bone/60"}`}>
           <span className="block font-semibold uppercase tracking-wide group-hover:underline">
             {concert.venue.city.name}
@@ -35,7 +32,6 @@ export function DateRow({ entry, lead = "date" }: { entry: DateEntry; lead?: Row
             <>
               <span className="block text-sm text-bone/70">{concert.venue.name}</span>
               <NearYouLabel />
-              <FansTag tag={entry.fansTag} />
             </>
           )}
         </span>

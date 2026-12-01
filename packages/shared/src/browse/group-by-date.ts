@@ -9,7 +9,7 @@ export function groupByDate(bands: readonly BandGroup[]): DayGroup[] {
   const days = new Map<IsoDatetime, DateEntry[]>()
   for (const group of bands) {
     for (const entry of group.dates) {
-      const dayStart = startOfDay(entry.concert.startsAt)
+      const dayStart = startOfDay(entry.concert.date)
       const day = days.get(dayStart)
       if (day) day.push(entry)
       else days.set(dayStart, [entry])

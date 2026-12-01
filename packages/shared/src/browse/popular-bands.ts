@@ -4,18 +4,21 @@ import type { Artist, Concert } from '../concert.ts'
 export const POPULAR_BAND_COUNT = 6
 
 /**
- * The bands with the most fans going across the given concerts, most first; ties
- * break by band name. At most `POPULAR_BAND_COUNT`.
+ * The bands with the most dates among the given concerts, most first; ties break by
+ * band name. At most `POPULAR_BAND_COUNT`.
  */
 export function popularBands(concerts: readonly Concert[]): Artist[] {
-  const going = new Map<string, { band: Artist; total: number }>()
+  const dates = new Map<string, { band: Artist; count: number }>()
   for (const concert of concerts) {
-    const entry = going.get(concert.band.id) ?? { band: concert.band, total: 0 }
-    entry.total += concert.fans.going
-    going.set(concert.band.id, entry)
+    const entry = dates.get(concert.artist.id) ?? {
+      band: concert.artist,
+      count: 0,
+    }
+    entry.count += 1
+    dates.set(concert.artist.id, entry)
   }
-  return [...going.values()]
-    .sort((a, b) => b.total - a.total || a.band.name.localeCompare(b.band.name))
+  return [...dates.values()]
+    .sort((a, b) => b.count - a.count || a.band.name.localeCompare(b.band.name))
     .slice(0, POPULAR_BAND_COUNT)
     .map((entry) => entry.band)
 }

@@ -1,20 +1,14 @@
 import type { Artist, Concert } from '../concert.ts'
 import type { DateSpan, IsoDatetime } from '../iso-date.ts'
-import type { FansTag } from './fans-tag.ts'
-import type { TicketNote } from './ticket-note.ts'
 
 /**
- * One date as the page renders it. Per-date render facts (near you, tag size, ...)
+ * One date as the page renders it. Per-date render facts (near you, ...)
  * are added here as fields, so components never derive them.
  */
 export interface DateEntry {
   concert: Concert
   /** In the visitor's selected city. Always `false` when no city is selected. */
   near: boolean
-  /** Sold-out or low-availability call-out, `null` when tickets are available. */
-  ticketNote: TicketNote | null
-  /** Fans-going tag, `null` when the date isn't near you or nobody is going yet. */
-  fansTag: FansTag | null
 }
 
 /** One band column: the band and its shown dates in date order. Never empty. */

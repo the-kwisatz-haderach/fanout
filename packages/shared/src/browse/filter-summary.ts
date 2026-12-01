@@ -25,6 +25,5 @@ export function filterSummary(
   if (venue) parts.push(`At ${venue.name}`)
 
   if (nearMeApplies(query)) parts.push('Near me')
-  if (query.fansLikeMeOnly) parts.push('Fans like me')
   return parts
 }

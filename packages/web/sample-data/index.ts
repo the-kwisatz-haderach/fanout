@@ -5,4 +5,3 @@ export {
   SAMPLE_GENRES,
   SAMPLE_VENUES,
 } from "./catalog";
-export { sampleConcerts } from "./concerts";

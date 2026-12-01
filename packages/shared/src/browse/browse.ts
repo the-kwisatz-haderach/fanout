@@ -46,7 +46,7 @@ function bandsToShow(
     return { source: 'yours', bands: followedBands(concerts, query) }
   // Every filter except "followed band": a concert counts if its own band were followed.
   const candidates = concerts.filter((concert) =>
-    matchesQuery(concert, { ...query, bandIds: [concert.band.id] }, context),
+    matchesQuery(concert, { ...query, bandIds: [concert.artist.id] }, context),
   )
   return { source: 'popular', bands: popularBands(candidates) }
 }
@@ -61,11 +61,11 @@ function emptyReason(
   { now }: BrowseContext,
 ): EmptyReason {
   const inQuestion = (concert: Concert) =>
-    query.bandIds.length === 0 || query.bandIds.includes(concert.band.id)
+    query.bandIds.length === 0 || query.bandIds.includes(concert.artist.id)
   const firstDay = startOfDay(now)
   const hasUpcoming = concerts.some(
     (concert) =>
-      inQuestion(concert) && compareDatetimes(concert.startsAt, firstDay) >= 0,
+      inQuestion(concert) && compareDatetimes(concert.date, firstDay) >= 0,
   )
   return hasUpcoming ? 'filters-too-narrow' : 'no-bands'
 }
@@ -76,7 +76,7 @@ function followedBands(
   query: BrowseQuery,
 ): Artist[] {
   const known = new Map(
-    concerts.map((concert) => [concert.band.id, concert.band]),
+    concerts.map((concert) => [concert.artist.id, concert.artist]),
   )
   return query.bandIds
     .flatMap((id) => known.get(id) ?? [])

@@ -16,7 +16,7 @@ export function MarkToggle({ concert }: { concert: Concert }) {
     <button
       type="button"
       aria-pressed={marked}
-      aria-label={`Mark ${concert.band.name}, ${fullDate(concert.startsAt)}`}
+      aria-label={`Mark ${concert.artist.name}, ${fullDate(concert.date)}`}
       onClick={toggle}
       className={`mt-2 flex shrink-0 items-center gap-1 border border-bone px-1.5 py-0.5 text-xs font-semibold tracking-widest uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-process ${
         marked ? "bg-bone text-ink" : "text-bone/80 hover:text-bone"
