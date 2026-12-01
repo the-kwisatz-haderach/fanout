@@ -6,22 +6,10 @@ import { DateRangeBar } from './_browse/date-range-bar'
 import { ResultsPlaceholder } from './_browse/results-placeholder'
 import { STARTER_QUERY } from './_browse/starter-query'
 import { TopBar } from './top-bar'
-import { fetchConcerts } from '@/lib/api'
 
-const Log = (props: any) => {
-  console.debug(props)
-  return <></>
-}
-
-export default async function Home({ searchParams }: PageProps<'/'>) {
-  const search = await searchParams
-  const concerts = await fetchConcerts()
-  const today = new Date().toISOString().slice(0, 10)
+export default async function Home(_: PageProps<'/'>) {
   return (
     <BrowseQueryProvider defaults={STARTER_QUERY}>
-      <Suspense>
-        <Log search={search} />
-      </Suspense>
       <TopBar />
       <div className="flex flex-1 flex-col md:flex-row">
         <Suspense
@@ -36,7 +24,7 @@ export default async function Home({ searchParams }: PageProps<'/'>) {
             />
           }
         >
-          <BrowseResults concerts={} />
+          <BrowseResults />
         </Suspense>
       </div>
     </BrowseQueryProvider>

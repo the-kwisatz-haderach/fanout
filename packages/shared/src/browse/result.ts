@@ -1,4 +1,4 @@
-import type { Band, Concert } from '../concert.ts'
+import type { Artist, Concert } from '../concert.ts'
 import type { DateSpan, IsoDatetime } from '../iso-date.ts'
 import type { FansTag } from './fans-tag.ts'
 import type { TicketNote } from './ticket-note.ts'
@@ -19,7 +19,7 @@ export interface DateEntry {
 
 /** One band column: the band and its shown dates in date order. Never empty. */
 export interface BandGroup {
-  band: Band
+  band: Artist
   summary: TourSummary
   dates: DateEntry[]
   /**

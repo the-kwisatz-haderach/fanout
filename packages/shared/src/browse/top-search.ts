@@ -1,17 +1,17 @@
-import type { Band, Genre, Venue } from '../concert.ts'
+import type { Artist, Genre, Venue } from '../concert.ts'
 import { searchByName } from './band-search.ts'
 import type { BrowseQuery } from './query.ts'
 
 /** Everything the top-bar search looks through. */
 export interface SearchCatalog {
-  bands: readonly Band[]
+  bands: readonly Artist[]
   genres: readonly Genre[]
   venues: readonly Venue[]
 }
 
 /** Top-bar search results, grouped by kind, each kind in match order. */
 export interface TopSearchResult {
-  bands: Band[]
+  bands: Artist[]
   genres: Genre[]
   venues: Venue[]
 }
@@ -23,7 +23,10 @@ const PER_KIND = 5
  * Bands, genres and venues whose name matches the search text, matched like
  * `searchByName`. At most `PER_KIND` of each. Blank text finds nothing.
  */
-export function topSearch(catalog: SearchCatalog, text: string): TopSearchResult {
+export function topSearch(
+  catalog: SearchCatalog,
+  text: string,
+): TopSearchResult {
   return {
     bands: searchByName(catalog.bands, text).slice(0, PER_KIND),
     genres: searchByName(catalog.genres, text).slice(0, PER_KIND),
@@ -33,7 +36,7 @@ export function topSearch(catalog: SearchCatalog, text: string): TopSearchResult
 
 /** One choosable search result. */
 export type SearchOption =
-  | { kind: 'band'; item: Band }
+  | { kind: 'band'; item: Artist }
   | { kind: 'genre'; item: Genre }
   | { kind: 'venue'; item: Venue }
 
@@ -55,14 +58,25 @@ export function searchOptions(result: TopSearchResult): SearchOption[] {
  * - `filter-venue`: set `venueId`.
  */
 export type SearchAction =
-  | { kind: 'show-band'; band: Band; add: boolean; bandIds: string[]; label: 'Add' | 'Go to' }
+  | {
+      kind: 'show-band'
+      band: Artist
+      add: boolean
+      bandIds: string[]
+      label: 'Add' | 'Go to'
+    }
   | {
       kind: 'filter-genre'
       genreIds: string[]
       label: 'Filter' | 'Filtered'
       announcement: string
     }
-  | { kind: 'filter-venue'; venueId: string; label: 'Filter' | 'Filtered'; announcement: string }
+  | {
+      kind: 'filter-venue'
+      venueId: string
+      label: 'Filter' | 'Filtered'
+      announcement: string
+    }
 
 export function searchAction(
   option: SearchOption,
@@ -83,7 +97,9 @@ export function searchAction(
       const checked = query.genreIds.includes(option.item.id)
       return {
         kind: 'filter-genre',
-        genreIds: checked ? query.genreIds : [...query.genreIds, option.item.id],
+        genreIds: checked
+          ? query.genreIds
+          : [...query.genreIds, option.item.id],
         label: checked ? 'Filtered' : 'Filter',
         announcement: `Showing ${option.item.name}.`,
       }

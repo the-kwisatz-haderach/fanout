@@ -11,7 +11,10 @@ export function isNear(concert: Concert, query: BrowseQuery): boolean {
 }
 
 /** A city is selected and none of a band's dates in view are in it. */
-export function hasNoDatesNear(dates: readonly DateEntry[], query: BrowseQuery): boolean {
+export function hasNoDatesNear(
+  dates: readonly DateEntry[],
+  query: BrowseQuery,
+): boolean {
   return query.cityId !== null && !dates.some((entry) => entry.near)
 }
 
@@ -19,7 +22,9 @@ export function hasNoDatesNear(dates: readonly DateEntry[], query: BrowseQuery):
  * Whether "only dates near me" changes anything: it is on and a city is selected.
  * Without a city nothing is near, so the toggle is ignored.
  */
-export function nearMeApplies(query: Pick<BrowseQuery, 'nearMeOnly' | 'cityId'>): boolean {
+export function nearMeApplies(
+  query: Pick<BrowseQuery, 'nearMeOnly' | 'cityId'>,
+): boolean {
   return query.nearMeOnly && query.cityId !== null
 }
 
@@ -43,16 +48,23 @@ export function nearestDates(bandConcerts: readonly Concert[]): Concert[] {
  * keeps its `nearestDates` instead, so its column can say so and still show where
  * it plays. Otherwise every date is kept.
  */
-export function keepNearMe(concerts: readonly Concert[], query: BrowseQuery): Concert[] {
+export function keepNearMe(
+  concerts: readonly Concert[],
+  query: BrowseQuery,
+): Concert[] {
   if (!nearMeApplies(query)) return [...concerts]
   const byBand = new Map<string, Concert[]>()
   for (const concert of concerts) {
-    byBand.set(concert.band.id, [...(byBand.get(concert.band.id) ?? []), concert])
+    byBand.set(concert.artist.id, [
+      ...(byBand.get(concert.artist.id) ?? []),
+      concert,
+    ])
   }
   const kept = new Set<Concert>()
   for (const bandConcerts of byBand.values()) {
     const near = bandConcerts.filter((concert) => isNear(concert, query))
-    for (const concert of near.length > 0 ? near : nearestDates(bandConcerts)) kept.add(concert)
+    for (const concert of near.length > 0 ? near : nearestDates(bandConcerts))
+      kept.add(concert)
   }
   return concerts.filter((concert) => kept.has(concert))
 }

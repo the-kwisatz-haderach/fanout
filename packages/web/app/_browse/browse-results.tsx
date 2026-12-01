@@ -1,21 +1,11 @@
-import { connection } from 'next/server'
-import {
-  SAMPLE_BAND_SPECS,
-  SAMPLE_GENRES,
-  SAMPLE_VENUES,
-  sampleConcerts,
-} from '@/sample-data'
+import { SAMPLE_BAND_SPECS, SAMPLE_GENRES, SAMPLE_VENUES } from '@/sample-data'
 import { BrowseClient } from './browse-client'
-import { Concert } from '@fanout/shared'
+import { fetchConcerts } from '@/lib/api'
 
 const ALL_BANDS = SAMPLE_BAND_SPECS.map((spec) => spec.band)
 
-interface Props {
-  concerts: Concert[]
-}
-
-export async function BrowseResults({ concerts }: Props) {
-  await connection()
+export async function BrowseResults() {
+  const { concerts } = await fetchConcerts()
   const now = new Date().toISOString()
 
   return (

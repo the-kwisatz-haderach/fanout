@@ -1,4 +1,4 @@
-import type { Band } from '../concert.ts'
+import type { Artist } from '../concert.ts'
 
 /** Most bands the "Add a band" search lists at once. */
 export const BAND_MATCH_LIMIT = 8
@@ -8,10 +8,10 @@ export const BAND_MATCH_LIMIT = 8
  * leaving out bands already chosen, at most `BAND_MATCH_LIMIT`.
  */
 export function searchBands(
-  bands: readonly Band[],
+  bands: readonly Artist[],
   text: string,
   chosenIds: readonly string[],
-): Band[] {
+): Artist[] {
   return searchByName(bands, text)
     .filter((band) => !chosenIds.includes(band.id))
     .slice(0, BAND_MATCH_LIMIT)
@@ -22,7 +22,10 @@ export function searchBands(
  * start with the text come first, then names with a word that does, then the rest;
  * each tier by name. Blank text finds nothing.
  */
-export function searchByName<T extends { name: string }>(items: readonly T[], text: string): T[] {
+export function searchByName<T extends { name: string }>(
+  items: readonly T[],
+  text: string,
+): T[] {
   const needle = fold(text.trim())
   if (needle === '') return []
   return items
@@ -41,5 +44,8 @@ function matchRank(name: string, needle: string): number | null {
 
 /** Lower-case without accents, so "vaster" finds "Västerhavet". */
 function fold(text: string): string {
-  return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+  return text
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
 }

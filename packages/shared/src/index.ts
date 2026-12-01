@@ -18,14 +18,13 @@ export { findById } from './find-by-id.ts'
 export { plural } from './plural.ts'
 
 export {
-  Band,
+  Artist as Band,
   City,
   Concert,
-  FanSignal,
   Genre,
-  TicketState,
   Venue,
   venueLabel,
+  ConcertResponse,
 } from './concert.ts'
 
 export { browse } from './browse/browse.ts'
