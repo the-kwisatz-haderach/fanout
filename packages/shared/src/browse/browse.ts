@@ -1,5 +1,5 @@
-import type { Artist, Concert } from '../concert.ts'
-import { compareDatetimes, dateSpan, startOfDay } from '../iso-date.ts'
+import { concertDay, isUpcoming, type Artist, type Concert } from '../concert.ts'
+import { daySpan } from '../day.ts'
 import { isInChosenGenres, matchesQuery } from './filters.ts'
 import { groupByArtist } from './group-by-artist.ts'
 import { groupByDate } from './group-by-date.ts'
@@ -26,7 +26,7 @@ export function browse(
   )
   const shown = keepNearMe(inView, shownQuery)
   const artists = rankArtists(groupByArtist(shownArtists, shown, shownQuery))
-  const span = dateSpan(shown.map((concert) => concert.date))
+  const span = daySpan(shown.map(concertDay))
   const empty = shown.length > 0 ? null : emptyReason(concerts, query, context)
   return query.grouping === 'date'
     ? { grouping: 'date', source, days: groupByDate(artists), span, empty }
@@ -62,10 +62,8 @@ function emptyReason(
 ): EmptyReason {
   const inQuestion = (concert: Concert) =>
     query.artistIds.length === 0 || query.artistIds.includes(concert.artist.id)
-  const firstDay = startOfDay(now)
   const hasUpcoming = concerts.some(
-    (concert) =>
-      inQuestion(concert) && compareDatetimes(concert.date, firstDay) >= 0,
+    (concert) => inQuestion(concert) && isUpcoming(concert, now),
   )
   return hasUpcoming ? 'filters-too-narrow' : 'no-artists'
 }

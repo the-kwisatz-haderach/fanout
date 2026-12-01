@@ -1,19 +1,20 @@
 import Link from "next/link";
-import type { ConcertEntry } from "@fanout/shared";
+import { concertDay, type ConcertEntry } from "@fanout/shared";
+import { startTime } from "./format";
 import { InterestedToggle } from "./interested-toggle";
 import { nearLeadClass, NearYouLabel } from "./near-you";
 import { RowLead, type RowLeadKind } from "./row-lead";
 
 /**
- * One concert: its start time (or artist, when grouped by date), city and, when near you,
- * venue, linking to the concert, with a toggle for being interested in it.
- * `data-starts-at` lets the sticky bar track which days are in view.
+ * One concert: its Day (or artist, when grouped by date), city, local start time and, when
+ * near you, venue, linking to the concert, with a toggle for being interested in it.
+ * `data-day` lets the sticky bar track which Days are in view.
  */
 export function ConcertRow({ entry, lead = "date" }: { entry: ConcertEntry; lead?: RowLeadKind }) {
   const { concert } = entry;
 
   return (
-    <li data-starts-at={concert.date} className="flex items-start gap-2">
+    <li data-day={concertDay(concert)} className="flex items-start gap-2">
       <Link
         href={`/concerts/${concert.id}`}
         prefetch={false}
@@ -28,6 +29,9 @@ export function ConcertRow({ entry, lead = "date" }: { entry: ConcertEntry; lead
           <span className="block font-semibold uppercase tracking-wide group-hover:underline">
             {concert.venue.city.name}
           </span>
+          <time dateTime={concert.startsAt} className="block text-sm tabular-nums text-bone/70">
+            {startTime(concert)}
+          </time>
           {entry.near && (
             <>
               <span className="block text-sm text-bone/70">{concert.venue.name}</span>

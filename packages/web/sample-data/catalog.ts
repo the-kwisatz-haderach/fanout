@@ -1,4 +1,4 @@
-import type { Artist, City, Genre, Venue } from "@fanout/shared";
+import { Timezone, type Artist, type City, type Genre, type Venue } from "@fanout/shared";
 
 /*
  * Fictional sample catalogue. Cities are real places; every artist and venue is
@@ -8,19 +8,23 @@ import type { Artist, City, Genre, Venue } from "@fanout/shared";
  * `ConcertResponse` schema (the e2e stub api does exactly that).
  */
 
-const city = (id: string, name: string): City => ({ id, name });
+const city = (id: string, name: string, timezone: string): City => ({
+  id,
+  name,
+  timezone: Timezone.parse(timezone),
+});
 
 export const SAMPLE_CITIES = {
-  stockholm: city("789b396e-7c25-4ad6-b7ab-9c8b4df2f7ff", "Stockholm"),
-  gothenburg: city("f2518511-f25d-4521-8ff3-e9fca568011a", "Gothenburg"),
-  malmo: city("ff2cf955-e160-45bc-8001-6986ee2ce5f1", "Malmö"),
-  oslo: city("ddfd6e3d-5ad3-4190-88b2-015fcae57766", "Oslo"),
-  copenhagen: city("7fc98140-271a-425a-a305-8afb476ace77", "Copenhagen"),
-  berlin: city("30f81876-4c82-4226-bd48-6afb56fe559b", "Berlin"),
-  hamburg: city("5053285c-1326-4689-b934-e71f1fb9fb2f", "Hamburg"),
-  amsterdam: city("65e4669f-a99c-4d97-acd9-b624e8f400ae", "Amsterdam"),
-  london: city("4d52255d-51a5-4b95-9f7d-57df01f25980", "London"),
-  manchester: city("38c3ee0e-6baa-49db-af29-778583040031", "Manchester"),
+  stockholm: city("789b396e-7c25-4ad6-b7ab-9c8b4df2f7ff", "Stockholm", "Europe/Stockholm"),
+  gothenburg: city("f2518511-f25d-4521-8ff3-e9fca568011a", "Gothenburg", "Europe/Stockholm"),
+  malmo: city("ff2cf955-e160-45bc-8001-6986ee2ce5f1", "Malmö", "Europe/Stockholm"),
+  oslo: city("ddfd6e3d-5ad3-4190-88b2-015fcae57766", "Oslo", "Europe/Oslo"),
+  copenhagen: city("7fc98140-271a-425a-a305-8afb476ace77", "Copenhagen", "Europe/Copenhagen"),
+  berlin: city("30f81876-4c82-4226-bd48-6afb56fe559b", "Berlin", "Europe/Berlin"),
+  hamburg: city("5053285c-1326-4689-b934-e71f1fb9fb2f", "Hamburg", "Europe/Berlin"),
+  amsterdam: city("65e4669f-a99c-4d97-acd9-b624e8f400ae", "Amsterdam", "Europe/Amsterdam"),
+  london: city("4d52255d-51a5-4b95-9f7d-57df01f25980", "London", "Europe/London"),
+  manchester: city("38c3ee0e-6baa-49db-af29-778583040031", "Manchester", "Europe/London"),
 } satisfies Record<string, City>;
 
 /** The city the page treats as the visitor's until they choose one. */

@@ -1,7 +1,7 @@
-import type { Concert } from "@fanout/shared";
-import { dateParts, fullDate } from "./format";
+import { concertDay, type Concert } from "@fanout/shared";
+import { dayParts, fullStart } from "./format";
 
-/** What a concert row leads with: its start time (by artist) or its artist (by date). */
+/** What a concert row leads with: its Day (by artist) or its artist (by date). */
 export type RowLeadKind = "date" | "artist";
 
 /** The row's large lead type. `className` carries per-concert treatments (e.g. near you). */
@@ -24,11 +24,11 @@ export function RowLead({
     );
   }
 
-  const { day, month } = dateParts(concert.date);
+  const { day, month } = dayParts(concertDay(concert));
   return (
     <time
-      dateTime={concert.date}
-      title={fullDate(concert.date)}
+      dateTime={concert.startsAt}
+      title={fullStart(concert)}
       className={`font-display text-2xl leading-none font-extrabold whitespace-nowrap uppercase ${className}`}
     >
       {day} {month}

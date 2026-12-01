@@ -1,5 +1,5 @@
 import type { Artist, Concert } from '../concert.ts'
-import type { DateSpan, IsoDatetime } from '../iso-date.ts'
+import type { Day, DaySpan } from '../day.ts'
 
 /**
  * One concert as the page renders it. Per-concert render facts (near you, ...)
@@ -27,8 +27,8 @@ export interface ArtistGroup {
 export interface ShownConcertsSummary {
   concertCount: number
   cityCount: number
-  /** Start times of the first and last shown concert. */
-  span: DateSpan
+  /** Days of the first and last shown concert. */
+  span: DaySpan
 }
 
 /** Render-ready output of `browse()`. Discriminated by grouping. */
@@ -44,8 +44,8 @@ export interface ArtistGroupedResult {
   grouping: 'artist'
   source: ArtistSource
   artists: ArtistGroup[]
-  /** Start times of the first and last shown concert, or `null` when nothing is shown. */
-  span: DateSpan | null
+  /** Days of the first and last shown concert, or `null` when nothing is shown. */
+  span: DaySpan | null
   /** Why nothing is shown, or `null` when there are concerts to show. */
   empty: EmptyReason | null
 }
@@ -55,15 +55,15 @@ export interface DateGroupedResult {
   grouping: 'date'
   source: ArtistSource
   days: DayGroup[]
-  /** Start times of the first and last shown concert, or `null` when nothing is shown. */
-  span: DateSpan | null
+  /** Days of the first and last shown concert, or `null` when nothing is shown. */
+  span: DaySpan | null
   /** Why nothing is shown, or `null` when there are concerts to show. */
   empty: EmptyReason | null
 }
 
 /** One Day heading and its concerts, in the by-artist result's artist order. */
 export interface DayGroup {
-  dayStart: IsoDatetime
+  day: Day
   concerts: ConcertEntry[]
 }
 

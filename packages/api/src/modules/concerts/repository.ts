@@ -1,4 +1,4 @@
-import type { Concert } from '@fanout/shared'
+import { Timezone, type Concert } from '@fanout/shared'
 
 import type { Database } from '../../db/index.ts'
 
@@ -10,7 +10,7 @@ export function createConcertsRepository(db: Database): ConcertsRepository {
   return {
     findAll: async () => {
       const rows = await db.query.concerts.findMany({
-        columns: { id: true, addedAt: true, date: true },
+        columns: { id: true, addedAt: true, startsAt: true },
         with: {
           artist: {
             columns: { id: true, name: true },
@@ -18,15 +18,19 @@ export function createConcertsRepository(db: Database): ConcertsRepository {
           },
           venue: {
             columns: { id: true, name: true },
-            with: { city: { columns: { id: true, name: true } } },
+            with: { city: { columns: { id: true, name: true, timezone: true } } },
           },
         },
-        orderBy: { date: 'asc', id: 'asc' },
+        orderBy: { startsAt: 'asc', id: 'asc' },
       })
       return rows.map((c) => ({
         ...c,
         addedAt: c.addedAt.toISOString(),
-        date: c.date.toISOString(),
+        startsAt: c.startsAt.toISOString(),
+        venue: {
+          ...c.venue,
+          city: { ...c.venue.city, timezone: Timezone.parse(c.venue.city.timezone) },
+        },
       }))
     },
   }

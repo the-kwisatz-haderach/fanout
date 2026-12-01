@@ -6,6 +6,7 @@ import {
   type Artist,
   type BrowseQuery,
   type BrowseResult,
+  Timezone,
 } from '../index.ts'
 import { buildArtist, buildConcert, buildGenre } from '../test-helpers/builders.ts'
 
@@ -16,7 +17,15 @@ function query(overrides: Partial<BrowseQuery> = {}): BrowseQuery {
 }
 
 function concertOn(artist: Artist, daysFromNow: number) {
-  return buildConcert({ artist, date: addDays(now, daysFromNow) })
+  return buildConcert({ artist, startsAt: addDays(now, daysFromNow) })
+}
+
+function shownDays(result: BrowseResult): { day: string; concerts: string[] }[] {
+  if (result.grouping !== 'date') throw new Error('expected date grouping')
+  return result.days.map((day) => ({
+    day: day.day,
+    concerts: day.concerts.map((entry) => entry.concert.id),
+  }))
 }
 
 function shownArtistNames(result: BrowseResult): string[] {
@@ -78,7 +87,7 @@ describe('browse', () => {
     const yesterday = concertOn(robyn, -1)
     const earlierToday = buildConcert({
       artist: robyn,
-      date: '2030-05-01T08:00:00.000Z',
+      startsAt: '2030-05-01T08:00:00.000Z',
     })
     const lastDayInRange = concertOn(robyn, 29)
     const firstDayAfterRange = concertOn(robyn, 30)
@@ -142,13 +151,13 @@ describe('browse', () => {
       if (result.grouping !== 'date') return
       expect(
         result.days.map((day) => ({
-          dayStart: day.dayStart,
+          day: day.day,
           concerts: day.concerts.map((entry) => entry.concert.id),
         })),
       ).toEqual([
-        { dayStart: '2030-05-02T00:00:00.000Z', concerts: [robynTomorrow.id] },
+        { day: '2030-05-02', concerts: [robynTomorrow.id] },
         {
-          dayStart: '2030-05-08T00:00:00.000Z',
+          day: '2030-05-08',
           concerts: [feverRayNextWeek.id, robynNextWeek.id],
         },
       ])
@@ -210,6 +219,122 @@ describe('browse', () => {
       const result = browse([concertOn(robyn, 1)], query(), { now })
 
       expect(result.empty).toBeNull()
+    })
+  })
+
+  describe('Days in each Venue\'s local time', () => {
+    const losAngeles = {
+      name: 'Los Angeles',
+      timezone: Timezone.parse('America/Los_Angeles'),
+    }
+    const berlin = { name: 'Berlin', timezone: Timezone.parse('Europe/Berlin') }
+    const robyn = buildArtist({ name: 'Robyn' })
+
+    function concertIn(city: typeof berlin, startsAt: string) {
+      return buildConcert({ artist: robyn, venue: { city }, startsAt })
+    }
+
+    // 20:00 PDT on 3 May is 03:00 UTC on 4 May.
+    const losAngelesEvening = concertIn(losAngeles, '2030-05-04T03:00:00.000Z')
+    // 00:30 CEST on 4 May is 22:30 UTC on 3 May.
+    const berlinAfterMidnight = concertIn(berlin, '2030-05-03T22:30:00.000Z')
+
+    it("groups each Concert under its Venue's local Day, not its UTC one", () => {
+      const result = browse(
+        [losAngelesEvening, berlinAfterMidnight],
+        query({ artistIds: [robyn.id], grouping: 'date' }),
+        { now },
+      )
+
+      expect(shownDays(result)).toEqual([
+        { day: '2030-05-03', concerts: [losAngelesEvening.id] },
+        { day: '2030-05-04', concerts: [berlinAfterMidnight.id] },
+      ])
+    })
+
+    it("lists an Artist's Concerts by local Day, even when a later Day starts sooner", () => {
+      const result = browse(
+        [berlinAfterMidnight, losAngelesEvening],
+        query({ artistIds: [robyn.id] }),
+        { now },
+      )
+
+      expect(shownConcertIds(result)).toEqual([losAngelesEvening.id, berlinAfterMidnight.id])
+    })
+
+    it("spans the shown Concerts' local Days", () => {
+      const result = browse(
+        [losAngelesEvening, berlinAfterMidnight],
+        query({ artistIds: [robyn.id] }),
+        { now },
+      )
+
+      expect(result.span).toEqual({ first: '2030-05-03', last: '2030-05-04' })
+    })
+
+    it('groups a Concert on a daylight saving changeover Day under its local Day', () => {
+      // Berlin leaves summer time at 03:00 on 27 October 2030. 00:30 CEST that night is
+      // still 26 October in UTC.
+      const afterMidnightOnChangeover = concertIn(berlin, '2030-10-26T22:30:00.000Z')
+
+      const result = browse(
+        [afterMidnightOnChangeover],
+        query({ artistIds: [robyn.id], grouping: 'date', dateRangeId: 'next-12-months' }),
+        { now: '2030-10-01T12:00:00.000Z' },
+      )
+
+      expect(shownDays(result)).toEqual([
+        { day: '2030-10-27', concerts: [afterMidnightOnChangeover.id] },
+      ])
+    })
+
+    it("shows a Concert that is today in its Venue's City though already yesterday in UTC", () => {
+      // 05:00 UTC on 1 May is still 30 April in Los Angeles.
+      const earlyMorningUtc = '2030-05-01T05:00:00.000Z'
+      // 16:00 PDT on 30 April.
+      const laterToday = concertIn(losAngeles, '2030-04-30T23:00:00.000Z')
+
+      const result = browse(
+        [laterToday],
+        query({ artistIds: [robyn.id] }),
+        { now: earlyMorningUtc },
+      )
+
+      expect(shownConcertIds(result)).toEqual([laterToday.id])
+    })
+
+    it("leaves out a Concert whose Day has passed in its Venue's City though it is still today in UTC", () => {
+      // 23:00 UTC on 1 May is already 2 May in Berlin.
+      const lateEveningUtc = '2030-05-01T23:00:00.000Z'
+      // 22:00 CEST on 1 May.
+      const lastNight = concertIn(berlin, '2030-05-01T20:00:00.000Z')
+
+      const result = browse(
+        [lastNight],
+        query({ artistIds: [robyn.id] }),
+        { now: lateEveningUtc },
+      )
+
+      expect(shownConcertIds(result)).toEqual([])
+      expect(result.empty).toBe('no-artists')
+    })
+
+    it("ends the Date Range the given number of Days after the Venue's today", () => {
+      // 05:00 UTC on 1 May is still 30 April in Los Angeles, so the last Day in a
+      // 30-day range there is 29 May.
+      const earlyMorningUtc = '2030-05-01T05:00:00.000Z'
+      // 20:00 PDT on 29 May.
+      const lastDayInRange = concertIn(losAngeles, '2030-05-30T03:00:00.000Z')
+      // 01:00 PDT on 30 May.
+      const firstDayAfterRange = concertIn(losAngeles, '2030-05-30T08:00:00.000Z')
+
+      const result = browse(
+        [lastDayInRange, firstDayAfterRange],
+        query({ artistIds: [robyn.id], dateRangeId: 'next-30-days' }),
+        { now: earlyMorningUtc },
+      )
+
+      expect(shownConcertIds(result)).toEqual([lastDayInRange.id])
     })
   })
 })

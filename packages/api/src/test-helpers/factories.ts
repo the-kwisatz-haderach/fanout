@@ -43,7 +43,7 @@ export async function insertCity(
 ): Promise<CityRow> {
   const [city] = await db
     .insert(citiesTable)
-    .values({ name: 'Stockholm', ...overrides })
+    .values({ name: 'Stockholm', timezone: 'Europe/Stockholm', ...overrides })
     .returning()
   return defined(city, 'inserted City')
 }
@@ -105,7 +105,7 @@ export async function insertConcert(
   const [concert] = await db
     .insert(concertsTable)
     .values({
-      date: new Date('2030-06-01T19:00:00.000Z'),
+      startsAt: new Date('2030-06-01T19:00:00.000Z'),
       ...overrides,
       artistId: artist.id,
       venueId: venue.id,

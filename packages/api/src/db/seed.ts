@@ -4,6 +4,7 @@
  *
  * Cities are real places; every artist and venue is invented.
  */
+import { dayOf, daysAfter, Timezone } from '@fanout/shared'
 import { sql } from 'drizzle-orm'
 
 import { defined } from '../defined.ts'
@@ -18,6 +19,7 @@ import {
   genresTable,
   venuesTable,
 } from './schema.ts'
+import { atWallTime } from './wall-time.ts'
 
 assertLocalDatabase('db:seed')
 
@@ -71,11 +73,47 @@ const VENUES: readonly [string, string][] = [
   ['De Groene Sluis', 'Amsterdam'],
   ["The Cartographers' Arms", 'London'],
   ['Ancoats Boiler Room', 'Manchester'],
+  ['Bowery Lamp Works', 'New York'],
+  ['Gowanus Signal Box', 'New York'],
+  ['Echo Basin', 'Los Angeles'],
+]
+
+const CITY_TIMEZONES: Record<string, Timezone> = Object.fromEntries(
+  Object.entries({
+    Stockholm: 'Europe/Stockholm',
+    Gothenburg: 'Europe/Stockholm',
+    Malmö: 'Europe/Stockholm',
+    Oslo: 'Europe/Oslo',
+    Copenhagen: 'Europe/Copenhagen',
+    Berlin: 'Europe/Berlin',
+    Hamburg: 'Europe/Berlin',
+    Amsterdam: 'Europe/Amsterdam',
+    London: 'Europe/London',
+    Manchester: 'Europe/London',
+    'New York': 'America/New_York',
+    'Los Angeles': 'America/Los_Angeles',
+  }).map(([city, timezone]) => [city, Timezone.parse(timezone)]),
+)
+
+/** Local start times: mostly evening Concerts, with the odd club night just after midnight. */
+const START_TIMES: readonly [hour: number, minute: number][] = [
+  [19, 0],
+  [19, 30],
+  [20, 0],
+  [20, 0],
+  [20, 30],
+  [21, 0],
+  [22, 0],
+  [0, 30],
 ]
 
 /** How far ahead tours run, in days from now. */
 const TOUR_WINDOW_DAYS = 180
 const DAY_MS = 24 * 60 * 60 * 1000
+
+function cityTimezone(city: string): Timezone {
+  return defined(CITY_TIMEZONES[city], `timezone of ${city}`)
+}
 
 try {
   await migrateDatabase(db)
@@ -105,7 +143,12 @@ try {
 
   const cities = await db
     .insert(citiesTable)
-    .values([...new Set(VENUES.map(([, city]) => city))].map((name) => ({ name })))
+    .values(
+      [...new Set(VENUES.map(([, city]) => city))].map((name) => ({
+        name,
+        timezone: cityTimezone(name),
+      })),
+    )
     .returning()
   const cityId = new Map(cities.map((c) => [c.name, c.id]))
 
@@ -120,6 +163,7 @@ try {
     .returning()
 
   const now = Date.now()
+  const timezoneOfCity = new Map(cities.map((c) => [c.id, Timezone.parse(c.timezone)]))
   const concerts = artists.flatMap((artist, i) => {
     const [, , dates] = defined(ARTISTS[i], `ARTISTS[${i}]`)
     const random = seededRandom(artist.name)
@@ -128,12 +172,16 @@ try {
         venues[Math.floor(random() * venues.length)],
         'a random Venue',
       )
-      const date = new Date(now + offset * DAY_MS)
-      date.setUTCHours(19, 0, 0, 0)
+      const timezone = defined(timezoneOfCity.get(venue.cityId), 'Venue City')
+      const today = dayOf(new Date(now).toISOString(), timezone)
+      const [hour, minute] = defined(
+        START_TIMES[Math.floor(random() * START_TIMES.length)],
+        'a random start time',
+      )
       return {
         artistId: artist.id,
         addedAt: new Date(now - Math.floor(random() * 30) * DAY_MS),
-        date,
+        startsAt: atWallTime(daysAfter(today, offset), hour, minute, timezone),
         venueId: venue.id,
       }
     })

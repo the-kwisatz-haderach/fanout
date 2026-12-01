@@ -1,6 +1,7 @@
 import type { Artist, Concert } from '../concert.ts'
 import { DATE_RANGES } from '../date-range.ts'
-import { addDays, compareDatetimes, startOfDay } from '../iso-date.ts'
+import { concertDay, todayAtVenue } from '../concert.ts'
+import { daysAfter } from '../day.ts'
 import type { BrowseContext, BrowseQuery } from './query.ts'
 
 /** Decides whether one concert is shown for a query. */
@@ -24,15 +25,12 @@ export function isInChosenGenres(artist: Artist, query: BrowseQuery): boolean {
 const isInGenres: ConcertFilter = (concert, query) =>
   isInChosenGenres(concert.artist, query)
 
-/** Upcoming concerts in the chosen window: from the start of today, for the range's number of days. */
+/** Concerts whose Day is within the Date Range, counted from today where the Venue is. */
 const isInDateRange: ConcertFilter = (concert, query, { now }) => {
   const range = DATE_RANGES.find((r) => r.id === query.dateRangeId)
-  const firstDay = startOfDay(now)
-  return (
-    compareDatetimes(concert.date, firstDay) >= 0 &&
-    (range === undefined ||
-      compareDatetimes(concert.date, addDays(firstDay, range.days)) < 0)
-  )
+  const today = todayAtVenue(concert, now)
+  const day = concertDay(concert)
+  return day >= today && (range === undefined || day < daysAfter(today, range.days))
 }
 
 /** At the chosen venue; no chosen venue means every venue. */

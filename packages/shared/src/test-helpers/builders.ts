@@ -1,4 +1,4 @@
-import type { Artist, City, Concert, Genre, Venue } from '../index.ts'
+import { Timezone, type Artist, type City, type Concert, type Genre, type Venue } from '../index.ts'
 
 export type GenreOverrides = Partial<Genre>
 export type CityOverrides = Partial<City>
@@ -21,7 +21,12 @@ export function buildGenre(overrides: GenreOverrides = {}): Genre {
 }
 
 export function buildCity(overrides: CityOverrides = {}): City {
-  return { id: crypto.randomUUID(), name: 'Stockholm', ...overrides }
+  return {
+    id: crypto.randomUUID(),
+    name: 'Stockholm',
+    timezone: Timezone.parse('Europe/Stockholm'),
+    ...overrides,
+  }
 }
 
 export function buildVenue({
@@ -60,7 +65,7 @@ export function buildConcert({
   return {
     id: crypto.randomUUID(),
     addedAt: '2030-01-01T12:00:00.000Z',
-    date: '2030-06-01T19:00:00.000Z',
+    startsAt: '2030-06-01T19:00:00.000Z',
     ...overrides,
     artist: buildArtist(artist),
     venue: buildVenue(venue),

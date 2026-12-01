@@ -26,7 +26,7 @@ import { YourArtists } from "./panel/your-artists";
 import { PopularHeading } from "./popular-heading";
 import { ResultsPlaceholder } from "./results-placeholder";
 import { useBrowseQueryContext } from "./use-browse-query";
-import { useDatesInView } from "./use-dates-in-view";
+import { useDaysInView } from "./use-days-in-view";
 
 /**
  * Reads the visitor's query, runs it through the browse module and renders the
@@ -59,7 +59,7 @@ export function BrowseClient({
   } = useBrowseQueryContext();
   const result = useMemo(() => browse(concerts, query, { now }), [concerts, query, now]);
   const resultsRef = useRef<HTMLDivElement>(null);
-  const inView = useDatesInView(resultsRef, result);
+  const inView = useDaysInView(resultsRef, result);
 
   return (
     <BrowseLayout

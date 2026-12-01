@@ -59,7 +59,7 @@ export function concertResponse(now: Date): ConcertResponse {
       artist,
       venue,
       addedAt: addDays(nowIso, -7),
-      date: addDays(nowIso, daysAhead),
+      startsAt: addDays(nowIso, daysAhead),
     })),
   };
 }

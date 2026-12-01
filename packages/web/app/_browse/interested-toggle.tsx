@@ -1,7 +1,7 @@
 "use client";
 
 import type { Concert } from "@fanout/shared";
-import { fullDate } from "./format";
+import { fullStart } from "./format";
 import { useInterestedConcert } from "./use-interested-concert";
 
 /**
@@ -16,7 +16,7 @@ export function InterestedToggle({ concert }: { concert: Concert }) {
     <button
       type="button"
       aria-pressed={interested}
-      aria-label={`Interested in ${concert.artist.name}, ${fullDate(concert.date)}`}
+      aria-label={`Interested in ${concert.artist.name}, ${fullStart(concert)}`}
       onClick={toggle}
       className={`mt-2 flex shrink-0 items-center gap-1 border border-bone px-1.5 py-0.5 text-xs font-semibold tracking-widest uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-process ${
         interested ? "bg-bone text-ink" : "text-bone/80 hover:text-bone"

@@ -18,6 +18,14 @@ _Avoid_: Date (for the moment itself), doors, time slot
 The calendar day a Concert's start time falls on, in the local time of its Venue.
 _Avoid_: Date
 
+**Date Range**:
+A window of upcoming Days a Visitor browses, counted from today in each Venue's local time.
+_Avoid_: Period, timeframe, window
+
+**Upcoming**:
+A Concert is upcoming until its Day has passed in its Venue's local time, so one that started earlier today still counts.
+_Avoid_: Future, scheduled
+
 **Artist**:
 Whoever plays a Concert, whether a group or a single person.
 _Avoid_: Band, act, performer
