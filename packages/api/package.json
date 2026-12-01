@@ -22,9 +22,11 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@fanout/shared": "workspace:*",
     "dotenv": "^18.0.10",
     "drizzle-orm": "1.0.0-rc.5",
     "fastify": "^5.12.8",
+    "fastify-type-provider-zod": "^7.0.0",
     "pg": "^8.23.1",
     "zod": "catalog:"
   },
@@ -35,8 +37,8 @@
     }
   },
   "devDependencies": {
-    "@fanout/eslint-config": "catalog:",
-    "@fanout/typescript-config": "catalog:",
+    "@fanout/eslint-config": "workspace:*",
+    "@fanout/typescript-config": "workspace:*",
     "@types/node": "catalog:",
     "@types/pg": "^8.23.1",
     "@typescript/native": "catalog:",

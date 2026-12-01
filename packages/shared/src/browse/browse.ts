@@ -1,4 +1,4 @@
-import type { Band, Concert } from '../concert.ts'
+import type { Artist, Concert } from '../concert.ts'
 import { compareDatetimes, dateSpan, startOfDay } from '../iso-date.ts'
 import { isInChosenGenres, matchesQuery } from './filters.ts'
 import { groupByBand } from './group-by-band.ts'
@@ -21,10 +21,12 @@ export function browse(
 ): BrowseResult {
   const { source, bands: shownBands } = bandsToShow(concerts, query, context)
   const shownQuery = { ...query, bandIds: shownBands.map((band) => band.id) }
-  const inView = concerts.filter((concert) => matchesQuery(concert, shownQuery, context))
+  const inView = concerts.filter((concert) =>
+    matchesQuery(concert, shownQuery, context),
+  )
   const shown = keepNearMe(inView, shownQuery)
   const bands = rankBands(groupByBand(shownBands, shown, shownQuery))
-  const span = dateSpan(shown.map((concert) => concert.startsAt))
+  const span = dateSpan(shown.map((concert) => concert.date))
   const empty = shown.length > 0 ? null : emptyReason(concerts, query, context)
   return query.grouping === 'date'
     ? { grouping: 'date', source, days: groupByDate(bands), span, empty }
@@ -39,11 +41,12 @@ function bandsToShow(
   concerts: readonly Concert[],
   query: BrowseQuery,
   context: BrowseContext,
-): { source: BandSource; bands: Band[] } {
-  if (query.bandIds.length > 0) return { source: 'yours', bands: followedBands(concerts, query) }
+): { source: BandSource; bands: Artist[] } {
+  if (query.bandIds.length > 0)
+    return { source: 'yours', bands: followedBands(concerts, query) }
   // Every filter except "followed band": a concert counts if its own band were followed.
   const candidates = concerts.filter((concert) =>
-    matchesQuery(concert, { ...query, bandIds: [concert.band.id] }, context),
+    matchesQuery(concert, { ...query, bandIds: [concert.artist.id] }, context),
   )
   return { source: 'popular', bands: popularBands(candidates) }
 }
@@ -58,17 +61,23 @@ function emptyReason(
   { now }: BrowseContext,
 ): EmptyReason {
   const inQuestion = (concert: Concert) =>
-    query.bandIds.length === 0 || query.bandIds.includes(concert.band.id)
+    query.bandIds.length === 0 || query.bandIds.includes(concert.artist.id)
   const firstDay = startOfDay(now)
   const hasUpcoming = concerts.some(
-    (concert) => inQuestion(concert) && compareDatetimes(concert.startsAt, firstDay) >= 0,
+    (concert) =>
+      inQuestion(concert) && compareDatetimes(concert.date, firstDay) >= 0,
   )
   return hasUpcoming ? 'filters-too-narrow' : 'no-bands'
 }
 
 /** The query's bands that appear in the data and pass the genre filter. */
-function followedBands(concerts: readonly Concert[], query: BrowseQuery): Band[] {
-  const known = new Map(concerts.map((concert) => [concert.band.id, concert.band]))
+function followedBands(
+  concerts: readonly Concert[],
+  query: BrowseQuery,
+): Artist[] {
+  const known = new Map(
+    concerts.map((concert) => [concert.artist.id, concert.artist]),
+  )
   return query.bandIds
     .flatMap((id) => known.get(id) ?? [])
     .filter((band) => isInChosenGenres(band, query))

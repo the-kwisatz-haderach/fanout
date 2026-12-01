@@ -1,0 +1,588 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "e080839d-7f5f-4e88-8533-5ef739719e7f",
+  "prevIds": [
+    "075231e0-58ca-4471-a2ab-9c9e2fdcfbb3"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "artist_genres"
+      ],
+      "writes": [
+        "s|tbl|public.artist_genres",
+        "n|tbl|public.artist_genres",
+        "e|tbl|public.artist_genres",
+        "n|rel|public.artist_genres",
+        "n|type|public.artist_genres",
+        "n|rel|public.artist_genres_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "cities"
+      ],
+      "writes": [
+        "s|tbl|public.cities",
+        "n|tbl|public.cities",
+        "e|tbl|public.cities",
+        "n|rel|public.cities",
+        "n|type|public.cities",
+        "n|rel|public.cities_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "venues"
+      ],
+      "writes": [
+        "s|tbl|public.venues",
+        "n|tbl|public.venues",
+        "e|tbl|public.venues",
+        "n|rel|public.venues",
+        "n|type|public.venues",
+        "n|rel|public.venues_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "artists"
+      ],
+      "writes": [
+        "s|fk|public.artists.artists_genre_id_genres_id_fkey",
+        "n|fk|public.artists.artists_genre_id_genres_id_fkey",
+        "e|fk|public.artists.artists_genre_id_genres_id_fkey",
+        "n|con|public.artists.artists_genre_id_genres_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.artists",
+        "n|sch|public",
+        "e|col|public.artists.genre_id"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "concerts",
+        "venue_id"
+      ],
+      "writes": [
+        "s|col|public.concerts.venue_id",
+        "n|col|public.concerts.venue_id",
+        "e|col|public.concerts.venue_id"
+      ],
+      "reads": [
+        "n|tbl|public.concerts",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "concerts",
+        "city"
+      ],
+      "writes": [
+        "s|col|public.concerts.city",
+        "n|col|public.concerts.city",
+        "e|col|public.concerts.city"
+      ],
+      "reads": [
+        "n|tbl|public.concerts",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "concerts",
+        "venue"
+      ],
+      "writes": [
+        "s|col|public.concerts.venue",
+        "n|col|public.concerts.venue",
+        "e|col|public.concerts.venue"
+      ],
+      "reads": [
+        "n|tbl|public.concerts",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "artists",
+        "genre_id"
+      ],
+      "writes": [
+        "s|col|public.artists.genre_id",
+        "n|col|public.artists.genre_id",
+        "e|col|public.artists.genre_id"
+      ],
+      "reads": [
+        "n|tbl|public.artists",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "artist_genres",
+        "artist_genres_genre_id_index"
+      ],
+      "writes": [
+        "s|idx|public.artist_genres_genre_id_index",
+        "n|idx|public.artist_genres_genre_id_index",
+        "e|idx|public.artist_genres_genre_id_index",
+        "n|rel|public.artist_genres_genre_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.artist_genres",
+        "n|sch|public",
+        "n|col|public.artist_genres.genre_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "artist_genres"
+      ],
+      "writes": [
+        "s|fk|public.artist_genres.artist_genres_artist_id_artists_id_fkey",
+        "n|fk|public.artist_genres.artist_genres_artist_id_artists_id_fkey",
+        "e|fk|public.artist_genres.artist_genres_artist_id_artists_id_fkey",
+        "n|con|public.artist_genres.artist_genres_artist_id_artists_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.artist_genres",
+        "n|sch|public",
+        "n|tbl|public.artists",
+        "n|sch|public",
+        "n|col|public.artist_genres.artist_id",
+        "n|col|public.artists.id",
+        "e|uniqueness|public.artists.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "artist_genres"
+      ],
+      "writes": [
+        "s|fk|public.artist_genres.artist_genres_genre_id_genres_id_fkey",
+        "n|fk|public.artist_genres.artist_genres_genre_id_genres_id_fkey",
+        "e|fk|public.artist_genres.artist_genres_genre_id_genres_id_fkey",
+        "n|con|public.artist_genres.artist_genres_genre_id_genres_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.artist_genres",
+        "n|sch|public",
+        "n|tbl|public.genres",
+        "n|sch|public",
+        "n|col|public.artist_genres.genre_id",
+        "n|col|public.genres.id",
+        "e|uniqueness|public.genres.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "concerts"
+      ],
+      "writes": [
+        "s|fk|public.concerts.concerts_venue_id_venues_id_fkey",
+        "n|fk|public.concerts.concerts_venue_id_venues_id_fkey",
+        "e|fk|public.concerts.concerts_venue_id_venues_id_fkey",
+        "n|con|public.concerts.concerts_venue_id_venues_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.concerts",
+        "n|sch|public",
+        "n|tbl|public.venues",
+        "n|sch|public",
+        "n|col|public.concerts.venue_id",
+        "n|col|public.venues.id",
+        "e|uniqueness|public.venues.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "venues"
+      ],
+      "writes": [
+        "s|fk|public.venues.venues_city_id_cities_id_fkey",
+        "n|fk|public.venues.venues_city_id_cities_id_fkey",
+        "e|fk|public.venues.venues_city_id_cities_id_fkey",
+        "n|con|public.venues.venues_city_id_cities_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.venues",
+        "n|sch|public",
+        "n|tbl|public.cities",
+        "n|sch|public",
+        "n|col|public.venues.city_id",
+        "n|col|public.cities.id",
+        "e|uniqueness|public.cities.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "artist_genres",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "cities",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "venues",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "artist_genres",
+        "name": "artist_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "artist_genres",
+        "name": "genre_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cities",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cities",
+        "name": "name",
+        "type": "varchar(255)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "concerts",
+        "name": "venue_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "venues",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "venues",
+        "name": "name",
+        "type": "varchar(255)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "venues",
+        "name": "city_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "artist_genres",
+        "name": "artist_genres_genre_id_index",
+        "nameExplicit": false,
+        "columns": [
+          {
+            "value": "genre_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "artist_genres",
+        "name": "artist_genres_artist_id_artists_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "artist_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "artists",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "artist_genres",
+        "name": "artist_genres_genre_id_genres_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "genre_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "genres",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "concerts",
+        "name": "concerts_venue_id_venues_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "venue_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "venues",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "venues",
+        "name": "venues_city_id_cities_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "city_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "cities",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "artist_genres",
+        "name": "artist_genres_pkey",
+        "columns": [
+          "artist_id",
+          "genre_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cities",
+        "name": "cities_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "venues",
+        "name": "venues_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"artists\",\"genre_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"concerts\",\"city\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"concerts\",\"venue\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"artists\",\"artists_genre_id_genres_id_fkey\"]"
+    }
+  ]
+}

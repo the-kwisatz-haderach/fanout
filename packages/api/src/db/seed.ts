@@ -1,16 +1,26 @@
 /**
  * Fills the local database with fictional dummy data. Re-runnable: it empties
- * the tables first. Importing `./index.ts` applies any pending migrations.
+ * the tables first, after applying any pending migrations.
  *
  * Cities are real places; every band and venue is invented.
  */
 import { sql } from 'drizzle-orm'
 
-import { db } from './index.ts'
+import { env } from '../env.ts'
+import { createDatabase, migrateDatabase } from './index.ts'
 import { assertLocalDatabase } from './local-only.ts'
-import { artistsTable, concertsTable, genresTable } from './schema.ts'
+import {
+  artistGenresTable,
+  artistsTable,
+  citiesTable,
+  concertsTable,
+  genresTable,
+  venuesTable,
+} from './schema.ts'
 
 assertLocalDatabase('db:seed')
+
+const db = createDatabase(env.DATABASE_URL)
 
 const GENRES = [
   'Post-punk',
@@ -25,25 +35,25 @@ const GENRES = [
 
 type GenreName = (typeof GENRES)[number]
 
-/** Band name, its genre, and how many tour dates to generate. */
-const ARTISTS: ReadonlyArray<[string, GenreName, number]> = [
-  ['Moth Parade', 'Post-punk', 12],
-  ['Holloway Static', 'Hardcore', 9],
-  ['Saltglass', 'Shoegaze', 7],
-  ['Ines Varga', 'Indie folk', 5],
-  ['Velvet Antenna', 'Synth-pop', 15],
-  ['The Narrow Sea', 'Dream pop', 4],
-  ['Grey Meridian', 'Post-punk', 6],
-  ['Fern & Fathom', 'Indie folk', 3],
-  ['Pale Harbour', 'Shoegaze', 8],
-  ['Copper Lungs', 'Hardcore', 11],
-  ['Silt Choir', 'Dream pop', 2],
-  ['Neon Psalter', 'Synth-pop', 10],
-  ['Ostrich Theory', 'Garage rock', 6],
-  ['Glasshouse Weather', 'Shoegaze', 13],
-  ['Lowtide Assembly', 'Jazz', 4],
-  ['Sunday Antlers', 'Garage rock', 10],
-  ['Västerhavet Kollektiv', 'Jazz', 1],
+/** Band name, its genres, and how many tour dates to generate. */
+const ARTISTS: ReadonlyArray<[string, GenreName[], number]> = [
+  ['Moth Parade', ['Post-punk'], 12],
+  ['Holloway Static', ['Hardcore', 'Post-punk'], 9],
+  ['Saltglass', ['Shoegaze', 'Dream pop'], 7],
+  ['Ines Varga', ['Indie folk'], 5],
+  ['Velvet Antenna', ['Synth-pop'], 15],
+  ['The Narrow Sea', ['Dream pop', 'Indie folk'], 4],
+  ['Grey Meridian', ['Post-punk', 'Synth-pop'], 6],
+  ['Fern & Fathom', ['Indie folk'], 3],
+  ['Pale Harbour', ['Shoegaze'], 8],
+  ['Copper Lungs', ['Hardcore', 'Garage rock'], 11],
+  ['Silt Choir', ['Dream pop'], 2],
+  ['Neon Psalter', ['Synth-pop', 'Post-punk', 'Dream pop'], 10],
+  ['Ostrich Theory', ['Garage rock'], 6],
+  ['Glasshouse Weather', ['Shoegaze', 'Dream pop', 'Post-punk'], 13],
+  ['Lowtide Assembly', ['Jazz'], 4],
+  ['Sunday Antlers', ['Garage rock', 'Post-punk'], 10],
+  ['Västerhavet Kollektiv', ['Jazz', 'Indie folk'], 1],
 ]
 
 /** [venue, city] */
@@ -67,8 +77,9 @@ const TOUR_WINDOW_DAYS = 180
 const DAY_MS = 24 * 60 * 60 * 1000
 
 try {
+  await migrateDatabase(db)
   await db.execute(
-    sql`truncate ${concertsTable}, ${artistsTable}, ${genresTable} restart identity cascade`,
+    sql`truncate ${concertsTable}, ${venuesTable}, ${citiesTable}, ${artistGenresTable}, ${artistsTable}, ${genresTable} restart identity cascade`,
   )
 
   const genres = await db
@@ -79,8 +90,28 @@ try {
 
   const artists = await db
     .insert(artistsTable)
+    .values(ARTISTS.map(([name]) => ({ name })))
+    .returning()
+
+  const artistGenres = artists.flatMap((artist, i) => {
+    const [, genreNames] = ARTISTS[i]!
+    return genreNames.map((name) => ({
+      artistId: artist.id,
+      genreId: genreId.get(name)!,
+    }))
+  })
+  await db.insert(artistGenresTable).values(artistGenres)
+
+  const cities = await db
+    .insert(citiesTable)
+    .values([...new Set(VENUES.map(([, city]) => city))].map((name) => ({ name })))
+    .returning()
+  const cityId = new Map(cities.map((c) => [c.name, c.id]))
+
+  const venues = await db
+    .insert(venuesTable)
     .values(
-      ARTISTS.map(([name, genre]) => ({ name, genreId: genreId.get(genre)! })),
+      VENUES.map(([name, city]) => ({ name, cityId: cityId.get(city)! })),
     )
     .returning()
 
@@ -89,22 +120,23 @@ try {
     const [, , dates] = ARTISTS[i]!
     const random = seededRandom(artist.name)
     return tourOffsets(dates, random).map((offset) => {
-      const [venue, city] = VENUES[Math.floor(random() * VENUES.length)]!
+      const venue = venues[Math.floor(random() * venues.length)]!
       const date = new Date(now + offset * DAY_MS)
       date.setUTCHours(19, 0, 0, 0)
       return {
         artistId: artist.id,
         addedAt: new Date(now - Math.floor(random() * 30) * DAY_MS),
         date,
-        city,
-        venue,
+        venueId: venue.id,
       }
     })
   })
   await db.insert(concertsTable).values(concerts)
 
   console.log(
-    `db:seed: inserted ${genres.length} genres, ${artists.length} artists, ${concerts.length} concerts`,
+    `db:seed: inserted ${genres.length} genres, ${artists.length} artists ` +
+      `(${artistGenres.length} genre links), ${cities.length} cities, ` +
+      `${venues.length} venues, ${concerts.length} concerts`,
   )
 } finally {
   await db.$client.end()

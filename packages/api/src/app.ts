@@ -2,14 +2,32 @@ import Fastify, {
   type FastifyInstance,
   type FastifyServerOptions,
 } from 'fastify'
-import { getAllConcerts } from './db/concerts.ts'
+import {
+  serializerCompiler,
+  validatorCompiler,
+} from 'fastify-type-provider-zod'
 
-export function app(options: FastifyServerOptions): FastifyInstance {
+import type { Database } from './db/index.ts'
+import { createConcertsRepository } from './modules/concerts/repository.ts'
+import { concertsRoutes } from './modules/concerts/routes.ts'
+
+export interface AppDependencies {
+  db: Database
+}
+
+export function app(
+  { db }: AppDependencies,
+  options: FastifyServerOptions,
+): FastifyInstance {
   const fastify = Fastify(options)
 
-  fastify.get('/', async function (request, reply) {
-    const concerts = await getAllConcerts()
-    reply.send({ concerts })
+  // Add schema validator and serializer
+  fastify.setValidatorCompiler(validatorCompiler)
+  fastify.setSerializerCompiler(serializerCompiler)
+
+  fastify.register(concertsRoutes, {
+    prefix: '/concerts',
+    concerts: createConcertsRepository(db),
   })
 
   return fastify

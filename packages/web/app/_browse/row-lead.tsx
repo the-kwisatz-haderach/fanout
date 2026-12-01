@@ -4,7 +4,7 @@ import { dateParts, fullDate } from "./format";
 /** What a date row leads with: its date (by band) or its band (by date). */
 export type RowLeadKind = "date" | "band";
 
-/** The row's large lead type. `className` carries per-date treatments (e.g. tickets). */
+/** The row's large lead type. `className` carries per-date treatments (e.g. near you). */
 export function RowLead({
   kind,
   concert,
@@ -19,16 +19,16 @@ export function RowLead({
       <span
         className={`min-w-0 font-display text-xl leading-none font-extrabold break-words uppercase ${className}`}
       >
-        {concert.band.name}
+        {concert.artist.name}
       </span>
     );
   }
 
-  const { day, month } = dateParts(concert.startsAt);
+  const { day, month } = dateParts(concert.date);
   return (
     <time
-      dateTime={concert.startsAt}
-      title={fullDate(concert.startsAt)}
+      dateTime={concert.date}
+      title={fullDate(concert.date)}
       className={`font-display text-2xl leading-none font-extrabold whitespace-nowrap uppercase ${className}`}
     >
       {day} {month}

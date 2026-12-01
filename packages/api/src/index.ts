@@ -1,15 +1,24 @@
 import { env } from './env.ts'
 import { app } from './app.ts'
+import { createDatabase, migrateDatabase } from './db/index.ts'
 
-const fastify = app({
-  logger: {
-    level: 'info',
-    transport: {
-      target: 'pino-pretty',
+const db = createDatabase(env.DATABASE_URL)
+await migrateDatabase(db)
+
+const fastify = app(
+  { db },
+  {
+    logger: {
+      level: env.LOG_LEVEL,
+      transport: {
+        target: 'pino-pretty',
+      },
     },
+    trustProxy: true,
   },
-  trustProxy: true,
-})
+)
+
+fastify.addHook('onClose', () => db.$client.end())
 
 fastify.listen(
   {

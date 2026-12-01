@@ -3,15 +3,14 @@
  * The next api start (or `db:seed`) re-applies all migrations from scratch.
  */
 import { sql } from 'drizzle-orm'
-import { drizzle } from 'drizzle-orm/node-postgres'
 
 import { env } from '../env.ts'
+import { createDatabase } from './index.ts'
 import { assertLocalDatabase } from './local-only.ts'
 
 assertLocalDatabase('db:drop')
 
-// Its own connection: importing `./index.ts` would run migrations first.
-const db = drizzle(env.DATABASE_URL)
+const db = createDatabase(env.DATABASE_URL)
 
 try {
   await db.execute(sql`drop schema if exists drizzle cascade`)

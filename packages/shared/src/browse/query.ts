@@ -18,8 +18,6 @@ export const BrowseQuery = z.object({
   dateRangeId: DateRangeId,
   /** Hide dates that aren't near you. Ignored when no city is selected. */
   nearMeOnly: z.boolean(),
-  /** Keep only dates where a going fan shares your bands. */
-  fansLikeMeOnly: z.boolean(),
   /** Columns by band, or day headings by date. */
   grouping: Grouping,
   /** Only show dates at this venue (chosen from the top-bar search). `null` is any venue. */
@@ -33,7 +31,6 @@ export const DEFAULT_BROWSE_QUERY: BrowseQuery = {
   cityId: null,
   dateRangeId: DEFAULT_DATE_RANGE_ID,
   nearMeOnly: false,
-  fansLikeMeOnly: false,
   grouping: 'band',
   venueId: null,
 }

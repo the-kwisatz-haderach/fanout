@@ -20,7 +20,6 @@ import { DayColumns } from "./day-columns";
 import { EmptyResult } from "./empty-result";
 import { GroupingControl } from "./grouping-control";
 import { GenreFilter } from "./panel/genre-filter";
-import { FansLikeMeToggle } from "./panel/fans-like-me-toggle";
 import { NearMeToggle } from "./panel/near-me-toggle";
 import { VenueFilter } from "./panel/venue-filter";
 import { YourBands } from "./panel/your-bands";
@@ -54,7 +53,6 @@ export function BrowseClient({
     setBandIds,
     setGenreIds,
     setNearMeOnly,
-    setFansLikeMeOnly,
     setGrouping,
     setVenueId,
     clearFilters,
@@ -80,7 +78,6 @@ export function BrowseClient({
             onChange={setNearMeOnly}
             noCity={query.cityId === null}
           />
-          <FansLikeMeToggle checked={query.fansLikeMeOnly} onChange={setFansLikeMeOnly} />
         </>
       }
       results={
