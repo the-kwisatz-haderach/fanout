@@ -1,28 +1,23 @@
 import { sql } from 'drizzle-orm'
 import { afterAll, beforeEach, inject } from 'vitest'
-import { app } from '../app.ts'
+import { app as createApp } from '../app.ts'
 import { createDatabase, type Database } from '../db/index.ts'
 
-/**
- * Builds the app against the run's test database through the production
- * `app({ db })` factory, empties every table before each test, and closes the
- * app and database when the calling test file finishes.
- * Call it once at the top of a test file or `describe` block.
- */
+/** Call it once per test file: it registers `beforeEach` and `afterAll` hooks. */
 export function setupTestApp() {
   const db = createDatabase(inject('databaseUrl'))
-  const fastify = app({ db }, { logger: false })
+  const app = createApp({ db }, { logger: false })
 
   beforeEach(async () => {
     await emptyAllTables(db)
   })
 
   afterAll(async () => {
-    await fastify.close()
+    await app.close()
     await db.$client.end()
   })
 
-  return { app: fastify, db }
+  return { app, db }
 }
 
 // Lists the tables at run time so tables added by future migrations are

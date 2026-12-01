@@ -89,10 +89,7 @@ export async function insertArtist(
   return { ...artist!, genres }
 }
 
-/**
- * Inserts a Concert along with a new Artist (with one Genre), Venue and City.
- * Override only the fields a test cares about, nested ones included.
- */
+/** Every call inserts a new Artist, Genre, Venue and City; none are reused. */
 export async function insertConcert(
   db: Database,
   {

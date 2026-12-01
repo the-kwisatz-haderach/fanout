@@ -4,6 +4,7 @@ allowBuilds:
   esbuild: true
   sharp: false
   unrs-resolver: false
+  # Testcontainers' native deps below; their build scripts aren't needed.
   cpu-features: false
   protobufjs: false
   ssh2: false
