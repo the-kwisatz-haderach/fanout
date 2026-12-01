@@ -8,19 +8,19 @@ export type Grouping = z.infer<typeof Grouping>
 
 /** What the visitor asked to see. `browse()` applies every field. */
 export const BrowseQuery = z.object({
-  /** The visitor's artists, in the order they chose them. One column per known artist. */
+  /** Your Artists, in the order the visitor picked them. One column per known artist. */
   artistIds: z.array(z.string()),
   /** Only show artists in any of these genres. Empty means all genres. */
   genreIds: z.array(z.string()),
-  /** The visitor's city; dates there are "near you". `null` is any city. */
+  /** The visitor's city; concerts there are "near you". `null` is any city. */
   cityId: z.string().nullable(),
-  /** Window of upcoming dates to show, counted from the day of `BrowseContext.now`. */
+  /** Window of upcoming Days to show, counted from the day of `BrowseContext.now`. */
   dateRangeId: DateRangeId,
-  /** Hide dates that aren't near you. Ignored when no city is selected. */
+  /** Hide concerts that aren't near you. Ignored when no city is selected. */
   nearMeOnly: z.boolean(),
   /** Columns by artist, or day headings by date. */
   grouping: Grouping,
-  /** Only show dates at this venue (chosen from the top-bar search). `null` is any venue. */
+  /** Only show concerts at this venue (chosen from the top-bar search). `null` is any venue. */
   venueId: z.string().nullable(),
 })
 export type BrowseQuery = z.infer<typeof BrowseQuery>

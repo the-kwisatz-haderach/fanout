@@ -66,12 +66,12 @@ export const SAMPLE_GENRES = {
   jazz: genre("jazz", "Jazz"),
 } satisfies Record<string, Genre>;
 
-/** An artist plus how its sample tour is generated. */
+/** An artist plus how its sample concerts are generated. */
 export interface SampleArtistSpec {
   artist: Artist;
-  /** Number of tour dates, 1–15. */
-  dates: number;
-  /** Never play the default city, so "no dates near you" is reachable. */
+  /** Number of concerts, 1–15. */
+  concertCount: number;
+  /** Never play the default city, so "no concerts near you" is reachable. */
   skipsDefaultCity?: boolean;
 }
 
@@ -80,9 +80,9 @@ const spec = (
   id: string,
   name: string,
   genres: Genre[],
-  dates: number,
+  concertCount: number,
   skipsDefaultCity = false,
-): SampleArtistSpec => ({ artist: { id, name, genres }, dates, skipsDefaultCity });
+): SampleArtistSpec => ({ artist: { id, name, genres }, concertCount, skipsDefaultCity });
 
 export const SAMPLE_ARTIST_SPECS: readonly SampleArtistSpec[] = [
   spec("moth-parade", "Moth Parade", [g.postPunk], 12),

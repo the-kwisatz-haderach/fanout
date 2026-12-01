@@ -10,7 +10,7 @@ export type ConcertFilter = (
   context: BrowseContext,
 ) => boolean
 
-const isFollowedArtist: ConcertFilter = (concert, query) =>
+const isYourArtist: ConcertFilter = (concert, query) =>
   query.artistIds.includes(concert.artist.id)
 
 /** Whether an artist plays any of the chosen genres. No chosen genres means every artist. */
@@ -24,7 +24,7 @@ export function isInChosenGenres(artist: Artist, query: BrowseQuery): boolean {
 const isInGenres: ConcertFilter = (concert, query) =>
   isInChosenGenres(concert.artist, query)
 
-/** Upcoming dates in the chosen window: from the start of today, for the range's number of days. */
+/** Upcoming concerts in the chosen window: from the start of today, for the range's number of days. */
 const isInDateRange: ConcertFilter = (concert, query, { now }) => {
   const range = DATE_RANGES.find((r) => r.id === query.dateRangeId)
   const firstDay = startOfDay(now)
@@ -41,7 +41,7 @@ const isAtVenue: ConcertFilter = (concert, query) =>
 
 /** Every filter a concert must pass to be shown. Add one entry per filter. */
 const FILTERS: readonly ConcertFilter[] = [
-  isFollowedArtist,
+  isYourArtist,
   isInGenres,
   isInDateRange,
   isAtVenue,

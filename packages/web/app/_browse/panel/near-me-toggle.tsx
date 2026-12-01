@@ -1,4 +1,4 @@
-/** The "only dates near me" toggle: hides dates that aren't near the visitor's city. */
+/** The "only concerts near me" toggle: hides concerts that aren't near the visitor's city. */
 export function NearMeToggle({
   checked,
   onChange,
@@ -20,7 +20,7 @@ export function NearMeToggle({
         className="mt-0.5 size-5 shrink-0 accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       />
       <span>
-        Only dates near me
+        Only concerts near me
         {noCity && (
           <span id="near-me-no-city" className="block text-sm font-normal">
             Choose a city to use this.

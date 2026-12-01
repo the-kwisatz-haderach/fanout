@@ -3,7 +3,7 @@
 import { DATE_RANGES, type DateRangeId } from "@fanout/shared";
 import { useBrowseQueryContext } from "./use-browse-query";
 
-/** The window of upcoming dates to show. */
+/** The window of upcoming Days to show. */
 export function DateRangeSelect({ className }: { className: string }) {
   const { query, setDateRangeId } = useBrowseQueryContext();
 

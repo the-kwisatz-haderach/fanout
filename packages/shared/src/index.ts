@@ -56,11 +56,11 @@ export type {
   ArtistGroupedResult,
   ArtistSource,
   BrowseResult,
-  DateEntry,
+  ConcertEntry,
   DateGroupedResult,
   DayGroup,
   EmptyReason,
-  TourSummary,
+  ShownConcertsSummary,
 } from './browse/result.ts'
 
-export { toggleMarkedConcert } from './marked-concerts.ts'
+export { toggleInterestedConcert } from './interested-concerts.ts'

@@ -1,6 +1,6 @@
 import type { DayGroup } from "@fanout/shared";
 import { ColumnGrid, topRuleClass } from "./column-grid";
-import { DateRow } from "./date-row";
+import { ConcertRow } from "./concert-row";
 import { dayHeading, fullDate } from "./format";
 
 /** The by-date result: one column per day, in the order the browse module gives. */
@@ -24,8 +24,8 @@ export function DayColumns({ days }: { days: readonly DayGroup[] }) {
               </time>
             </h2>
             <ol className="mt-3 divide-y divide-bone/15">
-              {day.dates.map((entry) => (
-                <DateRow key={entry.concert.id} entry={entry} lead="artist" />
+              {day.concerts.map((entry) => (
+                <ConcertRow key={entry.concert.id} entry={entry} lead="artist" />
               ))}
             </ol>
           </section>

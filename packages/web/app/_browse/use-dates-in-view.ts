@@ -7,7 +7,7 @@ import { dateSpan, type DateSpan } from "@fanout/shared";
 const STICKY_BAR_MARGIN = "-64px 0px 0px 0px";
 
 /**
- * The first and last date among the date rows (`[data-starts-at]`) currently on screen
+ * The first and last date among the concert rows (`[data-starts-at]`) currently on screen
  * inside `container`, or `null` before anything is measured or when none is visible.
  * Re-observes the rows whenever `remeasureWhen` changes (pass the rendered result).
  */

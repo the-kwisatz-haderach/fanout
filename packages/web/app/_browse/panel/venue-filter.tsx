@@ -24,7 +24,7 @@ export function VenueFilter({
       >
         Venue
       </h2>
-      <p className="mt-2 text-sm">Only dates at this venue.</p>
+      <p className="mt-2 text-sm">Only concerts at this venue.</p>
       <button
         type="button"
         onClick={onClear}

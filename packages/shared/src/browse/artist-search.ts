@@ -5,15 +5,15 @@ export const ARTIST_MATCH_LIMIT = 8
 
 /**
  * Artists the visitor could add for the search text: matched like `searchByName`,
- * leaving out artists already chosen, at most `ARTIST_MATCH_LIMIT`.
+ * leaving out Your Artists, at most `ARTIST_MATCH_LIMIT`.
  */
 export function searchArtists(
   artists: readonly Artist[],
   text: string,
-  chosenIds: readonly string[],
+  yourArtistIds: readonly string[],
 ): Artist[] {
   return searchByName(artists, text)
-    .filter((artist) => !chosenIds.includes(artist.id))
+    .filter((artist) => !yourArtistIds.includes(artist.id))
     .slice(0, ARTIST_MATCH_LIMIT)
 }
 

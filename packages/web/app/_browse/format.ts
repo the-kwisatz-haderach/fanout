@@ -3,7 +3,7 @@ import {
   plural,
   type DateSpan,
   type IsoDatetime,
-  type TourSummary,
+  type ShownConcertsSummary,
 } from "@fanout/shared";
 
 /*
@@ -30,7 +30,7 @@ const full = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
-/** Short parts for a date row, e.g. `{ day: "Fri 4", month: "Dec" }`. */
+/** Short parts for a concert row's start time, e.g. `{ day: "Fri 4", month: "Dec" }`. */
 export function dateParts(datetime: IsoDatetime): { day: string; month: string } {
   const date = new Date(datetime);
   return { day: weekdayDay.format(date), month: month.format(date) };
@@ -41,9 +41,9 @@ export function fullDate(datetime: IsoDatetime): string {
   return full.format(new Date(datetime));
 }
 
-/** e.g. "12 dates · 7 cities · 3 Dec – 14 Apr". */
-export function tourSummaryLine({ dateCount, cityCount, span }: TourSummary): string {
-  return [plural(dateCount, "date"), plural(cityCount, "city", "cities"), dateSpanLabel(span)].join(
+/** e.g. "12 concerts · 7 cities · 3 Dec – 14 Apr". */
+export function shownConcertsSummaryLine({ concertCount, cityCount, span }: ShownConcertsSummary): string {
+  return [plural(concertCount, "concert"), plural(cityCount, "city", "cities"), dateSpanLabel(span)].join(
     " · ",
   );
 }

@@ -23,7 +23,7 @@ const GROUPS = [
 /**
  * The top-bar search: a combobox listing matching artists, genres and venues, grouped
  * by kind. Choosing an artist adds it (or scrolls to its column if already yours),
- * a genre checks that genre filter, a venue filters to that venue's dates.
+ * a genre checks that genre filter, a venue filters to that venue's concerts.
  */
 export function TopSearch({ catalog, className }: { catalog: SearchCatalog; className: string }) {
   const id = useId();

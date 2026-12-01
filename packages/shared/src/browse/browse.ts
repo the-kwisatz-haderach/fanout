@@ -34,7 +34,7 @@ export function browse(
 }
 
 /**
- * The visitor's artists when they have chosen any; otherwise the most popular artists
+ * Your Artists when the visitor has picked any; otherwise the most popular artists
  * among the concerts the rest of the query lets through, so the page is never empty.
  */
 function artistsToShow(
@@ -43,8 +43,8 @@ function artistsToShow(
   context: BrowseContext,
 ): { source: ArtistSource; artists: Artist[] } {
   if (query.artistIds.length > 0)
-    return { source: 'yours', artists: followedArtists(concerts, query) }
-  // Every filter except "followed artist": a concert counts if its own artist were followed.
+    return { source: 'yours', artists: yourArtists(concerts, query) }
+  // Every filter except Your Artists: a concert counts if its own artist were one of them.
   const candidates = concerts.filter((concert) =>
     matchesQuery(concert, { ...query, artistIds: [concert.artist.id] }, context),
   )
@@ -53,7 +53,7 @@ function artistsToShow(
 
 /**
  * Why nothing is shown. Filters are the cause unless the artists in question (the
- * visitor's own, or with none chosen, every artist) have no upcoming dates at all.
+ * visitor's own, or with none picked, every artist) have no upcoming concerts at all.
  */
 function emptyReason(
   concerts: readonly Concert[],
@@ -70,8 +70,8 @@ function emptyReason(
   return hasUpcoming ? 'filters-too-narrow' : 'no-artists'
 }
 
-/** The query's artists that appear in the data and pass the genre filter. */
-function followedArtists(
+/** Your Artists: the query's artists that appear in the data and pass the genre filter. */
+function yourArtists(
   concerts: readonly Concert[],
   query: BrowseQuery,
 ): Artist[] {

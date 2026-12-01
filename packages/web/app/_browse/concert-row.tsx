@@ -1,15 +1,15 @@
 import Link from "next/link";
-import type { DateEntry } from "@fanout/shared";
-import { MarkToggle } from "./mark-toggle";
+import type { ConcertEntry } from "@fanout/shared";
+import { InterestedToggle } from "./interested-toggle";
 import { nearLeadClass, NearYouLabel } from "./near-you";
 import { RowLead, type RowLeadKind } from "./row-lead";
 
 /**
- * One tour date: date (or artist, when grouped by date), city and, when near you, venue,
- * linking to its concert, with a toggle to mark it. `data-starts-at` lets the sticky
- * bar track which dates are in view.
+ * One concert: its start time (or artist, when grouped by date), city and, when near you,
+ * venue, linking to the concert, with a toggle for being interested in it.
+ * `data-starts-at` lets the sticky bar track which days are in view.
  */
-export function DateRow({ entry, lead = "date" }: { entry: DateEntry; lead?: RowLeadKind }) {
+export function ConcertRow({ entry, lead = "date" }: { entry: ConcertEntry; lead?: RowLeadKind }) {
   const { concert } = entry;
 
   return (
@@ -36,7 +36,7 @@ export function DateRow({ entry, lead = "date" }: { entry: DateEntry; lead?: Row
           )}
         </span>
       </Link>
-      <MarkToggle concert={concert} />
+      <InterestedToggle concert={concert} />
     </li>
   );
 }
