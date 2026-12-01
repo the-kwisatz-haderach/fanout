@@ -1,0 +1,73 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "69b52607-fb88-47cb-b088-25154f25ae5a",
+  "prevIds": [
+    "e080839d-7f5f-4e88-8533-5ef739719e7f"
+  ],
+  "footprints": [
+    {
+      "statementType": "rename_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "concerts",
+        "date"
+      ],
+      "writes": [
+        "s|col|public.concerts.date",
+        "n|col|public.concerts.date",
+        "s|col|public.concerts.starts_at",
+        "n|col|public.concerts.starts_at"
+      ],
+      "reads": [
+        "n|tbl|public.concerts",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "cities",
+        "timezone"
+      ],
+      "writes": [
+        "s|col|public.cities.timezone",
+        "n|col|public.cities.timezone",
+        "e|col|public.cities.timezone"
+      ],
+      "reads": [
+        "n|tbl|public.cities",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "columns\u0000[\"public\",\"concerts\",\"date\"]",
+      "set": {
+        "name": "starts_at"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cities",
+        "name": "timezone",
+        "type": "varchar(64)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

@@ -44,7 +44,7 @@ describe('GET /concerts', () => {
       {
         id: concert.id,
         addedAt: concert.addedAt.toISOString(),
-        date: concert.date.toISOString(),
+        startsAt: concert.startsAt.toISOString(),
         artist: {
           id: concert.artist.id,
           name: 'Fever Ray',
@@ -56,29 +56,33 @@ describe('GET /concerts', () => {
         venue: {
           id: concert.venue.id,
           name: 'Debaser',
-          city: { id: concert.venue.city.id, name: 'Stockholm' },
+          city: {
+            id: concert.venue.city.id,
+            name: 'Stockholm',
+            timezone: 'Europe/Stockholm',
+          },
         },
       },
     ])
   })
 
-  it('orders Concerts by date, then by id for Concerts on the same date', async () => {
-    const sameDate = new Date('2030-03-10T20:00:00.000Z')
+  it('orders Concerts by start time, then by id for Concerts starting at the same time', async () => {
+    const sameStartTime = new Date('2030-03-10T20:00:00.000Z')
     await insertConcert(db, {
       id: '00000000-0000-4000-8000-000000000003',
-      date: new Date('2030-03-12T20:00:00.000Z'),
+      startsAt: new Date('2030-03-12T20:00:00.000Z'),
     })
     await insertConcert(db, {
       id: '00000000-0000-4000-8000-000000000002',
-      date: sameDate,
+      startsAt: sameStartTime,
     })
     await insertConcert(db, {
       id: '00000000-0000-4000-8000-000000000004',
-      date: new Date('2030-03-01T20:00:00.000Z'),
+      startsAt: new Date('2030-03-01T20:00:00.000Z'),
     })
     await insertConcert(db, {
       id: '00000000-0000-4000-8000-000000000001',
-      date: sameDate,
+      startsAt: sameStartTime,
     })
 
     const response = await app.inject({ method: 'GET', url: '/concerts' })
@@ -94,10 +98,10 @@ describe('GET /concerts', () => {
     ])
   })
 
-  it('returns dates as ISO datetime strings that satisfy ConcertResponse', async () => {
+  it('returns start times as ISO datetime strings that satisfy ConcertResponse', async () => {
     await insertConcert(db, {
       addedAt: new Date('2030-01-15T09:30:00.000Z'),
-      date: new Date('2030-04-20T19:00:00.000Z'),
+      startsAt: new Date('2030-04-20T19:00:00.000Z'),
     })
 
     const response = await app.inject({ method: 'GET', url: '/concerts' })
@@ -106,7 +110,7 @@ describe('GET /concerts', () => {
     const body = ConcertResponse.parse(response.json())
     expect(body.concerts[0]).toMatchObject({
       addedAt: '2030-01-15T09:30:00.000Z',
-      date: '2030-04-20T19:00:00.000Z',
+      startsAt: '2030-04-20T19:00:00.000Z',
     })
   })
 })

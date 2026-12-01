@@ -14,7 +14,7 @@ export const BrowseQuery = z.object({
   genreIds: z.array(z.string()),
   /** The visitor's city; concerts there are "near you". `null` is any city. */
   cityId: z.string().nullable(),
-  /** Window of upcoming Days to show, counted from the day of `BrowseContext.now`. */
+  /** Window of upcoming Days to show, counted from today where each Venue is. */
   dateRangeId: DateRangeId,
   /** Hide concerts that aren't near you. Ignored when no city is selected. */
   nearMeOnly: z.boolean(),
@@ -37,6 +37,6 @@ export const DEFAULT_BROWSE_QUERY: BrowseQuery = {
 
 /** Facts about the moment of browsing that aren't the visitor's choice. */
 export interface BrowseContext {
-  /** Concerts on days before this one are past. */
+  /** Concerts on Days before this one, where their Venue is, are past. */
   now: IsoDatetime
 }

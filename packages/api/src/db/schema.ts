@@ -36,6 +36,8 @@ export const artistsTable = snakeCase.table('artists', {
 export const citiesTable = snakeCase.table('cities', {
   id: uuid().primaryKey().defaultRandom(),
   name: varchar({ length: 255 }).notNull(),
+  /** IANA timezone, e.g. `Europe/Berlin`. See docs/adr/0001-timezone-on-city.md. */
+  timezone: varchar({ length: 64 }).notNull(),
 })
 
 export const venuesTable = snakeCase.table('venues', {
@@ -52,7 +54,7 @@ export const concertsTable = snakeCase.table('concerts', {
     .references(() => artistsTable.id)
     .notNull(),
   addedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
-  date: timestamp({ withTimezone: true }).notNull(),
+  startsAt: timestamp({ withTimezone: true }).notNull(),
   venueId: uuid()
     .references(() => venuesTable.id)
     .notNull(),

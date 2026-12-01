@@ -1,4 +1,4 @@
-import { bySoonest, type Artist, type Concert } from '../concert.ts'
+import { bySoonest, concertDay, type Artist, type Concert } from '../concert.ts'
 import { hasNoConcertsNear, isNear } from './near-me.ts'
 import type { BrowseQuery } from './query.ts'
 import type { ArtistGroup, ConcertEntry, ShownConcertsSummary } from './result.ts'
@@ -27,7 +27,7 @@ export function groupByArtist(
       concertCount: entries.length,
       cityCount: new Set(artistConcerts.map((concert) => concert.venue.city.id))
         .size,
-      span: { first: first.date, last: last.date },
+      span: { first: concertDay(first), last: concertDay(last) },
     }
     return [
       {

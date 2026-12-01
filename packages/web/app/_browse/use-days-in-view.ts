@@ -1,21 +1,21 @@
 "use client";
 
 import { useEffect, useState, type RefObject } from "react";
-import { dateSpan, type DateSpan } from "@fanout/shared";
+import { Day, daySpan, type DaySpan } from "@fanout/shared";
 
 /** Space the sticky date-range bar covers at the top of the viewport (4rem; rootMargin only takes px or %). */
 const STICKY_BAR_MARGIN = "-64px 0px 0px 0px";
 
 /**
- * The first and last date among the concert rows (`[data-starts-at]`) currently on screen
+ * The first and last Day among the concert rows (`[data-day]`) currently on screen
  * inside `container`, or `null` before anything is measured or when none is visible.
  * Re-observes the rows whenever `remeasureWhen` changes (pass the rendered result).
  */
-export function useDatesInView(
+export function useDaysInView(
   container: RefObject<HTMLElement | null>,
   remeasureWhen: unknown,
-): DateSpan | null {
-  const [span, setSpan] = useState<DateSpan | null>(null);
+): DaySpan | null {
+  const [span, setSpan] = useState<DaySpan | null>(null);
 
   useEffect(() => {
     const root = container.current;
@@ -29,12 +29,12 @@ export function useDatesInView(
           if (entry.isIntersecting) visible.add(row);
           else visible.delete(row);
         }
-        setSpan(dateSpan([...visible].flatMap((row) => row.dataset.startsAt ?? [])));
+        setSpan(daySpan([...visible].map((row) => Day.parse(row.dataset.day))));
       },
       { rootMargin: STICKY_BAR_MARGIN },
     );
 
-    root.querySelectorAll<HTMLElement>("[data-starts-at]").forEach((row) => observer.observe(row));
+    root.querySelectorAll<HTMLElement>("[data-day]").forEach((row) => observer.observe(row));
     return () => observer.disconnect();
   }, [container, remeasureWhen]);
 

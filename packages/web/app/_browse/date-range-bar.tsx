@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import type { DateSpan } from "@fanout/shared";
-import { dateSpanLabel } from "./format";
+import type { DaySpan } from "@fanout/shared";
+import { daySpanLabel } from "./format";
 
 /**
  * Sticky bar above the results: the date range currently in view, plus the results'
@@ -11,7 +11,7 @@ export function DateRangeBar({
   children,
 }: {
   /** `null` when no concerts are shown; `undefined` while results load. */
-  span: DateSpan | null | undefined;
+  span: DaySpan | null | undefined;
   children?: ReactNode;
 }) {
   return (
@@ -20,8 +20,8 @@ export function DateRangeBar({
         <div aria-hidden className="h-6 w-40 animate-pulse bg-bone/10 motion-reduce:animate-none" />
       ) : (
         <p className="font-display text-2xl leading-none font-extrabold uppercase">
-          <span className="sr-only">Dates in view: </span>
-          {span ? dateSpanLabel(span) : "No concerts"}
+          <span className="sr-only">Days in view: </span>
+          {span ? daySpanLabel(span) : "No concerts"}
         </p>
       )}
       {children}

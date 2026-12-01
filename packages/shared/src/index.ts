@@ -5,15 +5,9 @@ export {
 } from './date-range.ts'
 export type { DateRange } from './date-range.ts'
 
-export {
-  addDays,
-  compareDatetimes,
-  dateSpan,
-  isSameDay,
-  IsoDatetime,
-  startOfDay,
-} from './iso-date.ts'
-export type { DateSpan } from './iso-date.ts'
+export { addDays, compareDatetimes, IsoDatetime } from './iso-date.ts'
+export { Day, dayOf, daysAfter, daySpan, Timezone } from './day.ts'
+export type { DaySpan } from './day.ts'
 export { findById } from './find-by-id.ts'
 export { plural } from './plural.ts'
 
@@ -23,6 +17,7 @@ export {
   Concert,
   Genre,
   Venue,
+  concertDay,
   venueLabel,
   ConcertResponse,
 } from './concert.ts'
