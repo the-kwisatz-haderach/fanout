@@ -1,0 +1,7 @@
+# Runs the same checks as CI. Turborepo's cache skips packages that haven't changed.
+pre-commit:
+  commands:
+    lint:
+      run: pnpm lint
+    typecheck:
+      run: pnpm typecheck

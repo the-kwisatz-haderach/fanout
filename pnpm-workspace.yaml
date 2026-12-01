@@ -4,6 +4,8 @@ allowBuilds:
   esbuild: true
   sharp: false
   unrs-resolver: false
+  # The root `prepare` script installs the git hooks instead.
+  lefthook: false
   # Testcontainers' native deps below; their build scripts aren't needed.
   cpu-features: false
   protobufjs: false
