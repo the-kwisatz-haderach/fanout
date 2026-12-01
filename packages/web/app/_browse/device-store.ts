@@ -92,5 +92,5 @@ export const savedArtistIds = deviceValue<string[]>("fanout:artist-ids", [], isS
  */
 export const savedFilters = deviceValue<unknown>("fanout:filters", null, (stored) => stored);
 
-/** Concert ids of the shows the visitor has marked, in the order they marked them. */
-export const savedMarkedShowIds = deviceValue<string[]>("fanout:marked-show-ids", [], isStringArray);
+/** Concert ids of the concerts the visitor has marked, in the order they marked them. */
+export const savedMarkedConcertIds = deviceValue<string[]>("fanout:marked-concert-ids", [], isStringArray);

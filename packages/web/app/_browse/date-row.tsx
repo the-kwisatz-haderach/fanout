@@ -6,7 +6,7 @@ import { RowLead, type RowLeadKind } from "./row-lead";
 
 /**
  * One tour date: date (or artist, when grouped by date), city and, when near you, venue,
- * linking to its concert, with a toggle to mark the show. `data-starts-at` lets the sticky
+ * linking to its concert, with a toggle to mark it. `data-starts-at` lets the sticky
  * bar track which dates are in view.
  */
 export function DateRow({ entry, lead = "date" }: { entry: DateEntry; lead?: RowLeadKind }) {

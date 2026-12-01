@@ -37,6 +37,6 @@ export const DEFAULT_BROWSE_QUERY: BrowseQuery = {
 
 /** Facts about the moment of browsing that aren't the visitor's choice. */
 export interface BrowseContext {
-  /** Shows on days before this one are past. */
+  /** Concerts on days before this one are past. */
   now: IsoDatetime
 }

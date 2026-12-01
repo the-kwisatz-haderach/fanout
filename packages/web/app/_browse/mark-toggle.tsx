@@ -2,15 +2,15 @@
 
 import type { Concert } from "@fanout/shared";
 import { fullDate } from "./format";
-import { useMarkedShow } from "./use-marked-shows";
+import { useMarkedConcert } from "./use-marked-concerts";
 
 /**
- * Toggle to mark a show for the visitor's shortlist. The visible word stays "Mark" so
+ * Toggle to mark a concert for the visitor's shortlist. The visible word stays "Mark" so
  * the accessible name contains it; marked is shown by reversed type and a tick, and
  * announced through `aria-pressed`.
  */
 export function MarkToggle({ concert }: { concert: Concert }) {
-  const { marked, toggle } = useMarkedShow(concert.id);
+  const { marked, toggle } = useMarkedConcert(concert.id);
 
   return (
     <button
