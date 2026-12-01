@@ -1,4 +1,4 @@
-# Runs the same checks as CI. Turborepo's cache skips packages that haven't changed.
+# Runs CI's lint and typecheck (tests run in CI only). Turborepo's cache skips unchanged packages.
 pre-commit:
   commands:
     lint:
