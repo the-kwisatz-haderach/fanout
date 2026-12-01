@@ -1,10 +1,14 @@
 /**
- * Fills the local database with fictional dummy data. Re-runnable: it empties
- * the tables first, after applying any pending migrations.
- *
- * Cities are real places; every artist and venue is invented.
+ * Fills the local database with the sample catalog and generated Concerts. Re-runnable:
+ * it empties the tables first, after applying any pending migrations.
  */
-import { dayOf, daysAfter, Timezone } from '@fanout/shared'
+import { dayOf, daysAfter } from '@fanout/shared'
+import {
+  SAMPLE_ARTIST_SPECS,
+  SAMPLE_CITIES,
+  SAMPLE_GENRES,
+  SAMPLE_VENUES,
+} from '@fanout/shared/sample-catalog'
 import { sql } from 'drizzle-orm'
 
 import { defined } from '../defined.ts'
@@ -25,76 +29,6 @@ assertLocalDatabase('db:seed')
 
 const db = createDatabase(env.DATABASE_URL)
 
-const GENRES = [
-  'Post-punk',
-  'Shoegaze',
-  'Indie folk',
-  'Synth-pop',
-  'Hardcore',
-  'Dream pop',
-  'Garage rock',
-  'Jazz',
-] as const
-
-type GenreName = (typeof GENRES)[number]
-
-/** Artist name, its genres, and how many tour dates to generate. */
-const ARTISTS: readonly [string, GenreName[], number][] = [
-  ['Moth Parade', ['Post-punk'], 12],
-  ['Holloway Static', ['Hardcore', 'Post-punk'], 9],
-  ['Saltglass', ['Shoegaze', 'Dream pop'], 7],
-  ['Ines Varga', ['Indie folk'], 5],
-  ['Velvet Antenna', ['Synth-pop'], 15],
-  ['The Narrow Sea', ['Dream pop', 'Indie folk'], 4],
-  ['Grey Meridian', ['Post-punk', 'Synth-pop'], 6],
-  ['Fern & Fathom', ['Indie folk'], 3],
-  ['Pale Harbour', ['Shoegaze'], 8],
-  ['Copper Lungs', ['Hardcore', 'Garage rock'], 11],
-  ['Silt Choir', ['Dream pop'], 2],
-  ['Neon Psalter', ['Synth-pop', 'Post-punk', 'Dream pop'], 10],
-  ['Ostrich Theory', ['Garage rock'], 6],
-  ['Glasshouse Weather', ['Shoegaze', 'Dream pop', 'Post-punk'], 13],
-  ['Lowtide Assembly', ['Jazz'], 4],
-  ['Sunday Antlers', ['Garage rock', 'Post-punk'], 10],
-  ['Västerhavet Kollektiv', ['Jazz', 'Indie folk'], 1],
-]
-
-/** [venue, city] */
-const VENUES: readonly [string, string][] = [
-  ['Northgate Hall', 'Stockholm'],
-  ['Södra Lampan', 'Stockholm'],
-  ['Kollektiv', 'Gothenburg'],
-  ['Pier 9', 'Gothenburg'],
-  ['The Lantern Room', 'Malmö'],
-  ['Grünerløkka Sound House', 'Oslo'],
-  ['Vester Bunker', 'Copenhagen'],
-  ['Spree Pumpwerk', 'Berlin'],
-  ['Dockside Kantine', 'Hamburg'],
-  ['De Groene Sluis', 'Amsterdam'],
-  ["The Cartographers' Arms", 'London'],
-  ['Ancoats Boiler Room', 'Manchester'],
-  ['Bowery Lamp Works', 'New York'],
-  ['Gowanus Signal Box', 'New York'],
-  ['Echo Basin', 'Los Angeles'],
-]
-
-const CITY_TIMEZONES: Record<string, Timezone> = Object.fromEntries(
-  Object.entries({
-    Stockholm: 'Europe/Stockholm',
-    Gothenburg: 'Europe/Stockholm',
-    Malmö: 'Europe/Stockholm',
-    Oslo: 'Europe/Oslo',
-    Copenhagen: 'Europe/Copenhagen',
-    Berlin: 'Europe/Berlin',
-    Hamburg: 'Europe/Berlin',
-    Amsterdam: 'Europe/Amsterdam',
-    London: 'Europe/London',
-    Manchester: 'Europe/London',
-    'New York': 'America/New_York',
-    'Los Angeles': 'America/Los_Angeles',
-  }).map(([city, timezone]) => [city, Timezone.parse(timezone)]),
-)
-
 /** Local start times: mostly evening Concerts, with the odd club night just after midnight. */
 const START_TIMES: readonly [hour: number, minute: number][] = [
   [19, 0],
@@ -111,68 +45,37 @@ const START_TIMES: readonly [hour: number, minute: number][] = [
 const TOUR_WINDOW_DAYS = 180
 const DAY_MS = 24 * 60 * 60 * 1000
 
-function cityTimezone(city: string): Timezone {
-  return defined(CITY_TIMEZONES[city], `timezone of ${city}`)
-}
-
 try {
   await migrateDatabase(db)
   await db.execute(
     sql`truncate ${concertsTable}, ${venuesTable}, ${citiesTable}, ${artistGenresTable}, ${artistsTable}, ${genresTable} restart identity cascade`,
   )
 
-  const genres = await db
-    .insert(genresTable)
-    .values(GENRES.map((name) => ({ name })))
-    .returning()
-  const genreId = new Map(genres.map((g) => [g.name, g.id]))
+  const genres = Object.values(SAMPLE_GENRES)
+  await db.insert(genresTable).values(genres)
 
-  const artists = await db
-    .insert(artistsTable)
-    .values(ARTISTS.map(([name]) => ({ name })))
-    .returning()
-
-  const artistGenres = artists.flatMap((artist, i) => {
-    const [, genreNames] = defined(ARTISTS[i], `ARTISTS[${i}]`)
-    return genreNames.map((name) => ({
-      artistId: artist.id,
-      genreId: defined(genreId.get(name), `Genre ${name}`),
-    }))
-  })
+  const artists = SAMPLE_ARTIST_SPECS.map((spec) => spec.artist)
+  await db.insert(artistsTable).values(artists.map(({ id, name }) => ({ id, name })))
+  const artistGenres = artists.flatMap((artist) =>
+    artist.genres.map((genre) => ({ artistId: artist.id, genreId: genre.id })),
+  )
   await db.insert(artistGenresTable).values(artistGenres)
 
-  const cities = await db
-    .insert(citiesTable)
-    .values(
-      [...new Set(VENUES.map(([, city]) => city))].map((name) => ({
-        name,
-        timezone: cityTimezone(name),
-      })),
-    )
-    .returning()
-  const cityId = new Map(cities.map((c) => [c.name, c.id]))
-
-  const venues = await db
+  const cities = Object.values(SAMPLE_CITIES)
+  await db.insert(citiesTable).values(cities)
+  await db
     .insert(venuesTable)
-    .values(
-      VENUES.map(([name, city]) => ({
-        name,
-        cityId: defined(cityId.get(city), `City ${city}`),
-      })),
-    )
-    .returning()
+    .values(SAMPLE_VENUES.map(({ id, name, city }) => ({ id, name, cityId: city.id })))
 
   const now = Date.now()
-  const timezoneOfCity = new Map(cities.map((c) => [c.id, Timezone.parse(c.timezone)]))
-  const concerts = artists.flatMap((artist, i) => {
-    const [, , dates] = defined(ARTISTS[i], `ARTISTS[${i}]`)
+  const concerts = SAMPLE_ARTIST_SPECS.flatMap(({ artist, concertCount }) => {
     const random = seededRandom(artist.name)
-    return tourOffsets(dates, random).map((offset) => {
+    return tourOffsets(concertCount, random).map((offset) => {
       const venue = defined(
-        venues[Math.floor(random() * venues.length)],
+        SAMPLE_VENUES[Math.floor(random() * SAMPLE_VENUES.length)],
         'a random Venue',
       )
-      const timezone = defined(timezoneOfCity.get(venue.cityId), 'Venue City')
+      const { timezone } = venue.city
       const today = dayOf(new Date(now).toISOString(), timezone)
       const [hour, minute] = defined(
         START_TIMES[Math.floor(random() * START_TIMES.length)],
@@ -191,7 +94,7 @@ try {
   console.log(
     `db:seed: inserted ${genres.length} genres, ${artists.length} artists ` +
       `(${artistGenres.length} genre links), ${cities.length} cities, ` +
-      `${venues.length} venues, ${concerts.length} concerts`,
+      `${SAMPLE_VENUES.length} venues, ${concerts.length} concerts`,
   )
 } finally {
   await db.$client.end()

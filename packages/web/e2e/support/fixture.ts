@@ -1,11 +1,9 @@
 import { addDays, type Artist, type ConcertResponse, type Venue } from "@fanout/shared";
-// Relative with an extension, not `@/sample-data`, so plain Node can load it for the stub api.
-import { SAMPLE_ARTIST_SPECS, SAMPLE_VENUES } from "../../sample-data/catalog.ts";
+import { SAMPLE_ARTIST_SPECS, SAMPLE_VENUES } from "@fanout/shared/sample-catalog";
 
 /*
- * The Concerts the stub api serves. Built from sample-data Artists and Venues so the
- * top search finds Artists that have Concerts. Once #29 replaces sample-data, only this
- * module changes.
+ * The Concerts the stub api serves. Built from sample catalog Artists and Venues so the
+ * top search finds Artists that have Concerts.
  */
 
 function artistNamed(name: string): Artist {
