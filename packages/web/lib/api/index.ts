@@ -1,3 +1,4 @@
+import { unstable_rethrow } from 'next/navigation'
 import { cache } from 'react'
 import {
   ArtistResponse,
@@ -20,7 +21,7 @@ interface Schema<T> {
 /**
  * GETs `path` and parses the body with `schema`. On any failure it logs and returns
  * `empty`, so one unreachable endpoint leaves part of the page empty instead of
- * taking the page down.
+ * taking the page down. Next's own control-flow errors aren't failures: they're rethrown.
  */
 async function fetchFromApi<T>(path: string, schema: Schema<T>, empty: T): Promise<T> {
   try {
@@ -37,6 +38,8 @@ async function fetchFromApi<T>(path: string, schema: Schema<T>, empty: T): Promi
     }
     console.error(`unexpected response from GET ${path}`, parsed.error)
   } catch (err) {
+    // Next aborts uncached fetches when a prerender completes; that's not a failure.
+    unstable_rethrow(err)
     console.error(`failed to fetch ${path}`, err)
   }
   return empty
