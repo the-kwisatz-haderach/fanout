@@ -20,6 +20,28 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Browser tests
+
+Playwright drives a production build (`next build && next start` on port 3100) in Chromium, at a desktop and a phone viewport. The page's Concerts come from a stub api on port 3101 that serves the fixture in `e2e/support/fixture.ts`; the real api and its database aren't needed.
+
+Install the browser once per machine:
+
+```bash
+pnpm --filter @fanout/web exec playwright install chromium
+```
+
+Playwright doesn't support Chromium on macOS 13. There, prefix both commands with `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=mac14` (or `mac14-arm64` on Apple silicon) to use the macOS 14 build (confirmed to run on Intel macOS 13).
+
+Then run the suite from the repo root:
+
+```bash
+pnpm test:e2e
+```
+
+Playwright starts both servers and stops them when the run ends. Locally it reuses servers already running on those ports, so you can keep them up between runs to skip the build. Restart them after changing app code, or they serve the old build, and at least daily, since the stub's Concert Days count from when it started. The build is written to `.next`, replacing whatever was built there before.
+
+Tests live in `e2e/`. Find elements by role and accessible name, and assert on what a Visitor sees.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
