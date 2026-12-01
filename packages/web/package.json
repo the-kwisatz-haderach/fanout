@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "echo \"No tests yet\""
+    "test": "echo \"No tests yet\"",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@fanout/shared": "workspace:*",
@@ -17,17 +18,18 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@fanout/eslint-config": "workspace:*",
+    "@fanout/typescript-config": "workspace:*",
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "catalog:",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@typescript/native": "catalog:",
     "eslint": "catalog:",
     "eslint-config-next": "16.4.5",
     "tailwindcss": "^4",
-    "typescript": "catalog:",
-    "@fanout/typescript-config": "workspace:*",
-    "@fanout/eslint-config": "workspace:*",
-    "@typescript/native": "catalog:"
+    "typescript": "catalog:"
   },
   "packageManager": "pnpm@12.16.1"
 }

@@ -1,0 +1,65 @@
+import { addDays, type Artist, type ConcertResponse, type Venue } from "@fanout/shared";
+// Relative with an extension, not `@/sample-data`, so plain Node can load it for the stub api.
+import { SAMPLE_ARTIST_SPECS, SAMPLE_VENUES } from "../../sample-data/catalog.ts";
+
+/*
+ * The Concerts the stub api serves. Built from sample-data Artists and Venues so the
+ * top search finds Artists that have Concerts. Once #29 replaces sample-data, only this
+ * module changes.
+ */
+
+function artistNamed(name: string): Artist {
+  const spec = SAMPLE_ARTIST_SPECS.find((candidate) => candidate.artist.name === name);
+  if (!spec) throw new Error(`No sample Artist named ${name}`);
+  return spec.artist;
+}
+
+function venueNamed(name: string): Venue {
+  const venue = SAMPLE_VENUES.find((candidate) => candidate.name === name);
+  if (!venue) throw new Error(`No sample Venue named ${name}`);
+  return venue;
+}
+
+/** The Artists with Concerts, most Concerts first (the order popular Artists are shown in). */
+export const FIXTURE_ARTISTS = {
+  mothParade: artistNamed("Moth Parade"),
+  saltglass: artistNamed("Saltglass"),
+  inesVarga: artistNamed("Ines Varga"),
+};
+
+const northgateHall = venueNamed("Northgate Hall");
+const kollektiv = venueNamed("Kollektiv");
+const spreePumpwerk = venueNamed("Spree Pumpwerk");
+
+/** Each Concert's Artist, Venue and Day, counted in days from when the stub starts. */
+const CONCERTS = [
+  { artist: FIXTURE_ARTISTS.mothParade, venue: northgateHall, daysAhead: 2 },
+  { artist: FIXTURE_ARTISTS.mothParade, venue: kollektiv, daysAhead: 9 },
+  { artist: FIXTURE_ARTISTS.mothParade, venue: spreePumpwerk, daysAhead: 30 },
+  { artist: FIXTURE_ARTISTS.saltglass, venue: kollektiv, daysAhead: 5 },
+  { artist: FIXTURE_ARTISTS.saltglass, venue: northgateHall, daysAhead: 14 },
+  { artist: FIXTURE_ARTISTS.inesVarga, venue: spreePumpwerk, daysAhead: 20 },
+] as const;
+
+export function concertCountOf(artist: Artist): number {
+  return CONCERTS.filter((concert) => concert.artist === artist).length;
+}
+
+export const FIXTURE_DAY_COUNT = new Set(CONCERTS.map((concert) => concert.daysAhead)).size;
+
+/**
+ * The api's response, with Days relative to `now`: the browse page counts its date
+ * range from the Next server's clock, which a browser-side clock can't move.
+ */
+export function concertResponse(now: Date): ConcertResponse {
+  const nowIso = now.toISOString();
+  return {
+    concerts: CONCERTS.map(({ artist, venue, daysAhead }, index) => ({
+      id: `00000000-0000-4000-8000-${String(index + 1).padStart(12, "0")}`,
+      artist,
+      venue,
+      addedAt: addDays(nowIso, -7),
+      date: addDays(nowIso, daysAhead),
+    })),
+  };
+}
