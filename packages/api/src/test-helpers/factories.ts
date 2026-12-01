@@ -1,4 +1,5 @@
 import type { Database } from '../db/index.ts'
+import { defined } from '../defined.ts'
 import {
   artistGenresTable,
   artistsTable,
@@ -44,7 +45,7 @@ export async function insertCity(
     .insert(citiesTable)
     .values({ name: 'Stockholm', ...overrides })
     .returning()
-  return city!
+  return defined(city, 'inserted City')
 }
 
 export async function insertVenue(
@@ -56,7 +57,7 @@ export async function insertVenue(
     .insert(venuesTable)
     .values({ name: 'Debaser', ...overrides, cityId: city.id })
     .returning()
-  return { ...venue!, city }
+  return { ...defined(venue, 'inserted Venue'), city }
 }
 
 export async function insertGenre(
@@ -67,26 +68,27 @@ export async function insertGenre(
     .insert(genresTable)
     .values({ name: 'Indie rock', ...overrides })
     .returning()
-  return genre!
+  return defined(genre, 'inserted Genre')
 }
 
 export async function insertArtist(
   db: Database,
   { genres: genreOverrides = [{}], ...overrides }: ArtistOverrides = {},
 ): Promise<InsertedArtist> {
-  const [artist] = await db
+  const [artistRow] = await db
     .insert(artistsTable)
     .values({ name: 'The Knife', ...overrides })
     .returning()
+  const artist = defined(artistRow, 'inserted Artist')
   const genres = await Promise.all(
     genreOverrides.map((genre) => insertGenre(db, genre)),
   )
   if (genres.length > 0) {
     await db
       .insert(artistGenresTable)
-      .values(genres.map((genre) => ({ artistId: artist!.id, genreId: genre.id })))
+      .values(genres.map((genre) => ({ artistId: artist.id, genreId: genre.id })))
   }
-  return { ...artist!, genres }
+  return { ...artist, genres }
 }
 
 /** Every call inserts a new Artist, Genre, Venue and City; none are reused. */
@@ -109,5 +111,5 @@ export async function insertConcert(
       venueId: venue.id,
     })
     .returning()
-  return { ...concert!, artist, venue }
+  return { ...defined(concert, 'inserted Concert'), artist, venue }
 }

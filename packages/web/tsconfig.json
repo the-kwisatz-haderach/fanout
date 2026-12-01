@@ -23,7 +23,8 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    "**/*.mts",
+    "eslint.config.mjs"
   ],
   // Next re-adds .next/dev/types to include on every dev/build, but its generated
   // validator has unused imports that fail noUnusedLocals. `next typegen` covers the

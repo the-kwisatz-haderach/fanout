@@ -1,5 +1,6 @@
 import { ConcertResponse } from '@fanout/shared'
 import { describe, expect, it } from 'vitest'
+import { defined } from '../../defined.ts'
 import { setupTestApp } from '../../test-helpers/app.ts'
 import { insertConcert } from '../../test-helpers/factories.ts'
 
@@ -22,32 +23,43 @@ describe('GET /concerts', () => {
       venue: { name: 'Debaser', city: { name: 'Stockholm' } },
     })
 
+    const genreId = (name: string) =>
+      defined(
+        concert.artist.genres.find((genre) => genre.name === name),
+        `Genre ${name}`,
+      ).id
+
     const response = await app.inject({ method: 'GET', url: '/concerts' })
 
     expect(response.statusCode).toBe(200)
-    expect(response.json()).toEqual({
-      concerts: [
-        {
-          id: concert.id,
-          addedAt: expect.any(String),
-          date: expect.any(String),
-          artist: {
-            id: concert.artist.id,
-            name: 'Fever Ray',
-            genres: expect.arrayContaining([
-              { id: concert.artist.genres[0]!.id, name: 'Electronic' },
-              { id: concert.artist.genres[1]!.id, name: 'Art pop' },
-            ]),
-          },
-          venue: {
-            id: concert.venue.id,
-            name: 'Debaser',
-            city: { id: concert.venue.city.id, name: 'Stockholm' },
-          },
+    // Genres come back in no particular order.
+    const concerts = response.json<ConcertResponse>().concerts.map((c) => ({
+      ...c,
+      artist: {
+        ...c.artist,
+        genres: [...c.artist.genres].sort((a, b) => a.name.localeCompare(b.name)),
+      },
+    }))
+    expect(concerts).toEqual([
+      {
+        id: concert.id,
+        addedAt: concert.addedAt.toISOString(),
+        date: concert.date.toISOString(),
+        artist: {
+          id: concert.artist.id,
+          name: 'Fever Ray',
+          genres: [
+            { id: genreId('Art pop'), name: 'Art pop' },
+            { id: genreId('Electronic'), name: 'Electronic' },
+          ],
         },
-      ],
-    })
-    expect(response.json().concerts[0].artist.genres).toHaveLength(2)
+        venue: {
+          id: concert.venue.id,
+          name: 'Debaser',
+          city: { id: concert.venue.city.id, name: 'Stockholm' },
+        },
+      },
+    ])
   })
 
   it('orders Concerts by date, then by id for Concerts on the same date', async () => {
@@ -73,7 +85,7 @@ describe('GET /concerts', () => {
 
     expect(response.statusCode).toBe(200)
     expect(
-      response.json().concerts.map((concert: { id: string }) => concert.id),
+      response.json<ConcertResponse>().concerts.map((concert) => concert.id),
     ).toEqual([
       '00000000-0000-4000-8000-000000000004',
       '00000000-0000-4000-8000-000000000001',

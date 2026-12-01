@@ -7,10 +7,10 @@
 /** A value kept for the visitor between visits. Shaped for `useSyncExternalStore`. */
 export interface SavedValue<T> {
   /** The current value. Returns the same reference until the value changes. */
-  read(): T;
-  write(value: T): void;
+  read: () => T;
+  write: (value: T) => void;
   /** Calls `onChange` whenever the value changes, here or in another tab. */
-  subscribe(onChange: () => void): () => void;
+  subscribe: (onChange: () => void) => () => void;
 }
 
 /**

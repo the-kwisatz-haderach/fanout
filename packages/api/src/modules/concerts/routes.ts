@@ -1,11 +1,11 @@
-import type { FastifyPluginAsync } from 'fastify'
+import type { FastifyPluginCallback } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import type { ConcertsRepository } from './repository.ts'
 import { ConcertResponse } from '@fanout/shared'
 
-export const concertsRoutes: FastifyPluginAsync<{
+export const concertsRoutes: FastifyPluginCallback<{
   concerts: ConcertsRepository
-}> = async (fastify, { concerts }) => {
+}> = (fastify, { concerts }, done) => {
   fastify.withTypeProvider<ZodTypeProvider>().route({
     method: 'GET',
     url: '/',
@@ -16,4 +16,5 @@ export const concertsRoutes: FastifyPluginAsync<{
     },
     handler: async () => ({ concerts: await concerts.findAll() }),
   })
+  done()
 }

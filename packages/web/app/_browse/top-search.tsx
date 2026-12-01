@@ -73,7 +73,10 @@ export function TopSearch({ catalog, className }: { catalog: SearchCatalog; clas
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
-      if (!showList) return setOpen(true);
+      if (!showList) {
+        setOpen(true);
+        return;
+      }
       if (options.length === 0) return;
       const step = event.key === "ArrowDown" ? 1 : -1;
       setActive((i) => (i + step + options.length) % options.length);

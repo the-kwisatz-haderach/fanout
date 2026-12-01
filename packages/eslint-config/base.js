@@ -29,6 +29,15 @@ export default defineConfig(
         },
       ],
       '@eslint-community/eslint-comments/require-description': 'error',
+      '@typescript-eslint/restrict-template-expressions': [
+        'error',
+        { allowNumber: true },
+      ],
+      // Keeps one-line handlers like `onChange={(e) => setText(e.target.value)}` unbraced.
+      '@typescript-eslint/no-confusing-void-expression': [
+        'error',
+        { ignoreArrowShorthand: true },
+      ],
     },
   },
 )
