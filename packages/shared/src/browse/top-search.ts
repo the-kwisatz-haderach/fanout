@@ -1,17 +1,17 @@
 import type { Artist, Genre, Venue } from '../concert.ts'
-import { searchByName } from './band-search.ts'
+import { searchByName } from './artist-search.ts'
 import type { BrowseQuery } from './query.ts'
 
 /** Everything the top-bar search looks through. */
 export interface SearchCatalog {
-  bands: readonly Artist[]
+  artists: readonly Artist[]
   genres: readonly Genre[]
   venues: readonly Venue[]
 }
 
 /** Top-bar search results, grouped by kind, each kind in match order. */
 export interface TopSearchResult {
-  bands: Artist[]
+  artists: Artist[]
   genres: Genre[]
   venues: Venue[]
 }
@@ -20,7 +20,7 @@ export interface TopSearchResult {
 const PER_KIND = 5
 
 /**
- * Bands, genres and venues whose name matches the search text, matched like
+ * Artists, genres and venues whose name matches the search text, matched like
  * `searchByName`. At most `PER_KIND` of each. Blank text finds nothing.
  */
 export function topSearch(
@@ -28,7 +28,7 @@ export function topSearch(
   text: string,
 ): TopSearchResult {
   return {
-    bands: searchByName(catalog.bands, text).slice(0, PER_KIND),
+    artists: searchByName(catalog.artists, text).slice(0, PER_KIND),
     genres: searchByName(catalog.genres, text).slice(0, PER_KIND),
     venues: searchByName(catalog.venues, text).slice(0, PER_KIND),
   }
@@ -36,14 +36,14 @@ export function topSearch(
 
 /** One choosable search result. */
 export type SearchOption =
-  | { kind: 'band'; item: Artist }
+  | { kind: 'artist'; item: Artist }
   | { kind: 'genre'; item: Genre }
   | { kind: 'venue'; item: Venue }
 
-/** Search results as one list of options: bands, then genres, then venues. */
+/** Search results as one list of options: artists, then genres, then venues. */
 export function searchOptions(result: TopSearchResult): SearchOption[] {
   return [
-    ...result.bands.map((item) => ({ kind: 'band', item }) as const),
+    ...result.artists.map((item) => ({ kind: 'artist', item }) as const),
     ...result.genres.map((item) => ({ kind: 'genre', item }) as const),
     ...result.venues.map((item) => ({ kind: 'venue', item }) as const),
   ]
@@ -52,17 +52,17 @@ export function searchOptions(result: TopSearchResult): SearchOption[] {
 /**
  * What choosing a search option does, for the page to carry out. `label` is shown
  * beside the option beforehand.
- * - `show-band`: set `bandIds` when `add` (the band wasn't yours yet), switch to
- *   grouping by band, and bring the band's column into view.
+ * - `show-artist`: set `artistIds` when `add` (the artist wasn't yours yet), switch to
+ *   grouping by artist, and bring the artist's column into view.
  * - `filter-genre`: set `genreIds` (the genre is checked; already-checked stays so).
  * - `filter-venue`: set `venueId`.
  */
 export type SearchAction =
   | {
-      kind: 'show-band'
-      band: Artist
+      kind: 'show-artist'
+      artist: Artist
       add: boolean
-      bandIds: string[]
+      artistIds: string[]
       label: 'Add' | 'Go to'
     }
   | {
@@ -80,16 +80,16 @@ export type SearchAction =
 
 export function searchAction(
   option: SearchOption,
-  query: Pick<BrowseQuery, 'bandIds' | 'genreIds' | 'venueId'>,
+  query: Pick<BrowseQuery, 'artistIds' | 'genreIds' | 'venueId'>,
 ): SearchAction {
   switch (option.kind) {
-    case 'band': {
-      const add = !query.bandIds.includes(option.item.id)
+    case 'artist': {
+      const add = !query.artistIds.includes(option.item.id)
       return {
-        kind: 'show-band',
-        band: option.item,
+        kind: 'show-artist',
+        artist: option.item,
         add,
-        bandIds: add ? [...query.bandIds, option.item.id] : query.bandIds,
+        artistIds: add ? [...query.artistIds, option.item.id] : query.artistIds,
         label: add ? 'Add' : 'Go to',
       }
     }
@@ -115,14 +115,14 @@ export function searchAction(
 }
 
 /**
- * What screen readers hear after a `show-band` action: whether the band was added,
+ * What screen readers hear after a `show-artist` action: whether the artist was added,
  * and whether its column is `shown` or hidden by the visitor's filters.
  */
-export function bandShownAnnouncement(
-  action: Extract<SearchAction, { kind: 'show-band' }>,
+export function artistShownAnnouncement(
+  action: Extract<SearchAction, { kind: 'show-artist' }>,
   shown: boolean,
 ): string {
-  const name = action.band.name
+  const name = action.artist.name
   const added = action.add ? `Added ${name}. ` : ''
   return `${added}${shown ? `Showing ${name}.` : `${name} is hidden by your filters.`}`
 }

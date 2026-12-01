@@ -2,7 +2,7 @@
  * Fills the local database with fictional dummy data. Re-runnable: it empties
  * the tables first, after applying any pending migrations.
  *
- * Cities are real places; every band and venue is invented.
+ * Cities are real places; every artist and venue is invented.
  */
 import { sql } from 'drizzle-orm'
 
@@ -35,7 +35,7 @@ const GENRES = [
 
 type GenreName = (typeof GENRES)[number]
 
-/** Band name, its genres, and how many tour dates to generate. */
+/** Artist name, its genres, and how many tour dates to generate. */
 const ARTISTS: ReadonlyArray<[string, GenreName[], number]> = [
   ['Moth Parade', ['Post-punk'], 12],
   ['Holloway Static', ['Hardcore', 'Post-punk'], 9],

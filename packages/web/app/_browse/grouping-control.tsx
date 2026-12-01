@@ -1,11 +1,11 @@
 import type { Grouping } from "@fanout/shared";
 
 const OPTIONS: readonly { value: Grouping; label: string }[] = [
-  { value: "band", label: "By band" },
+  { value: "artist", label: "By artist" },
   { value: "date", label: "By date" },
 ];
 
-/** "Group: By band / By date", as a native radio group (arrow keys move between options). */
+/** "Group: By artist / By date", as a native radio group (arrow keys move between options). */
 export function GroupingControl({
   value,
   onChange,

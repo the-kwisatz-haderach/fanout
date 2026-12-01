@@ -3,11 +3,11 @@ import type { SearchCatalog } from "@fanout/shared";
 import { CitySelect } from "./_browse/city-select";
 import { DateRangeSelect } from "./_browse/date-range-select";
 import { TopSearch } from "./_browse/top-search";
-import { SAMPLE_BAND_SPECS, SAMPLE_GENRES, SAMPLE_VENUES } from "@/sample-data";
+import { SAMPLE_ARTIST_SPECS, SAMPLE_GENRES, SAMPLE_VENUES } from "@/sample-data";
 
 /** Everything the top-bar search looks through. */
 const SEARCH_CATALOG: SearchCatalog = {
-  bands: SAMPLE_BAND_SPECS.map((spec) => spec.band),
+  artists: SAMPLE_ARTIST_SPECS.map((spec) => spec.artist),
   genres: Object.values(SAMPLE_GENRES),
   venues: SAMPLE_VENUES,
 };

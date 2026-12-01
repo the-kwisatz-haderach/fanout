@@ -136,7 +136,7 @@ export function BrowseLayout({
       <main className="min-w-0 flex-1 p-4 md:p-6">
         <p className="mb-6 inline-block border border-bone/60 px-2 py-1 text-xs font-semibold tracking-widest uppercase">
           Sample data
-          <span className="sr-only">: all bands, venues and counts are fictional</span>
+          <span className="sr-only">: all artists, venues and counts are fictional</span>
         </p>
         {results}
       </main>

@@ -1,8 +1,8 @@
 import type { Concert } from "@fanout/shared";
 import { dateParts, fullDate } from "./format";
 
-/** What a date row leads with: its date (by band) or its band (by date). */
-export type RowLeadKind = "date" | "band";
+/** What a date row leads with: its date (by artist) or its artist (by date). */
+export type RowLeadKind = "date" | "artist";
 
 /** The row's large lead type. `className` carries per-date treatments (e.g. near you). */
 export function RowLead({
@@ -14,7 +14,7 @@ export function RowLead({
   concert: Concert;
   className?: string;
 }) {
-  if (kind === "band") {
+  if (kind === "artist") {
     return (
       <span
         className={`min-w-0 font-display text-xl leading-none font-extrabold break-words uppercase ${className}`}

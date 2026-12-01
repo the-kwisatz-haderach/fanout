@@ -4,16 +4,16 @@ import { DATE_RANGES } from '../date-range.ts'
 import { BrowseQuery } from './query.ts'
 
 /**
- * The parts of a BrowseQuery that are filters: every field except the chosen bands
+ * The parts of a BrowseQuery that are filters: every field except the chosen artists
  * and the grouping. A filter added to BrowseQuery later is included automatically.
  */
-export const BrowseFilters = BrowseQuery.omit({ bandIds: true, grouping: true })
+export const BrowseFilters = BrowseQuery.omit({ artistIds: true, grouping: true })
 export type BrowseFilters = z.infer<typeof BrowseFilters>
 
 /** The query's filters, ready to save for the visitor's next visit. */
 export function savedFiltersOf(query: BrowseQuery): BrowseFilters {
   const filters: Partial<BrowseQuery> = { ...query }
-  delete filters.bandIds
+  delete filters.artistIds
   delete filters.grouping
   return filters as BrowseFilters
 }

@@ -5,14 +5,14 @@ import {
   browse,
   filterSummary,
   findById,
-  type Band,
+  type Artist,
   type BrowseResult,
   type Concert,
   type Genre,
   type IsoDatetime,
   type Venue,
 } from "@fanout/shared";
-import { BandColumns } from "./band-columns";
+import { ArtistColumns } from "./artist-columns";
 import { BrowseLayout } from "./browse-layout";
 import { CITY_OPTIONS } from "./cities";
 import { DateRangeBar } from "./date-range-bar";
@@ -22,7 +22,7 @@ import { GroupingControl } from "./grouping-control";
 import { GenreFilter } from "./panel/genre-filter";
 import { NearMeToggle } from "./panel/near-me-toggle";
 import { VenueFilter } from "./panel/venue-filter";
-import { YourBands } from "./panel/your-bands";
+import { YourArtists } from "./panel/your-artists";
 import { PopularHeading } from "./popular-heading";
 import { ResultsPlaceholder } from "./results-placeholder";
 import { useBrowseQueryContext } from "./use-browse-query";
@@ -34,13 +34,13 @@ import { useDatesInView } from "./use-dates-in-view";
  */
 export function BrowseClient({
   concerts,
-  bands,
+  artists,
   genres,
   venues,
   now,
 }: {
   concerts: readonly Concert[];
-  bands: readonly Band[];
+  artists: readonly Artist[];
   genres: readonly Genre[];
   /** Every venue, to name the one chosen from the top-bar search. */
   venues: readonly Venue[];
@@ -49,8 +49,8 @@ export function BrowseClient({
 }) {
   const {
     query,
-    bandsReady,
-    setBandIds,
+    artistsReady,
+    setArtistIds,
     setGenreIds,
     setNearMeOnly,
     setGrouping,
@@ -63,13 +63,13 @@ export function BrowseClient({
 
   return (
     <BrowseLayout
-      summary={bandsReady ? filterSummary(query, { genres, venues }) : undefined}
+      summary={artistsReady ? filterSummary(query, { genres, venues }) : undefined}
       panel={
         <>
-          <YourBands
-            bands={bands}
-            chosenIds={bandsReady ? query.bandIds : null}
-            onChange={setBandIds}
+          <YourArtists
+            artists={artists}
+            chosenIds={artistsReady ? query.artistIds : null}
+            onChange={setArtistIds}
           />
           <VenueFilter venues={venues} venueId={query.venueId} onClear={() => setVenueId(null)} />
           <GenreFilter genres={genres} selected={query.genreIds} onChange={setGenreIds} />
@@ -81,7 +81,7 @@ export function BrowseClient({
         </>
       }
       results={
-        bandsReady ? (
+        artistsReady ? (
           <>
             {/* With nothing shown there are no rows to observe, so ignore a stale `inView`. */}
             <DateRangeBar span={result.span && (inView ?? result.span)}>
@@ -104,7 +104,7 @@ export function BrowseClient({
             </div>
           </>
         ) : (
-          // Saved bands are read in the browser; until then, the same skeleton as loading.
+          // Saved artists are read in the browser; until then, the same skeleton as loading.
           <>
             <DateRangeBar span={undefined} />
             <ResultsPlaceholder />
@@ -119,6 +119,6 @@ function Results({ result, cityName }: { result: BrowseResult; cityName: string 
   return result.grouping === "date" ? (
     <DayColumns days={result.days} />
   ) : (
-    <BandColumns bands={result.bands} cityName={cityName} />
+    <ArtistColumns artists={result.artists} cityName={cityName} />
   );
 }

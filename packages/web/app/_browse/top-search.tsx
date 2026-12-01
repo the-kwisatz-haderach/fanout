@@ -3,7 +3,7 @@
 import { useId, useMemo, useState, type KeyboardEvent } from "react";
 import { flushSync } from "react-dom";
 import {
-  bandShownAnnouncement,
+  artistShownAnnouncement,
   plural,
   searchAction,
   searchOptions,
@@ -15,19 +15,19 @@ import {
 import { useBrowseQueryContext } from "./use-browse-query";
 
 const GROUPS = [
-  { kind: "band", heading: "Bands" },
+  { kind: "artist", heading: "Artists" },
   { kind: "genre", heading: "Genres" },
   { kind: "venue", heading: "Venues" },
 ] as const;
 
 /**
- * The top-bar search: a combobox listing matching bands, genres and venues, grouped
- * by kind. Choosing a band adds it (or scrolls to its column if already yours),
+ * The top-bar search: a combobox listing matching artists, genres and venues, grouped
+ * by kind. Choosing an artist adds it (or scrolls to its column if already yours),
  * a genre checks that genre filter, a venue filters to that venue's dates.
  */
 export function TopSearch({ catalog, className }: { catalog: SearchCatalog; className: string }) {
   const id = useId();
-  const { query, setBandIds, setGenreIds, setVenueId, setGrouping } = useBrowseQueryContext();
+  const { query, setArtistIds, setGenreIds, setVenueId, setGrouping } = useBrowseQueryContext();
   const [text, setText] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -58,13 +58,13 @@ export function TopSearch({ catalog, className }: { catalog: SearchCatalog; clas
         setVenueId(action.venueId);
         setAnnouncement(action.announcement);
         break;
-      case "show-band": {
-        // Commit synchronously so the band's column exists before scrolling to it.
+      case "show-artist": {
+        // Commit synchronously so the artist's column exists before scrolling to it.
         flushSync(() => {
-          if (action.add) setBandIds(action.bandIds);
-          if (query.grouping !== "band") setGrouping("band");
+          if (action.add) setArtistIds(action.artistIds);
+          if (query.grouping !== "artist") setGrouping("artist");
         });
-        setAnnouncement(bandShownAnnouncement(action, scrollToBand(action.band.id)));
+        setAnnouncement(artistShownAnnouncement(action, scrollToArtist(action.artist.id)));
         break;
       }
     }
@@ -92,7 +92,7 @@ export function TopSearch({ catalog, className }: { catalog: SearchCatalog; clas
       className="relative order-last w-full md:order-none md:w-auto md:max-w-md md:flex-1"
     >
       <label htmlFor={`${id}-input`} className="sr-only">
-        Search bands, genres or venues
+        Search artists, genres or venues
       </label>
       <input
         id={`${id}-input`}
@@ -113,7 +113,7 @@ export function TopSearch({ catalog, className }: { catalog: SearchCatalog; clas
         onKeyDown={onKeyDown}
         onBlur={() => setOpen(false)}
         onFocus={() => setOpen(true)}
-        placeholder="Search bands, genres or venues"
+        placeholder="Search artists, genres or venues"
         className={`${className} w-full placeholder:text-bone/60`}
       />
       <p id={`${id}-status`} role="status" className="sr-only">
@@ -183,9 +183,9 @@ function listStatus(count: number): string {
   return `${plural(count, "match", "matches")}. Use the arrow keys to choose, Enter to select.`;
 }
 
-/** Scrolls to a band's column and moves focus to its heading. False if it isn't shown. */
-function scrollToBand(bandId: string): boolean {
-  const heading = document.getElementById(`band-${bandId}`);
+/** Scrolls to an artist's column and moves focus to its heading. False if it isn't shown. */
+function scrollToArtist(artistId: string): boolean {
+  const heading = document.getElementById(`artist-${artistId}`);
   if (!heading) return false;
   heading.setAttribute("tabindex", "-1");
   heading.focus({ preventScroll: true });

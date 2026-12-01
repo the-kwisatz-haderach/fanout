@@ -1,20 +1,20 @@
-import type { BandGroup } from "@fanout/shared";
+import type { ArtistGroup } from "@fanout/shared";
 import { DateRow } from "./date-row";
 import { NoDatesNear } from "./near-you";
 import { tourSummaryLine } from "./format";
 import { topRuleClass } from "./column-grid";
 
-/** One band's run of dates, like a column on the back of a tour shirt. */
-export function BandColumn({
+/** One artist's run of dates, like a column on the back of a tour shirt. */
+export function ArtistColumn({
   group,
   index,
   cityName,
 }: {
-  group: BandGroup;
+  group: ArtistGroup;
   index: number;
   cityName: string | null;
 }) {
-  const headingId = `band-${group.band.id}`;
+  const headingId = `artist-${group.artist.id}`;
 
   return (
     <section
@@ -25,7 +25,7 @@ export function BandColumn({
         id={headingId}
         className="font-display text-4xl leading-[0.95] font-extrabold break-words uppercase"
       >
-        {group.band.name}
+        {group.artist.name}
       </h2>
       <p className="mt-2 text-sm font-semibold tracking-wide text-bone/70 uppercase">
         {tourSummaryLine(group.summary)}

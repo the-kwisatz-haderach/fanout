@@ -1,8 +1,8 @@
-import { SAMPLE_BAND_SPECS, SAMPLE_GENRES, SAMPLE_VENUES } from '@/sample-data'
+import { SAMPLE_ARTIST_SPECS, SAMPLE_GENRES, SAMPLE_VENUES } from '@/sample-data'
 import { BrowseClient } from './browse-client'
 import { fetchConcerts } from '@/lib/api'
 
-const ALL_BANDS = SAMPLE_BAND_SPECS.map((spec) => spec.band)
+const ALL_ARTISTS = SAMPLE_ARTIST_SPECS.map((spec) => spec.artist)
 
 export async function BrowseResults() {
   const { concerts } = await fetchConcerts()
@@ -11,7 +11,7 @@ export async function BrowseResults() {
   return (
     <BrowseClient
       concerts={concerts}
-      bands={ALL_BANDS}
+      artists={ALL_ARTISTS}
       genres={Object.values(SAMPLE_GENRES)}
       venues={SAMPLE_VENUES}
       now={now}
