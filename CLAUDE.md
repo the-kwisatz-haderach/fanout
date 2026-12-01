@@ -14,8 +14,7 @@ pnpm + Turborepo monorepo. Every package lives under `packages/` and is scoped `
 ## Conventions
 
 - Run tasks from the root so Turborepo orchestrates them across packages; root `package.json` lists the tasks.
-- Declare dependency versions shared by more than one package in the `catalog` in `pnpm-workspace.yaml`, and reference them with `catalog:`.
-- Write **self-documenting** code: names and types carry the meaning. Comment only what the code can't say, such as a non-obvious _why_, a workaround or a gotcha.
+- Coding standards live in `CODING_STANDARDS.md`. Read it before writing or reviewing code, or adding or bumping a dependency.
 
 ## Agent skills
 
