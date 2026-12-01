@@ -10,14 +10,14 @@ export type ConcertFilter = (
   context: BrowseContext,
 ) => boolean
 
-const isFollowedBand: ConcertFilter = (concert, query) =>
-  query.bandIds.includes(concert.artist.id)
+const isFollowedArtist: ConcertFilter = (concert, query) =>
+  query.artistIds.includes(concert.artist.id)
 
-/** Whether a band plays any of the chosen genres. No chosen genres means every band. */
-export function isInChosenGenres(band: Artist, query: BrowseQuery): boolean {
+/** Whether an artist plays any of the chosen genres. No chosen genres means every artist. */
+export function isInChosenGenres(artist: Artist, query: BrowseQuery): boolean {
   return (
     query.genreIds.length === 0 ||
-    band.genres.some((genre) => query.genreIds.includes(genre.id))
+    artist.genres.some((genre) => query.genreIds.includes(genre.id))
   )
 }
 
@@ -41,7 +41,7 @@ const isAtVenue: ConcertFilter = (concert, query) =>
 
 /** Every filter a concert must pass to be shown. Add one entry per filter. */
 const FILTERS: readonly ConcertFilter[] = [
-  isFollowedBand,
+  isFollowedArtist,
   isInGenres,
   isInDateRange,
   isAtVenue,

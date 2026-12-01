@@ -25,7 +25,7 @@ export function DayColumns({ days }: { days: readonly DayGroup[] }) {
             </h2>
             <ol className="mt-3 divide-y divide-bone/15">
               {day.dates.map((entry) => (
-                <DateRow key={entry.concert.id} entry={entry} lead="band" />
+                <DateRow key={entry.concert.id} entry={entry} lead="artist" />
               ))}
             </ol>
           </section>

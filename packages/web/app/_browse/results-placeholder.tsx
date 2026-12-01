@@ -3,7 +3,7 @@ import { ColumnGrid } from "./column-grid";
 const COLUMNS = 6;
 const ROWS = 6;
 
-/** Loading placeholder shaped like band columns, so results replace it in place. */
+/** Loading placeholder shaped like artist columns, so results replace it in place. */
 export function ResultsPlaceholder() {
   return (
     <ColumnGrid busy>

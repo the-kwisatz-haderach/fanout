@@ -1,20 +1,20 @@
 import type { Artist } from '../concert.ts'
 
-/** Most bands the "Add a band" search lists at once. */
-export const BAND_MATCH_LIMIT = 8
+/** Most artists the "Add an artist" search lists at once. */
+export const ARTIST_MATCH_LIMIT = 8
 
 /**
- * Bands the visitor could add for the search text: matched like `searchByName`,
- * leaving out bands already chosen, at most `BAND_MATCH_LIMIT`.
+ * Artists the visitor could add for the search text: matched like `searchByName`,
+ * leaving out artists already chosen, at most `ARTIST_MATCH_LIMIT`.
  */
-export function searchBands(
-  bands: readonly Artist[],
+export function searchArtists(
+  artists: readonly Artist[],
   text: string,
   chosenIds: readonly string[],
 ): Artist[] {
-  return searchByName(bands, text)
-    .filter((band) => !chosenIds.includes(band.id))
-    .slice(0, BAND_MATCH_LIMIT)
+  return searchByName(artists, text)
+    .filter((artist) => !chosenIds.includes(artist.id))
+    .slice(0, ARTIST_MATCH_LIMIT)
 }
 
 /**

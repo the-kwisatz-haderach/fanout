@@ -1,7 +1,7 @@
-import type { Band, City, Genre, Venue } from "@fanout/shared";
+import type { Artist, City, Genre, Venue } from "@fanout/shared";
 
 /*
- * Fictional sample catalogue. Cities are real places; every band and venue is
+ * Fictional sample catalogue. Cities are real places; every artist and venue is
  * invented. Nothing here describes a real artist, venue or event.
  */
 
@@ -66,9 +66,9 @@ export const SAMPLE_GENRES = {
   jazz: genre("jazz", "Jazz"),
 } satisfies Record<string, Genre>;
 
-/** A band plus how its sample tour is generated. */
-export interface SampleBandSpec {
-  band: Band;
+/** An artist plus how its sample tour is generated. */
+export interface SampleArtistSpec {
+  artist: Artist;
   /** Number of tour dates, 1–15. */
   dates: number;
   /** Never play the default city, so "no dates near you" is reachable. */
@@ -82,9 +82,9 @@ const spec = (
   genres: Genre[],
   dates: number,
   skipsDefaultCity = false,
-): SampleBandSpec => ({ band: { id, name, genres }, dates, skipsDefaultCity });
+): SampleArtistSpec => ({ artist: { id, name, genres }, dates, skipsDefaultCity });
 
-export const SAMPLE_BAND_SPECS: readonly SampleBandSpec[] = [
+export const SAMPLE_ARTIST_SPECS: readonly SampleArtistSpec[] = [
   spec("moth-parade", "Moth Parade", [g.postPunk], 12),
   spec("holloway-static", "Holloway Static", [g.postPunk, g.hardcore], 9),
   spec("saltglass", "Saltglass", [g.shoegaze, g.dreamPop], 7),

@@ -16,7 +16,7 @@ const barlow = Barlow({
 
 export const metadata: Metadata = {
   title: "fanout",
-  description: "Find where the bands you love are playing, and who's going.",
+  description: "Find where the artists you love are playing, and who's going.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -6,15 +6,15 @@ import type { BrowseQuery } from './query.ts'
 
 /**
  * Short phrases for the filter panel's controls as they stand (for the collapsed
- * filter bar on phones): your bands, genres, the chosen venue, then any toggles that
+ * filter bar on phones): your artists, genres, the chosen venue, then any toggles that
  * change what is shown. "Near me" only counts when it applies (`nearMeApplies`).
  */
 export function filterSummary(
   query: BrowseQuery,
   names: { genres: readonly Genre[]; venues: readonly Venue[] },
 ): string[] {
-  const count = query.bandIds.length
-  const parts = [count === 0 ? 'No bands yet' : plural(count, 'band')]
+  const count = query.artistIds.length
+  const parts = [count === 0 ? 'No artists yet' : plural(count, 'artist')]
 
   const chosenGenres = names.genres.filter((genre) => query.genreIds.includes(genre.id))
   parts.push(

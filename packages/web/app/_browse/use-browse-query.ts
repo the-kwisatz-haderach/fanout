@@ -9,27 +9,27 @@ import {
   type DateRangeId,
   type Grouping,
 } from "@fanout/shared";
-import { savedBandIds, savedFilters } from "./device-store";
+import { savedArtistIds, savedFilters } from "./device-store";
 
 const notReadYet = () => null;
 
 /**
  * The visitor's BrowseQuery as client state: one setter per field, plus
- * `clearFilters`, which puts every filter back to `defaults` but keeps the bands.
+ * `clearFilters`, which puts every filter back to `defaults` but keeps the artists.
  * Called once, by `BrowseQueryProvider`; components read it with `useBrowseQueryContext`.
- * Bands are saved on the device through `savedBandIds`; they can only be read in the
- * browser, so until then (the server render) `bandIds` is empty and `bandsReady` false.
- * Filters (every query field but bands and grouping) are saved through `savedFilters`
+ * Artists are saved on the device through `savedArtistIds`; they can only be read in the
+ * browser, so until then (the server render) `artistIds` is empty and `artistsReady` false.
+ * Filters (every query field but artists and grouping) are saved through `savedFilters`
  * on each change and restored on the next visit; `clearFilters` also clears the save.
  */
 export function useBrowseQuery(defaults: BrowseQuery) {
   const [state, setState] = useState(defaults);
-  const bandIds = useSyncExternalStore(savedBandIds.subscribe, savedBandIds.read, notReadYet);
+  const artistIds = useSyncExternalStore(savedArtistIds.subscribe, savedArtistIds.read, notReadYet);
   const stored = useSyncExternalStore(savedFilters.subscribe, savedFilters.read, notReadYet);
 
   const query = useMemo(
-    () => ({ ...state, ...restoreFilters(stored, defaults), bandIds: bandIds ?? [] }),
-    [state, stored, defaults, bandIds],
+    () => ({ ...state, ...restoreFilters(stored, defaults), artistIds: artistIds ?? [] }),
+    [state, stored, defaults, artistIds],
   );
 
   /** Applies `update` and saves the resulting filters on the device. */
@@ -41,8 +41,8 @@ export function useBrowseQuery(defaults: BrowseQuery) {
 
   return {
     query,
-    bandsReady: bandIds !== null,
-    setBandIds: savedBandIds.write,
+    artistsReady: artistIds !== null,
+    setArtistIds: savedArtistIds.write,
     setGenreIds: (genreIds: string[]) => setQuery((q) => ({ ...q, genreIds })),
     setCityId: (cityId: string | null) => setQuery((q) => ({ ...q, cityId })),
     setDateRangeId: (dateRangeId: DateRangeId) => setQuery((q) => ({ ...q, dateRangeId })),

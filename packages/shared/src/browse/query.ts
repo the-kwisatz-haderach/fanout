@@ -3,14 +3,14 @@ import * as z from 'zod'
 import { DEFAULT_DATE_RANGE_ID, DateRangeId } from '../date-range.ts'
 import type { IsoDatetime } from '../iso-date.ts'
 
-export const Grouping = z.enum(['band', 'date'])
+export const Grouping = z.enum(['artist', 'date'])
 export type Grouping = z.infer<typeof Grouping>
 
 /** What the visitor asked to see. `browse()` applies every field. */
 export const BrowseQuery = z.object({
-  /** The visitor's bands, in the order they chose them. One column per known band. */
-  bandIds: z.array(z.string()),
-  /** Only show bands in any of these genres. Empty means all genres. */
+  /** The visitor's artists, in the order they chose them. One column per known artist. */
+  artistIds: z.array(z.string()),
+  /** Only show artists in any of these genres. Empty means all genres. */
   genreIds: z.array(z.string()),
   /** The visitor's city; dates there are "near you". `null` is any city. */
   cityId: z.string().nullable(),
@@ -18,7 +18,7 @@ export const BrowseQuery = z.object({
   dateRangeId: DateRangeId,
   /** Hide dates that aren't near you. Ignored when no city is selected. */
   nearMeOnly: z.boolean(),
-  /** Columns by band, or day headings by date. */
+  /** Columns by artist, or day headings by date. */
   grouping: Grouping,
   /** Only show dates at this venue (chosen from the top-bar search). `null` is any venue. */
   venueId: z.string().nullable(),
@@ -26,17 +26,17 @@ export const BrowseQuery = z.object({
 export type BrowseQuery = z.infer<typeof BrowseQuery>
 
 export const DEFAULT_BROWSE_QUERY: BrowseQuery = {
-  bandIds: [],
+  artistIds: [],
   genreIds: [],
   cityId: null,
   dateRangeId: DEFAULT_DATE_RANGE_ID,
   nearMeOnly: false,
-  grouping: 'band',
+  grouping: 'artist',
   venueId: null,
 }
 
 /** Facts about the moment of browsing that aren't the visitor's choice. */
 export interface BrowseContext {
-  /** Shows on days before this one are past. */
+  /** Concerts on days before this one are past. */
   now: IsoDatetime
 }

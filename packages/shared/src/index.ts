@@ -18,7 +18,7 @@ export { findById } from './find-by-id.ts'
 export { plural } from './plural.ts'
 
 export {
-  Artist as Band,
+  Artist,
   City,
   Concert,
   Genre,
@@ -28,9 +28,9 @@ export {
 } from './concert.ts'
 
 export { browse } from './browse/browse.ts'
-export { searchBands } from './browse/band-search.ts'
+export { searchArtists } from './browse/artist-search.ts'
 export {
-  bandShownAnnouncement,
+  artistShownAnnouncement,
   searchAction,
   searchOptions,
   topSearch,
@@ -52,9 +52,9 @@ export {
   savedFiltersOf,
 } from './browse/saved-filters.ts'
 export type {
-  BandGroup,
-  BandGroupedResult,
-  BandSource,
+  ArtistGroup,
+  ArtistGroupedResult,
+  ArtistSource,
   BrowseResult,
   DateEntry,
   DateGroupedResult,
@@ -63,4 +63,4 @@ export type {
   TourSummary,
 } from './browse/result.ts'
 
-export { toggleMarkedShow } from './marked-shows.ts'
+export { toggleMarkedConcert } from './marked-concerts.ts'

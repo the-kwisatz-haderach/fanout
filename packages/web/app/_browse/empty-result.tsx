@@ -1,28 +1,28 @@
-import type { BandSource, EmptyReason } from "@fanout/shared";
+import type { ArtistSource, EmptyReason } from "@fanout/shared";
 
 /**
- * Copy for each reason, worded for whose bands were in question: the visitor's own
- * (`yours`) or, with none chosen yet, any band (`popular`).
+ * Copy for each reason, worded for whose artists were in question: the visitor's own
+ * (`yours`) or, with none chosen yet, any artist (`popular`).
  */
-const MESSAGES: Record<EmptyReason, Record<BandSource, { heading: string; body: string }>> = {
-  "no-bands": {
+const MESSAGES: Record<EmptyReason, Record<ArtistSource, { heading: string; body: string }>> = {
+  "no-artists": {
     yours: {
       heading: "No dates to show",
-      body: "None of your bands have upcoming dates. Add more bands in the filter panel.",
+      body: "None of your artists have upcoming dates. Add more artists in the filter panel.",
     },
     popular: {
       heading: "No dates to show",
-      body: "You haven't chosen any bands, and there are no upcoming dates to suggest any from yet. Add the bands you love in the filter panel.",
+      body: "You haven't chosen any artists, and there are no upcoming dates to suggest any from yet. Add the artists you love in the filter panel.",
     },
   },
   "filters-too-narrow": {
     yours: {
       heading: "Nothing matches",
-      body: "Your filters leave no dates for your bands. Clear them to start over; your bands stay.",
+      body: "Your filters leave no dates for your artists. Clear them to start over; your artists stay.",
     },
     popular: {
       heading: "Nothing matches",
-      body: "Your filters leave no dates to suggest bands from. Clear them to see popular bands again, or add your own bands in the filter panel.",
+      body: "Your filters leave no dates to suggest artists from. Clear them to see popular artists again, or add your own artists in the filter panel.",
     },
   },
 };
@@ -34,7 +34,7 @@ export function EmptyResult({
   onClearFilters,
 }: {
   reason: EmptyReason;
-  source: BandSource;
+  source: ArtistSource;
   onClearFilters: () => void;
 }) {
   const { heading, body } = MESSAGES[reason][source];

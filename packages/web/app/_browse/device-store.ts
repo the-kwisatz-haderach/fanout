@@ -83,8 +83,8 @@ function decode<T>(raw: string | null, parse: (stored: unknown) => T | null): T 
 const isStringArray = (stored: unknown): string[] | null =>
   Array.isArray(stored) && stored.every((item) => typeof item === "string") ? stored : null;
 
-/** The visitor's chosen band ids, in the order they added them. */
-export const savedBandIds = deviceValue<string[]>("fanout:band-ids", [], isStringArray);
+/** The visitor's chosen artist ids, in the order they added them. */
+export const savedArtistIds = deviceValue<string[]>("fanout:artist-ids", [], isStringArray);
 
 /**
  * The visitor's filters as last saved, unchecked: `restoreFilters` checks each field
@@ -92,5 +92,5 @@ export const savedBandIds = deviceValue<string[]>("fanout:band-ids", [], isStrin
  */
 export const savedFilters = deviceValue<unknown>("fanout:filters", null, (stored) => stored);
 
-/** Concert ids of the shows the visitor has marked, in the order they marked them. */
-export const savedMarkedShowIds = deviceValue<string[]>("fanout:marked-show-ids", [], isStringArray);
+/** Concert ids of the concerts the visitor has marked, in the order they marked them. */
+export const savedMarkedConcertIds = deviceValue<string[]>("fanout:marked-concert-ids", [], isStringArray);
