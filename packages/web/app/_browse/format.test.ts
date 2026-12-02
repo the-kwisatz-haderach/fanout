@@ -1,29 +1,46 @@
 import { Concert, Day, Timezone } from "@fanout/shared";
-import { describe, expect, it } from "vitest";
-import { dayHeading, daySpanLabel, fullDay, startTime } from "./format";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { startTime } from "./format";
 
-// Tests run in Pacific/Kiritimati (UTC+14), so these also check that a Day is never
-// shifted into the process's timezone.
-
-describe("Day formatting", () => {
+// Tests run in Pacific/Kiritimati (UTC+14), where a Day's UTC midnight is still the same
+// calendar date. So the Day tests also run in Pacific/Pago_Pago (UTC−11), where it is the
+// day before: there, a formatter that loses its `timeZone: "UTC"` shows the wrong date.
+describe.each(["Pacific/Kiritimati", "Pacific/Pago_Pago"])("Day formatting in %s", (timeZone) => {
+  const pinnedTimeZone = process.env.TZ;
+  let format: Awaited<ReturnType<typeof loadFormat>>;
   const newYearsEve = Day.parse("2026-12-31");
 
+  // format.ts builds its formatters on load, so it is loaded afresh in each timezone.
+  async function loadFormat() {
+    vi.resetModules();
+    return import("./format");
+  }
+
+  beforeAll(async () => {
+    process.env.TZ = timeZone;
+    format = await loadFormat();
+  });
+
+  afterAll(() => {
+    process.env.TZ = pinnedTimeZone;
+  });
+
   it("heads results with the Day's own calendar date", () => {
-    expect(dayHeading(newYearsEve)).toBe("Thu 31 Dec");
+    expect(format.dayHeading(newYearsEve)).toBe("Thu 31 Dec");
   });
 
   it("spells out the Day's own calendar date in full", () => {
-    expect(fullDay(newYearsEve)).toBe("Thursday, 31 December 2026");
+    expect(format.fullDay(newYearsEve)).toBe("Thursday, 31 December 2026");
   });
 
   it("labels a span of Days with their own calendar dates", () => {
-    expect(daySpanLabel({ first: Day.parse("2026-11-28"), last: newYearsEve })).toBe(
+    expect(format.daySpanLabel({ first: Day.parse("2026-11-28"), last: newYearsEve })).toBe(
       "28 Nov – 31 Dec",
     );
   });
 
   it("labels a single-Day span with that Day alone", () => {
-    expect(daySpanLabel({ first: newYearsEve, last: newYearsEve })).toBe("31 Dec");
+    expect(format.daySpanLabel({ first: newYearsEve, last: newYearsEve })).toBe("31 Dec");
   });
 });
 

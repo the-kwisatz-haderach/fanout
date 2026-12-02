@@ -29,7 +29,7 @@ const savedNames = (options?: { formerKey?: string }) =>
   deviceValue<string[]>(KEY, [], isStringArray, options);
 
 let storage: MemoryStorage;
-let window: EventTarget;
+let fakeWindow: EventTarget;
 
 function storageEvent(key: string): Event {
   return Object.assign(new Event("storage"), { key });
@@ -37,9 +37,9 @@ function storageEvent(key: string): Event {
 
 beforeEach(() => {
   storage = new MemoryStorage();
-  window = new EventTarget();
+  fakeWindow = new EventTarget();
   vi.stubGlobal("localStorage", storage);
-  vi.stubGlobal("window", window);
+  vi.stubGlobal("window", fakeWindow);
 });
 
 afterEach(() => {
@@ -140,7 +140,7 @@ describe("subscribe", () => {
     const onChange = vi.fn();
     savedNames().subscribe(onChange);
 
-    window.dispatchEvent(storageEvent(KEY));
+    fakeWindow.dispatchEvent(storageEvent(KEY));
 
     expect(onChange).toHaveBeenCalledOnce();
   });
@@ -149,7 +149,7 @@ describe("subscribe", () => {
     const onChange = vi.fn();
     savedNames().subscribe(onChange);
 
-    window.dispatchEvent(storageEvent("test:other"));
+    fakeWindow.dispatchEvent(storageEvent("test:other"));
 
     expect(onChange).not.toHaveBeenCalled();
   });
@@ -159,13 +159,13 @@ describe("subscribe", () => {
     const unsubscribe = savedNames().subscribe(onChange);
 
     unsubscribe();
-    window.dispatchEvent(storageEvent(KEY));
+    fakeWindow.dispatchEvent(storageEvent(KEY));
 
     expect(onChange).not.toHaveBeenCalled();
   });
 
   it("removes the window listener only when the last subscriber unsubscribes", () => {
-    const removeEventListener = vi.spyOn(window, "removeEventListener");
+    const removeEventListener = vi.spyOn(fakeWindow, "removeEventListener");
     const names = savedNames();
     const unsubscribeFirst = names.subscribe(vi.fn());
     const unsubscribeSecond = names.subscribe(vi.fn());
