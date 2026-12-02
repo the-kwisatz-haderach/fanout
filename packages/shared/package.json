@@ -26,7 +26,6 @@
   "devDependencies": {
     "@fanout/oxlint-config": "workspace:*",
     "@fanout/typescript-config": "workspace:*",
-    "@typescript/native": "catalog:",
     "oxlint": "catalog:",
     "oxlint-tsgolint": "catalog:",
     "typescript": "catalog:",
