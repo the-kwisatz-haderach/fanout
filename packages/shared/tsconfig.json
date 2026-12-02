@@ -6,6 +6,6 @@
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["src", "oxlint.config.ts"],
+  "include": ["src", "vitest.config.ts", "oxlint.config.ts"],
   "exclude": ["node_modules"]
 }
