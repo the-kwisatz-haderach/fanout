@@ -7,3 +7,7 @@
 ## Dependencies
 
 - Declare dependency versions shared by more than one package in the `catalog` in `pnpm-workspace.yaml`, and reference them with `catalog:`.
+
+## Lint
+
+- Spell lint disable comments `eslint-disable`, not `oxlint-disable`. Oxlint honours both, but only `eslint-disable` is checked by `require-description`, which wants a reason after `--`: `// eslint-disable-next-line no-debugger -- why`.

@@ -3,21 +3,25 @@ packages:
 allowBuilds:
   esbuild: true
   sharp: false
-  unrs-resolver: false
   # The root `prepare` script installs the git hooks instead.
   lefthook: false
   # Testcontainers' native deps below; their build scripts aren't needed.
   cpu-features: false
   protobufjs: false
   ssh2: false
+# The eslint-comments plugin only needs eslint for its `no-unused-disable` rule, which
+# oxlint doesn't run, so its eslint peer isn't installed.
+packageExtensions:
+  '@eslint-community/eslint-plugin-eslint-comments':
+    peerDependenciesMeta:
+      eslint:
+        optional: true
 catalog:
   typescript: npm:@typescript/typescript6@^6.0.2
   '@typescript/native': npm:typescript@^7.0.2
-  eslint: '^10.14.0'
   '@types/node': '^26.6.6'
   '@types/react': '^19'
-  '@eslint/js': '^10.0.1'
-  'typescript-eslint': '^8.72.1'
-  'eslint-plugin-n': '^18.5.0'
+  'oxlint': '1.96.0'
+  'oxlint-tsgolint': '7.0.2009'
   'zod': '^4.6.7'
   'vitest': '^5.1.2'

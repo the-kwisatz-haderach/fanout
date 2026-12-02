@@ -1,0 +1,26 @@
+{
+  "name": "@fanout/oxlint-config",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./base": "./base.ts",
+    "./node": "./node.ts"
+  },
+  "scripts": {
+    "lint": "oxlint --type-aware --max-warnings 0",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1"
+  },
+  "peerDependencies": {
+    "oxlint": "catalog:"
+  },
+  "devDependencies": {
+    "@fanout/typescript-config": "workspace:*",
+    "@typescript/native": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
+    "typescript": "catalog:"
+  }
+}

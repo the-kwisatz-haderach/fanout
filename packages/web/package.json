@@ -2,11 +2,12 @@
   "name": "@fanout/web",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint --max-warnings 0",
+    "lint": "oxlint --type-aware --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "echo \"No tests yet\"",
     "test:e2e": "playwright test"
@@ -18,7 +19,7 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
-    "@fanout/eslint-config": "workspace:*",
+    "@fanout/oxlint-config": "workspace:*",
     "@fanout/typescript-config": "workspace:*",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/turbopack": "^4",
@@ -26,8 +27,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@typescript/native": "catalog:",
-    "eslint": "catalog:",
-    "eslint-config-next": "16.4.5",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:",
     "tailwindcss": "^4",
     "typescript": "catalog:"
   },

@@ -2,8 +2,10 @@
   "extends": "@fanout/typescript-config/base.json",
   "compilerOptions": {
     "noEmit": true,
-    "checkJs": true
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true
   },
-  "include": ["*.js"],
+  "include": ["*.ts"],
   "exclude": ["node_modules"]
 }
