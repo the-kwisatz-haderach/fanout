@@ -45,7 +45,6 @@
     "@testcontainers/postgresql": "^12.2.2",
     "@types/node": "catalog:",
     "@types/pg": "^8.23.1",
-    "@typescript/native": "catalog:",
     "drizzle-kit": "1.0.0-rc.5",
     "oxlint": "catalog:",
     "oxlint-tsgolint": "catalog:",
