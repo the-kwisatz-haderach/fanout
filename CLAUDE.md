@@ -35,7 +35,7 @@ Issues live in GitHub Issues on `the-kwisatz-haderach/fanout`, used through the 
 
 ### Triage labels
 
-Default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+Before proposing or applying a label, read `docs/agents/triage-labels.md`: this tracker uses `agent:*` labels, and issues filed after grilling get none.
 
 ### Domain docs
 
