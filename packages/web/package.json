@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "oxlint --type-aware --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "echo \"No tests yet\"",
+    "test": "vitest run",
     "test:e2e": "playwright test"
   },
   "dependencies": {
@@ -29,7 +29,8 @@
     "oxlint": "catalog:",
     "oxlint-tsgolint": "catalog:",
     "tailwindcss": "^4",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   },
   "packageManager": "pnpm@12.16.1"
 }
