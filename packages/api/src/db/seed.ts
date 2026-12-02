@@ -2,7 +2,7 @@
  * Fills the local database with the sample catalog and generated Concerts. Re-runnable:
  * it empties the tables first, after applying any pending migrations.
  */
-import { dayOf, daysAfter } from '@fanout/shared'
+import { dayOf, daysAfter, instantAt } from '@fanout/shared'
 import {
   SAMPLE_ARTIST_SPECS,
   SAMPLE_CITIES,
@@ -23,7 +23,6 @@ import {
   genresTable,
   venuesTable,
 } from './schema.ts'
-import { atWallTime } from './wall-time.ts'
 
 assertLocalDatabase('db:seed')
 
@@ -84,7 +83,7 @@ try {
       return {
         artistId: artist.id,
         addedAt: new Date(now - Math.floor(random() * 30) * DAY_MS),
-        startsAt: atWallTime(daysAfter(today, offset), hour, minute, timezone),
+        startsAt: instantAt(daysAfter(today, offset), hour, minute, timezone),
         venueId: venue.id,
       }
     })

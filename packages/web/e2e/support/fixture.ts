@@ -1,4 +1,12 @@
-import { addDays, type Artist, type ConcertResponse, type Venue } from "@fanout/shared";
+import {
+  addDays,
+  type Artist,
+  type ConcertResponse,
+  dayOf,
+  daysAfter,
+  instantAt,
+  type Venue,
+} from "@fanout/shared";
 import { SAMPLE_ARTIST_SPECS, SAMPLE_VENUES } from "@fanout/shared/sample-catalog";
 
 /*
@@ -29,7 +37,10 @@ const northgateHall = venueNamed("Northgate Hall");
 const kollektiv = venueNamed("Kollektiv");
 const spreePumpwerk = venueNamed("Spree Pumpwerk");
 
-/** Each Concert's Artist, Venue and Day, counted in days from when the stub starts. */
+/**
+ * Each Concert's Artist, Venue and Day, counted in days from today at the Venue when the
+ * stub starts. Every Concert starts at 20:00 local time, as most seeded Concerts do.
+ */
 const CONCERTS = [
   { artist: FIXTURE_ARTISTS.mothParade, venue: northgateHall, daysAhead: 2 },
   { artist: FIXTURE_ARTISTS.mothParade, venue: kollektiv, daysAhead: 9 },
@@ -57,7 +68,12 @@ export function concertResponse(now: Date): ConcertResponse {
       artist,
       venue,
       addedAt: addDays(nowIso, -7),
-      startsAt: addDays(nowIso, daysAhead),
+      startsAt: instantAt(
+        daysAfter(dayOf(nowIso, venue.city.timezone), daysAhead),
+        20,
+        0,
+        venue.city.timezone,
+      ).toISOString(),
     })),
   };
 }
