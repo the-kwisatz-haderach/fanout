@@ -13,5 +13,3 @@ The skills speak in terms of five canonical triage roles. This file maps those r
 When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the corresponding label string from this table. A ticket carries one `agent:` label at a time: swap out the old one when you add another.
 
 Adding `agent:ready` starts the factory's implementer on the ticket when an allowlisted person adds it.
-
-Issues filed at the end of a grilling session get no `agent:` label, even when they're fully specified. The maintainer reviews the issue and adds the label by hand.
