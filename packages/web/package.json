@@ -10,7 +10,8 @@
     "lint": "oxlint --type-aware --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:mutation": "stryker run"
   },
   "dependencies": {
     "@fanout/shared": "workspace:*",
@@ -22,6 +23,8 @@
     "@fanout/oxlint-config": "workspace:*",
     "@fanout/typescript-config": "workspace:*",
     "@playwright/test": "^1.65.1",
+    "@stryker-mutator/core": "catalog:",
+    "@stryker-mutator/vitest-runner": "catalog:",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "catalog:",
     "@types/react": "^19",
