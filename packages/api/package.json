@@ -7,6 +7,7 @@
   "scripts": {
     "lint": "oxlint --type-aware --max-warnings 0",
     "test": "vitest run",
+    "test:mutation": "stryker run",
     "start": "node dist/index.js",
     "dev": "node --env-file-if-exists=.env.local --watch src/index.ts",
     "typecheck": "tsc --noEmit",
@@ -42,6 +43,8 @@
   "devDependencies": {
     "@fanout/oxlint-config": "workspace:*",
     "@fanout/typescript-config": "workspace:*",
+    "@stryker-mutator/core": "catalog:",
+    "@stryker-mutator/vitest-runner": "catalog:",
     "@testcontainers/postgresql": "^12.2.2",
     "@types/node": "catalog:",
     "@types/pg": "^8.23.1",

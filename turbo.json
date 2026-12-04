@@ -4,6 +4,10 @@
     "test": {
       "dependsOn": ["^test"]
     },
+    "test:mutation": {
+      "dependsOn": ["^test:mutation"],
+      "outputs": ["reports/**"]
+    },
     "test:e2e": {
       "passThroughEnv": ["CI", "PLAYWRIGHT_*"],
       "cache": false

@@ -1,4 +1,6 @@
 .turbo
+.stryker-tmp/
+packages/*/reports/
 node_modules
 dist
 .env*

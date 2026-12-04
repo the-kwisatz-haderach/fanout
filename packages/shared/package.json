@@ -18,7 +18,8 @@
   "scripts": {
     "lint": "oxlint --type-aware --max-warnings 0",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:mutation": "stryker run"
   },
   "dependencies": {
     "zod": "catalog:"
@@ -26,6 +27,8 @@
   "devDependencies": {
     "@fanout/oxlint-config": "workspace:*",
     "@fanout/typescript-config": "workspace:*",
+    "@stryker-mutator/core": "catalog:",
+    "@stryker-mutator/vitest-runner": "catalog:",
     "oxlint": "catalog:",
     "oxlint-tsgolint": "catalog:",
     "typescript": "catalog:",

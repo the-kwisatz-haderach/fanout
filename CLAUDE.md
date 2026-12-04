@@ -27,6 +27,8 @@ pnpm typecheck
 pnpm test
 ```
 
+`pnpm test:mutation` runs mutation testing (Stryker) and fails when a package's mutation score drops below its threshold. It's optional locally and enforced in CI; run it when you add or change tests. The api's run needs Docker.
+
 ## Agent skills
 
 ### Issue tracker

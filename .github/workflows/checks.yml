@@ -69,6 +69,39 @@ jobs:
       # The api's tests start Postgres in Docker (Testcontainers); ubuntu runners have Docker.
       - run: pnpm test
 
+  mutation:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Stryker's incremental files, so a run only re-tests mutants a change affects.
+      # Only main saves them; a pull request can read main's caches, and restores the latest.
+      - uses: actions/cache/restore@v6
+        with:
+          path: packages/*/reports/stryker-incremental.json
+          key: stryker-incremental-${{ github.sha }}
+          restore-keys: stryker-incremental-
+      # The api's tests start Postgres in Docker (Testcontainers); ubuntu runners have Docker.
+      - run: pnpm test:mutation
+      - uses: actions/cache/save@v6
+        if: github.event_name == 'push'
+        with:
+          path: packages/*/reports/stryker-incremental.json
+          key: stryker-incremental-${{ github.sha }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: mutation-reports
+          path: packages/*/reports/mutation/
+          retention-days: 7
+
   e2e:
     needs: changes
     if: needs.changes.outputs.code == 'true'
