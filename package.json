@@ -11,6 +11,7 @@
     "lint": "turbo run lint",
     "test": "turbo run test",
     "test:e2e": "turbo run test:e2e",
+    "test:mutation": "turbo run test:mutation",
     "typecheck": "turbo run typecheck"
   },
   "keywords": [],
