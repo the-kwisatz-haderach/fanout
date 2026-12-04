@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "plugins": ["@stryker-mutator/vitest-runner"],
+  "plugins_comment": "Named, not the default glob: the glob only searches the directory core is installed in, which in pnpm's store holds core's own dependencies, not the runner.",
+  "testRunner": "vitest",
+  "vitest": {
+    "configFile": "vitest.config.ts"
+  },
+  "tsconfigFile": "no-tsconfig.json",
+  "tsconfigFile_comment": "Points nowhere on purpose. Stryker reads the real tsconfig through the classic TypeScript compiler API, which TypeScript 7 doesn't expose, so the run would crash. Nothing needs rewriting: the tsconfig extends a package by name, not by a relative path.",
+  "mutate": [
+    "src/**/*.ts",
+    "!src/**/*.test.ts",
+    "!src/test-helpers/**",
+    "!src/index.ts",
+    "!src/db/seed.ts",
+    "!src/db/drop.ts",
+    "!src/db/local-only.ts",
+    "!src/db/schema.ts",
+    "!src/db/relations.ts"
+  ],
+  "timeoutMS": 60000,
+  "timeoutMS_comment": "Each worker's first mutant run also runs the global setup, which starts its Postgres container. With the default 5 s, that run times out, Stryker replaces the worker, and the replacement starts yet another container, in a loop.",
+  "incremental": true,
+  "incrementalFile": "reports/stryker-incremental.json",
+  "reporters": ["clear-text", "html"],
+  "htmlReporter": {
+    "fileName": "reports/mutation/mutation.html"
+  },
+  "thresholds": {
+    "break": 64
+  }
+}
