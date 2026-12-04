@@ -7,7 +7,37 @@ on:
     branches: [main]
 
 jobs:
+  # Sorts the change so the checks below skip when nothing they look at changed.
+  # The list names what may skip, so any file it doesn't know runs every check.
+  # Skip with a job-level `if:`, never `paths-ignore`: a skipped job still reports
+  # and counts as passing for a required check, while an untriggered workflow
+  # leaves it pending and the PR can't merge.
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: filter
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          # A file is code when it matches every pattern: anything outside the skip list.
+          predicate-quantifier: every
+          filters: |
+            code:
+              - '**'
+              - '!**/*.md'
+              - '!docs/**'
+              - '!.claude/**'
+              - '!.vscode/**'
+              - '!.github/workflows/factory.yml'
+
   lint-and-typecheck:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     env:
       # next.config.ts refuses to load without it, and `next typegen` loads it.
@@ -25,6 +55,8 @@ jobs:
       - run: pnpm typecheck
 
   test:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -38,6 +70,8 @@ jobs:
       - run: pnpm test
 
   e2e:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     env:
       # Playwright starts web against its stub api; next.config.ts still needs a value at build.
