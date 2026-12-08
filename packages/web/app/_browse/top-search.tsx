@@ -22,7 +22,7 @@ const GROUPS = [
 
 /**
  * The top-bar search: a combobox listing matching artists, genres and venues, grouped
- * by kind. Choosing an artist adds it (or scrolls to its column if already yours),
+ * by kind. Choosing an artist adds it (or scrolls to its section if already yours),
  * a genre checks that genre filter, a venue filters to that venue's concerts.
  */
 export function TopSearch({
@@ -68,7 +68,7 @@ export function TopSearch({
         setAnnouncement(action.announcement);
         break;
       case "show-artist": {
-        // Commit synchronously so the artist's column exists before scrolling to it.
+        // Commit synchronously so the artist's section exists before scrolling to it.
         flushSync(() => {
           if (action.add) setArtistIds(action.artistIds);
           if (query.grouping !== "artist") setGrouping("artist");
@@ -196,7 +196,7 @@ function listStatus(count: number): string {
   return `${plural(count, "match", "matches")}. Use the arrow keys to choose, Enter to select.`;
 }
 
-/** Scrolls to an artist's column and moves focus to its heading. False if it isn't shown. */
+/** Scrolls to an artist's section and moves focus to its heading. False if it isn't shown. */
 function scrollToArtist(artistId: string): boolean {
   const heading = document.getElementById(`artist-${artistId}`);
   if (!heading) return false;

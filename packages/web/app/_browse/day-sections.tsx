@@ -1,12 +1,12 @@
 import type { DayGroup } from "@fanout/shared";
-import { ColumnGrid, topRuleClass } from "./column-grid";
 import { ConcertRow } from "./concert-row";
 import { dayHeading, fullDay } from "./format";
+import { SectionStack, topRuleClass } from "./section-stack";
 
-/** The by-date result: one column per day, in the order the browse module gives. */
-export function DayColumns({ days }: { days: readonly DayGroup[] }) {
+/** The by-date result: one section per day, in the order the browse module gives. */
+export function DaySections({ days }: { days: readonly DayGroup[] }) {
   return (
-    <ColumnGrid>
+    <SectionStack>
       {days.map((group, index) => {
         const headingId = `day-${group.day}`;
         return (
@@ -31,6 +31,6 @@ export function DayColumns({ days }: { days: readonly DayGroup[] }) {
           </section>
         );
       })}
-    </ColumnGrid>
+    </SectionStack>
   );
 }
