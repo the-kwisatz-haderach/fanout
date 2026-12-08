@@ -1,6 +1,9 @@
 "use client";
 
 import { useMemo, useRef } from "react";
+import { useSearchParams } from "next/navigation";
+import { PrototypeResults, VARIANTS } from "./prototype-stacked-variants";
+import { PrototypeSwitcher } from "./prototype-switcher";
 import {
   browse,
   filterSummary,
@@ -13,10 +16,8 @@ import {
   type IsoDatetime,
   type Venue,
 } from "@fanout/shared";
-import { ArtistColumns } from "./artist-columns";
 import { BrowseLayout } from "./browse-layout";
 import { DateRangeBar } from "./date-range-bar";
-import { DayColumns } from "./day-columns";
 import { EmptyResult } from "./empty-result";
 import { GroupingControl } from "./grouping-control";
 import { GenreFilter } from "./panel/genre-filter";
@@ -118,10 +119,14 @@ export function BrowseClient({
   );
 }
 
+// PROTOTYPE: variants of the stacked list, switched by `?variant=` (see prototype-stacked-variants.tsx).
 function Results({ result, cityName }: { result: BrowseResult; cityName: string | null }) {
-  return result.grouping === "date" ? (
-    <DayColumns days={result.days} />
-  ) : (
-    <ArtistColumns artists={result.artists} cityName={cityName} />
+  const raw = useSearchParams().get("variant");
+  const variant = VARIANTS.find((v) => v.key === raw)?.key ?? "A";
+  return (
+    <>
+      <PrototypeResults variant={variant} result={result} cityName={cityName} />
+      <PrototypeSwitcher variants={VARIANTS} current={variant} />
+    </>
   );
 }
