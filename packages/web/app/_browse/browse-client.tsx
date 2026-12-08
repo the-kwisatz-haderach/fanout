@@ -13,10 +13,10 @@ import {
   type IsoDatetime,
   type Venue,
 } from "@fanout/shared";
-import { ArtistColumns } from "./artist-columns";
+import { ArtistSections } from "./artist-sections";
 import { BrowseLayout } from "./browse-layout";
 import { DateRangeBar } from "./date-range-bar";
-import { DayColumns } from "./day-columns";
+import { DaySections } from "./day-sections";
 import { EmptyResult } from "./empty-result";
 import { GroupingControl } from "./grouping-control";
 import { GenreFilter } from "./panel/genre-filter";
@@ -120,8 +120,8 @@ export function BrowseClient({
 
 function Results({ result, cityName }: { result: BrowseResult; cityName: string | null }) {
   return result.grouping === "date" ? (
-    <DayColumns days={result.days} />
+    <DaySections days={result.days} />
   ) : (
-    <ArtistColumns artists={result.artists} cityName={cityName} />
+    <ArtistSections artists={result.artists} cityName={cityName} />
   );
 }

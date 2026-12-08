@@ -64,3 +64,104 @@ test("starts with no City, and offers every City from the api", async ({ page })
   const nearMe = page.getByRole("checkbox", { name: /Only concerts near me/, includeHidden: true });
   await expect(nearMe).not.toBeChecked();
 });
+
+const dayHeadings = (page: Page) =>
+  page.getByRole("heading", { level: 2, name: /^[A-Z][a-z]{2} \d{1,2} [A-Z][a-z]{2}$/ });
+
+async function showByDate(page: Page) {
+  await page.getByText("By date", { exact: true }).click();
+  await expect(page.getByRole("radio", { name: "By date" })).toBeChecked();
+}
+
+/** Each result section's on-screen box, in page order, found by its heading's name. */
+async function sectionBoxes(page: Page, names: readonly string[]) {
+  const boxes = [];
+  for (const name of names) {
+    const box = await page.getByRole("region", { name, exact: true }).boundingBox();
+    if (!box) throw new Error(`No section named ${name} on screen`);
+    boxes.push(box);
+  }
+  return boxes;
+}
+
+/** Taken top to bottom, each section starts below the one before it ends, at the same left edge. */
+function expectStacked(unordered: readonly { x: number; y: number; height: number }[]) {
+  const boxes = unordered.toSorted((a, b) => a.y - b.y);
+  expect(boxes.length).toBeGreaterThan(1);
+  for (const [index, box] of boxes.entries()) {
+    const previous = boxes[index - 1];
+    if (!previous) continue;
+    expect(box.y).toBeGreaterThanOrEqual(previous.y + previous.height);
+    expect(box.x).toBeCloseTo(boxes[0]?.x ?? Number.NaN, 0);
+  }
+}
+
+test("stacks Artist sections one under another, sharing a left edge", async ({ page }) => {
+  await openBrowsePage(page);
+
+  expectStacked(await sectionBoxes(page, [mothParade.name, saltglass.name, inesVarga.name]));
+});
+
+test("stacks Day sections one under another, sharing a left edge", async ({ page }) => {
+  await openBrowsePage(page);
+  await showByDate(page);
+
+  await expect(dayHeadings(page)).toHaveCount(FIXTURE_DAY_COUNT);
+  expectStacked(await sectionBoxes(page, await dayHeadings(page).allTextContents()));
+});
+
+test("on a wide screen the result list is capped at about 72rem and aligned left", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 2400, height: 1200 });
+  await openBrowsePage(page);
+
+  const heading = await popularArtistsHeading(page).boundingBox();
+  for (const box of await sectionBoxes(page, [mothParade.name, saltglass.name, inesVarga.name])) {
+    expect(box.width).toBeLessThanOrEqual(72 * 16);
+    expect(box.width).toBeGreaterThan(60 * 16);
+    expect(box.x).toBeCloseTo(heading?.x ?? Number.NaN, 0);
+  }
+});
+
+const summaryLine = (page: Page, artistName: string) =>
+  page
+    .getByRole("region", { name: artistName, exact: true })
+    .getByText(/^\d+ concerts? · \d+ cit(y|ies) · /);
+
+test("an Artist's summary line sits on the heading's line when there's room", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openBrowsePage(page);
+
+  const heading = await artistHeading(page, mothParade.name).boundingBox();
+  const summary = await summaryLine(page, mothParade.name).boundingBox();
+  if (!heading || !summary) throw new Error("Heading or summary line not on screen");
+  expect(summary.y).toBeLessThan(heading.y + heading.height);
+  expect(summary.y + summary.height).toBeGreaterThan(heading.y);
+  expect(summary.x).toBeGreaterThan(heading.x + heading.width);
+});
+
+test("an Artist's summary line drops below the heading when there isn't room", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await openBrowsePage(page);
+
+  const heading = await artistHeading(page, mothParade.name).boundingBox();
+  const summary = await summaryLine(page, mothParade.name).boundingBox();
+  if (!heading || !summary) throw new Error("Heading or summary line not on screen");
+  expect(summary.y).toBeGreaterThanOrEqual(heading.y + heading.height);
+});
+
+test("an Artist with no Concerts near the chosen City says so", async ({ page }) => {
+  await openBrowsePage(page);
+
+  await page.getByRole("combobox", { name: "Your city" }).selectOption({ label: "Stockholm" });
+
+  await expect(
+    page.getByRole("region", { name: inesVarga.name, exact: true }).getByText("No concerts near Stockholm"),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("region", { name: mothParade.name, exact: true }).getByText(/^No concerts near/),
+  ).toBeHidden();
+});
