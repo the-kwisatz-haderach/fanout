@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { concertCountOf, FIXTURE_ARTISTS, FIXTURE_DAY_COUNT } from "./support/fixture.ts";
 
 const { mothParade, saltglass, inesVarga } = FIXTURE_ARTISTS;
@@ -164,4 +164,115 @@ test("an Artist with no Concerts near the chosen City says so", async ({ page })
   await expect(
     page.getByRole("region", { name: mothParade.name, exact: true }).getByText(/^No concerts near/),
   ).toBeHidden();
+});
+
+/** The first Concert row in an Artist's section, and its slots found by their text. */
+function firstRowOf(page: Page, artistName: string, cityName: string, venueName: string) {
+  const row = page
+    .getByRole("region", { name: artistName, exact: true })
+    .getByRole("listitem")
+    .first();
+  return {
+    row,
+    lead: row.getByText(/^[A-Z][a-z]{2} \d{1,2} [A-Z][a-z]{2}$/),
+    city: row.getByText(cityName, { exact: true }),
+    venue: row.getByText(venueName, { exact: true }),
+    startTime: row.getByText("20:00", { exact: true }),
+  };
+}
+
+/** Moth Parade's first Concert is at Northgate Hall, Stockholm; Saltglass's at Kollektiv, Gothenburg. */
+const mothParadeFirstRow = (page: Page) =>
+  firstRowOf(page, mothParade.name, "Stockholm", "Northgate Hall");
+const saltglassFirstRow = (page: Page) =>
+  firstRowOf(page, saltglass.name, "Gothenburg", "Kollektiv");
+
+async function boxOf(locator: Locator) {
+  const box = await locator.boundingBox();
+  if (!box) throw new Error(`${locator.toString()} is not on screen`);
+  return box;
+}
+
+test("with no City chosen, a Concert row still names its Venue", async ({ page }) => {
+  await openBrowsePage(page);
+
+  await expect(page.getByRole("combobox", { name: "Your city" })).toHaveValue("");
+  await expect(mothParadeFirstRow(page).venue).toBeVisible();
+});
+
+test("on a wide screen a Concert's lead, City, Venue and start time share one line", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openBrowsePage(page);
+
+  const { lead, city, venue, startTime } = mothParadeFirstRow(page);
+  const boxes = await Promise.all([lead, city, venue, startTime].map(boxOf));
+  const bandTop = Math.max(...boxes.map((box) => box.y));
+  const bandBottom = Math.min(...boxes.map((box) => box.y + box.height));
+  expect(bandTop).toBeLessThan(bandBottom);
+  const lefts = boxes.map((box) => box.x);
+  expect(lefts).toEqual(lefts.toSorted((a, b) => a - b));
+});
+
+test("on a wide screen the City lines up across sections", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openBrowsePage(page);
+
+  const mothParadeCity = await boxOf(mothParadeFirstRow(page).city);
+  const saltglassCity = await boxOf(saltglassFirstRow(page).city);
+  expect(saltglassCity.y).toBeGreaterThan(mothParadeCity.y);
+  expect(saltglassCity.x).toBeCloseTo(mothParadeCity.x, 0);
+});
+
+test("on a narrow screen a Concert's City, start time and Venue stack one below another", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 412, height: 900 });
+  await openBrowsePage(page);
+
+  const { city, startTime, venue } = mothParadeFirstRow(page);
+  const [cityBox, startTimeBox, venueBox] = await Promise.all([city, startTime, venue].map(boxOf));
+  if (!cityBox || !startTimeBox || !venueBox) throw new Error("A slot is missing");
+  expect(startTimeBox.y).toBeGreaterThanOrEqual(cityBox.y + cityBox.height);
+  expect(venueBox.y).toBeGreaterThanOrEqual(startTimeBox.y + startTimeBox.height);
+});
+
+test("clicking a row's Venue opens that Concert's page", async ({ page }) => {
+  await openBrowsePage(page);
+
+  const { row, venue } = mothParadeFirstRow(page);
+  const href = await row.getByRole("link").getAttribute("href");
+  expect(href).toMatch(/^\/concerts\/[\w-]+$/);
+  await venue.click();
+
+  await expect(page).toHaveURL(new RegExp(`${href ?? "no link"}$`));
+  await expect(page.getByRole("heading", { level: 1, name: "Concert" })).toBeVisible();
+});
+
+test("a row's link spans the whole line, and the Interested toggle comes after it", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openBrowsePage(page);
+
+  const { row, lead, city, venue, startTime } = mothParadeFirstRow(page);
+  const link = row.getByRole("link");
+  await link.focus();
+  await expect(link).toBeFocused();
+
+  // The focus ring outlines the link, so the link's box must hold every slot of the line.
+  const linkBox = await boxOf(link);
+  for (const slot of await Promise.all([lead, city, venue, startTime].map(boxOf))) {
+    expect(slot.x).toBeGreaterThanOrEqual(linkBox.x);
+    expect(slot.y).toBeGreaterThanOrEqual(linkBox.y);
+    expect(slot.x + slot.width).toBeLessThanOrEqual(linkBox.x + linkBox.width);
+    expect(slot.y + slot.height).toBeLessThanOrEqual(linkBox.y + linkBox.height);
+  }
+
+  await page.keyboard.press("Tab");
+  const toggle = row.getByRole("button", { name: new RegExp(`^Interested in ${mothParade.name}`) });
+  await expect(toggle).toBeFocused();
+  const toggleBox = await boxOf(toggle);
+  expect(toggleBox.x).toBeGreaterThanOrEqual(linkBox.x + linkBox.width);
 });
