@@ -19,7 +19,7 @@ export function NearYouLabel() {
   );
 }
 
-/** Column note for an artist with no concerts near the selected city. */
+/** Section note for an artist with no concerts near the selected city. */
 export function NoConcertsNear({ cityName }: { cityName: string }) {
   return (
     <p className="mt-2 font-semibold uppercase tracking-wide text-bone/60">
