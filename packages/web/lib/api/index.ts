@@ -1,71 +1,99 @@
-import { unstable_rethrow } from 'next/navigation'
-import { cache } from 'react'
+import { cacheLife, cacheTag } from 'next/cache'
+import { fetchFromApi } from './fetchFromApi'
+import type {
+  Artist,
+  BrowseQuery,
+  City,
+  Concert,
+  Genre,
+  Venue,
+} from '@fanout/shared'
 import {
-  ArtistResponse,
-  CityResponse,
   ConcertResponse,
+  ArtistResponse,
   GenreResponse,
   VenueResponse,
-  type Artist,
-  type City,
-  type Genre,
-  type Venue,
+  CityResponse,
 } from '@fanout/shared'
 
-const API_BASE_URL = process.env.API_URL
+export const fetchConcerts = async (
+  browseQuery?: Partial<BrowseQuery>,
+): Promise<Concert[]> => {
+  'use cache'
+  cacheLife('minutes')
+  cacheTag('concerts')
 
-interface Schema<T> {
-  safeParse: (data: unknown) => { success: true; data: T } | { success: false; error: unknown }
+  const params = new URLSearchParams()
+  Object.entries(browseQuery ?? {}).forEach(([key, value]) => {
+    if (Array.isArray(value)) {
+      value.forEach((v) => {
+        params.append(key, v)
+      })
+    } else {
+      params.set(key, String(value))
+    }
+  })
+
+  return (
+    await fetchFromApi({
+      path: '/concerts',
+      query: params.size > 0 ? params.toString() : undefined,
+      schema: ConcertResponse,
+      empty: { concerts: [] },
+    })
+  ).concerts
 }
-
-/**
- * GETs `path` and parses the body with `schema`. On any failure it logs and returns
- * `empty`, so one unreachable endpoint leaves part of the page empty instead of
- * taking the page down. Next's own control-flow errors aren't failures: they're rethrown.
- */
-async function fetchFromApi<T>(path: string, schema: Schema<T>, empty: T): Promise<T> {
-  try {
-    if (API_BASE_URL === undefined) {
-      throw new Error('API_URL is not set')
-    }
-    const res = await fetch(API_BASE_URL + path)
-    if (!res.ok) {
-      throw new Error(`GET ${path} answered ${String(res.status)}`)
-    }
-    const parsed = schema.safeParse(await res.json())
-    if (parsed.success) {
-      return parsed.data
-    }
-    console.error(`unexpected response from GET ${path}`, parsed.error)
-  } catch (err) {
-    // Next aborts uncached fetches when a prerender completes; that's not a failure.
-    unstable_rethrow(err)
-    console.error(`failed to fetch ${path}`, err)
-  }
-  return empty
-}
-
-export const fetchConcerts = (): Promise<ConcertResponse> =>
-  fetchFromApi('/concerts', ConcertResponse, { concerts: [] })
 
 // Cached per request: the top bar and the results both need these.
 
-export const fetchArtists = cache(
-  async (): Promise<Artist[]> =>
-    (await fetchFromApi('/artists', ArtistResponse, { artists: [] })).artists,
-)
+export const fetchArtists = async (): Promise<Artist[]> => {
+  'use cache'
+  cacheLife('hours')
+  cacheTag('artists')
+  return (
+    await fetchFromApi({
+      path: '/artists',
+      schema: ArtistResponse,
+      empty: { artists: [] },
+    })
+  ).artists
+}
 
-export const fetchGenres = cache(
-  async (): Promise<Genre[]> =>
-    (await fetchFromApi('/genres', GenreResponse, { genres: [] })).genres,
-)
+export const fetchGenres = async (): Promise<Genre[]> => {
+  'use cache'
+  cacheLife('hours')
+  cacheTag('genres')
+  return (
+    await fetchFromApi({
+      path: '/genres',
+      schema: GenreResponse,
+      empty: { genres: [] },
+    })
+  ).genres
+}
 
-export const fetchVenues = cache(
-  async (): Promise<Venue[]> =>
-    (await fetchFromApi('/venues', VenueResponse, { venues: [] })).venues,
-)
+export const fetchVenues = async (): Promise<Venue[]> => {
+  'use cache'
+  cacheLife('hours')
+  cacheTag('venues')
+  return (
+    await fetchFromApi({
+      path: '/venues',
+      schema: VenueResponse,
+      empty: { venues: [] },
+    })
+  ).venues
+}
 
-export const fetchCities = cache(
-  async (): Promise<City[]> =>
-    (await fetchFromApi('/cities', CityResponse, { cities: [] })).cities,
-)
+export const fetchCities = async (): Promise<City[]> => {
+  'use cache'
+  cacheLife('hours')
+  cacheTag('cities')
+  return (
+    await fetchFromApi({
+      path: '/cities',
+      schema: CityResponse,
+      empty: { cities: [] },
+    })
+  ).cities
+}

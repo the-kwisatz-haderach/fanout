@@ -192,6 +192,14 @@ export default defineConfig({
   },
   overrides: [
     {
+      // web extends this with PascalCase for components and Next's reserved file names.
+      files: ['**/*.ts', '**/*.js', '**/*.mjs', '**/*.cjs'],
+      plugins: ['unicorn'],
+      rules: {
+        'unicorn/filename-case': ['error', { case: 'camelCase' }],
+      },
+    },
+    {
       // typescript-eslint turns these off for TypeScript, where tsc catches the same mistakes.
       files: ['**/*.js', '**/*.mjs', '**/*.cjs'],
       rules: {

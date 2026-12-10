@@ -1,3 +1,6 @@
 {
-  "oxc.typeAware": true
+  "oxc.typeAware": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.oxc": "always"
+  }
 }

@@ -2,14 +2,21 @@ export {
   DATE_RANGES,
   DateRangeId,
   DEFAULT_DATE_RANGE_ID,
-} from './date-range.ts'
-export type { DateRange } from './date-range.ts'
+} from './lib/time/date-range.ts'
+export type { DateRange } from './lib/time/date-range.ts'
 
-export { addDays, compareDatetimes, IsoDatetime } from './iso-date.ts'
-export { Day, dayOf, daysAfter, daySpan, instantAt, Timezone } from './day.ts'
-export type { DaySpan } from './day.ts'
-export { findById } from './find-by-id.ts'
-export { plural } from './plural.ts'
+export { addDays, compareDatetimes, IsoDatetime } from './lib/time/iso-date.ts'
+export {
+  Day,
+  dayOf,
+  daysAfter,
+  daySpan,
+  instantAt,
+  Timezone,
+} from './lib/time/day.ts'
+export type { DaySpan } from './lib/time/day.ts'
+export { findById } from './utils/find-by-id.ts'
+export { plural } from './utils/plural.ts'
 
 export {
   Artist,
@@ -20,39 +27,43 @@ export {
   concertDay,
   venueLabel,
   ConcertResponse,
-} from './concert.ts'
+} from './lib/concert/index.ts'
 
 export {
   ArtistResponse,
   CityResponse,
   GenreResponse,
   VenueResponse,
-} from './catalog.ts'
+} from './lib/catalog/catalog.ts'
 
-export { browse } from './browse/browse.ts'
-export { searchArtists } from './browse/artist-search.ts'
+export { browse } from './lib/browse/browse.ts'
+export { searchArtists } from './lib/browse/artist-search.ts'
 export {
   artistShownAnnouncement,
   searchAction,
   searchOptions,
   topSearch,
-} from './browse/top-search.ts'
+} from './lib/browse/top-search.ts'
 export type {
   SearchAction,
   SearchCatalog,
   SearchOption,
   TopSearchResult,
-} from './browse/top-search.ts'
-export { clearFilters } from './browse/clear-filters.ts'
-export { filterSummary } from './browse/filter-summary.ts'
-export { nearMeApplies } from './browse/near-me.ts'
-export { BrowseQuery, DEFAULT_BROWSE_QUERY, Grouping } from './browse/query.ts'
-export type { BrowseContext } from './browse/query.ts'
+} from './lib/browse/top-search.ts'
+export { clearFilters } from './lib/browse/clear-filters.ts'
+export { filterSummary } from './lib/browse/filter-summary.ts'
+export { nearMeApplies } from './lib/browse/near-me.ts'
+export {
+  BrowseQuery,
+  DEFAULT_BROWSE_QUERY,
+  Grouping,
+} from './lib/browse/query.ts'
+export type { BrowseContext } from './lib/browse/query.ts'
 export {
   BrowseFilters,
   restoreFilters,
   savedFiltersOf,
-} from './browse/saved-filters.ts'
+} from './lib/browse/saved-filters.ts'
 export type {
   ArtistGroup,
   ArtistGroupedResult,
@@ -63,6 +74,6 @@ export type {
   DayGroup,
   EmptyReason,
   ShownConcertsSummary,
-} from './browse/result.ts'
+} from './lib/browse/result.ts'
 
-export { toggleInterestedConcert } from './interested-concerts.ts'
+export { toggleInterestedConcert } from './lib/concert/interested-concerts.ts'

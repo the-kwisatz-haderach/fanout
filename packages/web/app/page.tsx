@@ -1,15 +1,14 @@
 import { Suspense } from 'react'
-import { DEFAULT_BROWSE_QUERY } from '@fanout/shared'
-import { BrowseLayout } from './_browse/browse-layout'
-import { BrowseQueryProvider } from './_browse/browse-query-provider'
-import { BrowseResults } from './_browse/browse-results'
-import { DateRangeBar } from './_browse/date-range-bar'
-import { ResultsPlaceholder } from './_browse/results-placeholder'
-import { TopBar } from './top-bar'
 
-export default function Home() {
+import { BrowseLayout } from './_browse/BrowseLayout'
+import { BrowseResults } from './_browse/BrowseResults'
+import { DateRangeBar } from './_browse/DateRangeBar'
+import { ResultsPlaceholder } from './_browse/ResultsPlaceholder'
+import { TopBar } from '../components/TopBar'
+
+export default async function Home({ searchParams }: PageProps<'/'>) {
   return (
-    <BrowseQueryProvider defaults={DEFAULT_BROWSE_QUERY}>
+    <>
       <TopBar />
       <div className="flex flex-1 flex-col md:flex-row">
         <Suspense
@@ -24,9 +23,9 @@ export default function Home() {
             />
           }
         >
-          <BrowseResults />
+          <BrowseResults searchParams={searchParams} />
         </Suspense>
       </div>
-    </BrowseQueryProvider>
+    </>
   )
 }

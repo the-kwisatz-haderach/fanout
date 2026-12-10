@@ -1,16 +1,17 @@
-import { Timezone, type Concert } from '@fanout/shared'
+import { BrowseQuery, Timezone, type Concert } from '@fanout/shared'
 
 import type { Database } from '../../db/index.ts'
 
 export interface ConcertsRepository {
-  findAll: () => Promise<Concert[]>
+  find: (filters: Partial<BrowseQuery>) => Promise<Concert[]>
 }
 
 export function createConcertsRepository(db: Database): ConcertsRepository {
   return {
-    findAll: async () => {
+    find: async (filters) => {
       const rows = await db.query.concerts.findMany({
         columns: { id: true, addedAt: true, startsAt: true },
+        ...(filters.cityId && { where: { venue: { cityId: filters.cityId } } }),
         with: {
           artist: {
             columns: { id: true, name: true },
@@ -18,7 +19,11 @@ export function createConcertsRepository(db: Database): ConcertsRepository {
           },
           venue: {
             columns: { id: true, name: true },
-            with: { city: { columns: { id: true, name: true, timezone: true } } },
+            with: {
+              city: {
+                columns: { id: true, name: true, timezone: true },
+              },
+            },
           },
         },
         orderBy: { startsAt: 'asc', id: 'asc' },
@@ -29,7 +34,10 @@ export function createConcertsRepository(db: Database): ConcertsRepository {
         startsAt: c.startsAt.toISOString(),
         venue: {
           ...c.venue,
-          city: { ...c.venue.city, timezone: Timezone.parse(c.venue.city.timezone) },
+          city: {
+            ...c.venue.city,
+            timezone: Timezone.parse(c.venue.city.timezone),
+          },
         },
       }))
     },
