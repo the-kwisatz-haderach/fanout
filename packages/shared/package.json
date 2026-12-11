@@ -10,9 +10,9 @@
       "types": "./src/index.ts",
       "default": "./src/index.ts"
     },
-    "./sample-catalog": {
-      "types": "./src/sample-catalog.ts",
-      "default": "./src/sample-catalog.ts"
+    "./sample-data": {
+      "types": "./src/lib/sample-data/index.ts",
+      "default": "./src/lib/sample-data/index.ts"
     }
   },
   "scripts": {

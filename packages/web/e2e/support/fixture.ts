@@ -7,7 +7,7 @@ import {
   instantAt,
   type Venue,
 } from "@fanout/shared";
-import { SAMPLE_ARTIST_SPECS, SAMPLE_VENUES } from "@fanout/shared/sample-catalog";
+import { SAMPLE_ARTIST_SPECS, SAMPLE_VENUES } from "@fanout/shared/sample-data";
 
 /*
  * The Concerts the stub api serves. Built from sample catalog Artists and Venues so the
@@ -50,8 +50,12 @@ const CONCERTS = [
   { artist: FIXTURE_ARTISTS.inesVarga, venue: spreePumpwerk, daysAhead: 20 },
 ] as const;
 
-export function concertCountOf(artist: Artist): number {
-  return CONCERTS.filter((concert) => concert.artist === artist).length;
+/** How many Concerts the Artist has, or has in the named City. */
+export function concertCountOf(artist: Artist, cityName?: string): number {
+  return CONCERTS.filter(
+    (concert) =>
+      concert.artist === artist && (cityName === undefined || concert.venue.city.name === cityName),
+  ).length;
 }
 
 export const FIXTURE_DAY_COUNT = new Set(CONCERTS.map((concert) => concert.daysAhead)).size;

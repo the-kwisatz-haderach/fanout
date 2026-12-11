@@ -98,6 +98,48 @@ describe('GET /concerts', () => {
     ])
   })
 
+  it('returns only Concerts whose Venue is in the City given by cityId', async () => {
+    const inStockholm = await insertConcert(db, {
+      venue: { city: { name: 'Stockholm' } },
+    })
+    await insertConcert(db, {
+      venue: { city: { name: 'Berlin', timezone: 'Europe/Berlin' } },
+    })
+
+    const response = await app.inject({
+      method: 'GET',
+      url: `/concerts?cityId=${inStockholm.venue.city.id}`,
+    })
+
+    expect(response.statusCode).toBe(200)
+    expect(
+      response.json<ConcertResponse>().concerts.map((concert) => concert.id),
+    ).toEqual([inStockholm.id])
+  })
+
+  it('ignores the parts of a browse query it does not filter by', async () => {
+    const concert = await insertConcert(db)
+
+    const response = await app.inject({
+      method: 'GET',
+      url: '/concerts?grouping=date&nearMeOnly=true',
+    })
+
+    expect(response.statusCode).toBe(200)
+    expect(
+      response.json<ConcertResponse>().concerts.map((c) => c.id),
+    ).toEqual([concert.id])
+  })
+
+  it('rejects a cityId that is not a uuid', async () => {
+    const response = await app.inject({
+      method: 'GET',
+      url: '/concerts?cityId=stockholm',
+    })
+
+    expect(response.statusCode).toBe(400)
+  })
+
   it('returns start times as ISO datetime strings that satisfy ConcertResponse', async () => {
     await insertConcert(db, {
       addedAt: new Date('2030-01-15T09:30:00.000Z'),

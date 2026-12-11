@@ -8,13 +8,13 @@ import {
   SAMPLE_CITIES,
   SAMPLE_GENRES,
   SAMPLE_VENUES,
-} from '@fanout/shared/sample-catalog'
+} from '@fanout/shared/sample-data'
 import { sql } from 'drizzle-orm'
 
 import { defined } from '../defined.ts'
 import { env } from '../env.ts'
 import { createDatabase, migrateDatabase } from './index.ts'
-import { assertLocalDatabase } from './local-only.ts'
+import { assertLocalDatabase } from './localOnly.ts'
 import {
   artistGenresTable,
   artistsTable,
@@ -54,7 +54,9 @@ try {
   await db.insert(genresTable).values(genres)
 
   const artists = SAMPLE_ARTIST_SPECS.map((spec) => spec.artist)
-  await db.insert(artistsTable).values(artists.map(({ id, name }) => ({ id, name })))
+  await db
+    .insert(artistsTable)
+    .values(artists.map(({ id, name }) => ({ id, name })))
   const artistGenres = artists.flatMap((artist) =>
     artist.genres.map((genre) => ({ artistId: artist.id, genreId: genre.id })),
   )
@@ -62,9 +64,13 @@ try {
 
   const cities = Object.values(SAMPLE_CITIES)
   await db.insert(citiesTable).values(cities)
-  await db
-    .insert(venuesTable)
-    .values(SAMPLE_VENUES.map(({ id, name, city }) => ({ id, name, cityId: city.id })))
+  await db.insert(venuesTable).values(
+    SAMPLE_VENUES.map(({ id, name, city }) => ({
+      id,
+      name,
+      cityId: city.id,
+    })),
+  )
 
   const now = Date.now()
   const concerts = SAMPLE_ARTIST_SPECS.flatMap(({ artist, concertCount }) => {
