@@ -6,7 +6,7 @@ import { sql } from 'drizzle-orm'
 
 import { env } from '../env.ts'
 import { createDatabase } from './index.ts'
-import { assertLocalDatabase } from './local-only.ts'
+import { assertLocalDatabase } from './localOnly.ts'
 
 assertLocalDatabase('db:drop')
 

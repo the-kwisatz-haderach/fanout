@@ -1,7 +1,7 @@
 import type { Genre, Venue } from '../concert/model.ts'
-import { findById } from '../../utils/find-by-id.ts'
+import { findById } from '../../utils/findById.ts'
 import { plural } from '../../utils/plural.ts'
-import { nearMeApplies } from './near-me.ts'
+import { nearMeApplies } from './nearMe.ts'
 import type { BrowseQuery } from './query.ts'
 
 /**

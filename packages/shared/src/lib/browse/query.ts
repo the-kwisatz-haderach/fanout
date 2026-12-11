@@ -1,7 +1,7 @@
 import * as z from 'zod'
 
-import { DEFAULT_DATE_RANGE_ID, DateRangeId } from '../time/date-range.ts'
-import type { IsoDatetime } from '../time/iso-date.ts'
+import { DEFAULT_DATE_RANGE_ID, DateRangeId } from '../time/dateRange.ts'
+import type { IsoDatetime } from '../time/isoDate.ts'
 
 export const Grouping = z.enum(['artist', 'date'])
 export type Grouping = z.infer<typeof Grouping>

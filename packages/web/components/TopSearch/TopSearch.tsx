@@ -13,7 +13,7 @@ const EMPTY_SEARCH_CATALOG: SearchCatalog = {
   venues: [],
 }
 
-export async function TopSearch({ className }: Props) {
+export function TopSearch({ className }: Props) {
   return (
     <Suspense
       fallback={

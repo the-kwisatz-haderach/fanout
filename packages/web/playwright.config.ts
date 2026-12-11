@@ -23,7 +23,7 @@ export default defineConfig({
   webServer: [
     {
       // web isn't an ES module package; the stub's module syntax is detected instead.
-      command: "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON e2e/support/stub-api.ts",
+      command: "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON e2e/support/stubApi.ts",
       url: `${stubApiUrl}/concerts`,
       env: { PORT: String(STUB_API_PORT) },
       reuseExistingServer: !isCI,

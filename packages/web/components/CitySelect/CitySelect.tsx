@@ -12,7 +12,7 @@ async function LoadedCitySelect({ className }: Props) {
   )
 }
 
-export async function CitySelect({ className }: Props) {
+export function CitySelect({ className }: Props) {
   return (
     <Suspense
       fallback={

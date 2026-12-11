@@ -15,7 +15,7 @@
     "!src/index.ts",
     "!src/db/seed.ts",
     "!src/db/drop.ts",
-    "!src/db/local-only.ts",
+    "!src/db/localOnly.ts",
     "!src/db/schema.ts",
     "!src/db/relations.ts"
   ],

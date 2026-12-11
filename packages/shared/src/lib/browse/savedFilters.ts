@@ -1,6 +1,6 @@
 import * as z from 'zod'
 
-import { DATE_RANGES } from '../time/date-range.ts'
+import { DATE_RANGES } from '../time/dateRange.ts'
 import { BrowseQuery } from './query.ts'
 
 /**

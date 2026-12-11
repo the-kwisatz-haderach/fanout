@@ -1,7 +1,7 @@
 import * as z from 'zod'
 
 import { Timezone } from '../time/day.ts'
-import { IsoDatetime } from '../time/iso-date.ts'
+import { IsoDatetime } from '../time/isoDate.ts'
 
 export const City = z.object({
   id: z.uuid(),

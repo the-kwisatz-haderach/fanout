@@ -111,7 +111,7 @@ export default defineConfig({
           {
             paths: [
               {
-                name: '@fanout/shared/sample-catalog',
+                name: '@fanout/shared/sample-data',
                 message:
                   'Only browser tests use the sample catalog; fetch from the api instead.',
               },

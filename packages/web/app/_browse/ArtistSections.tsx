@@ -1,6 +1,6 @@
 import type { ArtistGroup } from '@fanout/shared'
 import { ArtistSection } from './ArtistSection'
-import { SectionStack } from './section-stack'
+import { SectionStack } from './SectionStack'
 
 /** The by-artist result: one section per artist, in the order the browse module gives. */
 export function ArtistSections({

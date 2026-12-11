@@ -153,17 +153,19 @@ test("an Artist's summary line drops below the heading when there isn't room", a
   expect(summary.y).toBeGreaterThanOrEqual(heading.y + heading.height);
 });
 
-test("an Artist with no Concerts near the chosen City says so", async ({ page }) => {
+test("choosing a City shows only the Concerts in that City", async ({ page }) => {
   await openBrowsePage(page);
 
   await page.getByRole("combobox", { name: "Your city" }).selectOption({ label: "Stockholm" });
 
-  await expect(
-    page.getByRole("region", { name: inesVarga.name, exact: true }).getByText("No concerts near Stockholm"),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("region", { name: mothParade.name, exact: true }).getByText(/^No concerts near/),
-  ).toBeHidden();
+  // The api leaves out Concerts elsewhere, so an Artist with none in the City isn't shown.
+  await expect(artistHeading(page, inesVarga.name)).toBeHidden();
+  for (const artist of [mothParade, saltglass]) {
+    await expect(
+      page.getByRole("region", { name: artist.name, exact: true }).getByRole("listitem"),
+    ).toHaveCount(concertCountOf(artist, "Stockholm"));
+  }
+  await expect(page.getByText(/^No concerts near/)).toBeHidden();
 });
 
 /** The first Concert row in an Artist's section, and its slots found by their text. */

@@ -2,10 +2,10 @@ export {
   DATE_RANGES,
   DateRangeId,
   DEFAULT_DATE_RANGE_ID,
-} from './lib/time/date-range.ts'
-export type { DateRange } from './lib/time/date-range.ts'
+} from './lib/time/dateRange.ts'
+export type { DateRange } from './lib/time/dateRange.ts'
 
-export { addDays, compareDatetimes, IsoDatetime } from './lib/time/iso-date.ts'
+export { addDays, compareDatetimes, IsoDatetime } from './lib/time/isoDate.ts'
 export {
   Day,
   dayOf,
@@ -15,7 +15,7 @@ export {
   Timezone,
 } from './lib/time/day.ts'
 export type { DaySpan } from './lib/time/day.ts'
-export { findById } from './utils/find-by-id.ts'
+export { findById } from './utils/findById.ts'
 export { plural } from './utils/plural.ts'
 
 export {
@@ -27,6 +27,8 @@ export {
   concertDay,
   venueLabel,
   ConcertResponse,
+  ConcertFilters,
+  matchesConcertFilters,
 } from './lib/concert/index.ts'
 
 export {
@@ -37,22 +39,22 @@ export {
 } from './lib/catalog/catalog.ts'
 
 export { browse } from './lib/browse/browse.ts'
-export { searchArtists } from './lib/browse/artist-search.ts'
+export { searchArtists } from './lib/browse/artistSearch.ts'
 export {
   artistShownAnnouncement,
   searchAction,
   searchOptions,
   topSearch,
-} from './lib/browse/top-search.ts'
+} from './lib/browse/topSearch.ts'
 export type {
   SearchAction,
   SearchCatalog,
   SearchOption,
   TopSearchResult,
-} from './lib/browse/top-search.ts'
-export { clearFilters } from './lib/browse/clear-filters.ts'
-export { filterSummary } from './lib/browse/filter-summary.ts'
-export { nearMeApplies } from './lib/browse/near-me.ts'
+} from './lib/browse/topSearch.ts'
+export { clearFilters } from './lib/browse/clearFilters.ts'
+export { filterSummary } from './lib/browse/filterSummary.ts'
+export { nearMeApplies } from './lib/browse/nearMe.ts'
 export {
   BrowseQuery,
   DEFAULT_BROWSE_QUERY,
@@ -63,7 +65,7 @@ export {
   BrowseFilters,
   restoreFilters,
   savedFiltersOf,
-} from './lib/browse/saved-filters.ts'
+} from './lib/browse/savedFilters.ts'
 export type {
   ArtistGroup,
   ArtistGroupedResult,
@@ -76,4 +78,4 @@ export type {
   ShownConcertsSummary,
 } from './lib/browse/result.ts'
 
-export { toggleInterestedConcert } from './lib/concert/interested-concerts.ts'
+export { toggleInterestedConcert } from './lib/concert/interestedConcerts.ts'

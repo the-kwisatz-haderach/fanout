@@ -3,7 +3,7 @@ import { concertDay, type ConcertEntry } from '@fanout/shared'
 import { startTime } from '../../lib/format/format'
 import { InterestedToggle } from './InterestedToggle'
 import { nearLeadClass, NearYouLabel } from './NearYou'
-import { RowLead, type RowLeadKind } from './row-lead'
+import { RowLead, type RowLeadKind } from './RowLead'
 
 /*
  * Below `lg` a row stacks its details beside the lead: City, start time, then Venue. From

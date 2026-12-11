@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from 'react'
 import { toggleInterestedConcert } from '@fanout/shared'
-import { savedInterestedConcertIds } from '../../lib/deviceStore/device-store'
+import { savedInterestedConcertIds } from '../../lib/deviceStore/deviceStore'
 
 /**
  * Whether the visitor is interested in one concert, and a toggle for it. The list is saved

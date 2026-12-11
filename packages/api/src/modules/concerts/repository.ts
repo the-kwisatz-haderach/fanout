@@ -1,9 +1,9 @@
-import { BrowseQuery, Timezone, type Concert } from '@fanout/shared'
+import { Timezone, type Concert, type ConcertFilters } from '@fanout/shared'
 
 import type { Database } from '../../db/index.ts'
 
 export interface ConcertsRepository {
-  find: (filters: Partial<BrowseQuery>) => Promise<Concert[]>
+  find: (filters: ConcertFilters) => Promise<Concert[]>
 }
 
 export function createConcertsRepository(db: Database): ConcertsRepository {

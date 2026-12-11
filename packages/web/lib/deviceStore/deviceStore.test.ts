@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { deviceValue } from "./device-store";
+import { deviceValue } from "./deviceStore";
 
 /** An in-memory stand-in for the browser's `localStorage`. */
 class MemoryStorage implements Pick<Storage, "getItem" | "setItem" | "removeItem"> {

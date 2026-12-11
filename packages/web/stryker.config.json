@@ -8,7 +8,7 @@
     "pool": "forks",
     "related": false
   },
-  "vitest_comment": "forks, not the runner's default threads: vitest.config.ts pins TZ through test.env, and a worker thread ignores a changed TZ, so tests would run in the machine's timezone. related is off so pinned-timezone.test.ts, which imports no mutated module, still runs in the initial test run and fails if the pin is lost.",
+  "vitest_comment": "forks, not the runner's default threads: vitest.config.ts pins TZ through test.env, and a worker thread ignores a changed TZ, so tests would run in the machine's timezone. related is off so pinnedTimezone.test.ts, which imports no mutated module, still runs in the initial test run and fails if the pin is lost.",
   "tsconfigFile": "no-tsconfig.json",
   "tsconfigFile_comment": "Points nowhere on purpose. Stryker reads the real tsconfig through the classic TypeScript compiler API, which TypeScript 7 doesn't expose, so the run would crash. Nothing needs rewriting: the tsconfig extends a package by name, not by a relative path.",
   "mutate": [

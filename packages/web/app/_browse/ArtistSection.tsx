@@ -2,7 +2,7 @@ import type { ArtistGroup } from '@fanout/shared'
 import { ConcertRow } from './ConcertRow'
 import { NoConcertsNear } from './NearYou'
 import { shownConcertsSummaryLine } from '../../lib/format/format'
-import { topRuleClass } from './section-stack'
+import { topRuleClass } from './SectionStack'
 
 /** One artist's shown concerts, headed by their name and a summary of what's shown. */
 export function ArtistSection({

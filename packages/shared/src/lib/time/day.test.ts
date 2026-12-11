@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { Day, dayOf, daysAfter, instantAt, Timezone } from '../../index.ts'
-import { SAMPLE_CITIES } from '../sample-data/sample-catalog.ts'
+import { SAMPLE_CITIES } from '../sample-data/sampleCatalog.ts'
 
 const losAngeles = Timezone.parse('America/Los_Angeles')
 const berlin = Timezone.parse('Europe/Berlin')

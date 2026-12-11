@@ -1,4 +1,4 @@
-import { SectionStack } from "./section-stack";
+import { SectionStack } from "./SectionStack";
 
 const SECTIONS = 6;
 const ROWS = 6;

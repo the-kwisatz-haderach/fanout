@@ -1,5 +1,5 @@
 import type { Artist, Concert } from '../concert/model.ts'
-import { DATE_RANGES } from '../time/date-range.ts'
+import { DATE_RANGES } from '../time/dateRange.ts'
 import { concertDay, todayAtVenue } from '../concert/index.ts'
 import { daysAfter } from '../time/day.ts'
 import type { BrowseContext, BrowseQuery } from './query.ts'

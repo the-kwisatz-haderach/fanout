@@ -1,7 +1,7 @@
 import type { DayGroup } from '@fanout/shared'
 import { ConcertRow } from './ConcertRow'
 import { dayHeading, fullDay } from '../../lib/format/format'
-import { SectionStack, topRuleClass } from './section-stack'
+import { SectionStack, topRuleClass } from './SectionStack'
 
 /** The by-date result: one section per day, in the order the browse module gives. */
 export function DaySections({ days }: { days: readonly DayGroup[] }) {

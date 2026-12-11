@@ -1,5 +1,5 @@
 import { dayOf, type Day } from '../time/day.ts'
-import { compareDatetimes, IsoDatetime } from '../time/iso-date.ts'
+import { compareDatetimes, IsoDatetime } from '../time/isoDate.ts'
 import type { Concert, Venue } from './model.ts'
 
 export function venueLabel(venue: Venue): string {

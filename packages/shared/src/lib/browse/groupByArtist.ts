@@ -4,7 +4,7 @@ import {
   type Artist,
   type Concert,
 } from '../concert/index.ts'
-import { hasNoConcertsNear, isNear } from './near-me.ts'
+import { hasNoConcertsNear, isNear } from './nearMe.ts'
 import type { BrowseQuery } from './query.ts'
 import type {
   ArtistGroup,

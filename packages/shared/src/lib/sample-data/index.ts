@@ -1,1 +1,1 @@
-export * from './sample-catalog.ts'
+export * from './sampleCatalog.ts'

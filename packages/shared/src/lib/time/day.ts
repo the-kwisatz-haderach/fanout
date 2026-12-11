@@ -1,6 +1,6 @@
 import * as z from 'zod'
 
-import type { IsoDatetime } from './iso-date.ts'
+import type { IsoDatetime } from './isoDate.ts'
 
 function isIanaTimezone(value: string): boolean {
   try {

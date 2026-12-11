@@ -6,7 +6,7 @@ import {
   SAMPLE_CITIES,
   SAMPLE_GENRES,
   SAMPLE_VENUES,
-} from './sample-catalog.ts'
+} from './sampleCatalog.ts'
 
 const cities = Object.values(SAMPLE_CITIES)
 const genres = Object.values(SAMPLE_GENRES)

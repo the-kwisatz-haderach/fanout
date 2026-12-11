@@ -14,7 +14,7 @@ import { sql } from 'drizzle-orm'
 import { defined } from '../defined.ts'
 import { env } from '../env.ts'
 import { createDatabase, migrateDatabase } from './index.ts'
-import { assertLocalDatabase } from './local-only.ts'
+import { assertLocalDatabase } from './localOnly.ts'
 import {
   artistGenresTable,
   artistsTable,

@@ -1,5 +1,5 @@
 import type { Artist, Genre, Venue } from '../concert/model.ts'
-import { searchByName } from './artist-search.ts'
+import { searchByName } from './artistSearch.ts'
 import type { BrowseQuery } from './query.ts'
 
 /** Everything the top-bar search looks through. */
