@@ -16,9 +16,9 @@
     "lib/**/*.ts",
     "!**/*.test.ts",
     "!**/*.spec.ts",
-    "!**/use-*.ts"
+    "!**/use*.ts"
   ],
-  "mutate_comment": "Plain .ts only: React components (.tsx) and hooks (use-*.ts) are excluded until web has component testing (a DOM environment, Testing Library, renderHook); without it their mutants are only noise. Add them here once it exists.",
+  "mutate_comment": "Plain .ts only: React components (.tsx) and hooks (useSomething.ts) are excluded until web has component testing (a DOM environment, Testing Library, renderHook); without it their mutants are only noise. Add them here once it exists.",
   "incremental": true,
   "incrementalFile": "reports/stryker-incremental.json",
   "reporters": ["clear-text", "html"],
