@@ -18,7 +18,7 @@ export function InterestedToggle({ concert }: { concert: Concert }) {
       aria-pressed={interested}
       aria-label={`Interested in ${concert.artist.name}, ${fullStart(concert)}`}
       onClick={toggle}
-      className={`mt-2 flex shrink-0 items-center gap-1 border border-bone px-1.5 py-0.5 text-xs font-semibold tracking-widest uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-process ${
+      className={`mb-2 flex shrink-0 sm:mt-2 sm:mb-0 items-center gap-1 border border-bone px-1.5 py-0.5 text-xs font-semibold tracking-widest uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-process ${
         interested ? 'bg-bone text-ink' : 'text-bone/80 hover:text-bone'
       }`}
     >
