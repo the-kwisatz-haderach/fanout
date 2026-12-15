@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useRef } from 'react'
+import { useMemo } from 'react'
 import {
   browse,
   filterSummary,
@@ -51,8 +51,6 @@ export function BrowseClient({
     [concerts, query, now],
   )
 
-  const resultsRef = useRef<HTMLDivElement>(null)
-
   return (
     <BrowseLayout
       summary={filterSummary(query, { genres, venues })}
@@ -91,22 +89,20 @@ export function BrowseClient({
             />
           </StickyBar>
           {result.source === 'popular' && <PopularHeading />}
-          <div ref={resultsRef}>
-            {result.empty ? (
-              <EmptyResult
-                reason={result.empty}
-                source={result.source}
-                onClearFilters={clearParams}
-              />
-            ) : result.grouping === 'date' ? (
-              <DaySections days={result.days} />
-            ) : (
-              <ArtistSections
-                artists={result.artists}
-                cityName={findById(cities, query.cityId)?.name ?? null}
-              />
-            )}
-          </div>
+          {result.empty ? (
+            <EmptyResult
+              reason={result.empty}
+              source={result.source}
+              onClearFilters={clearParams}
+            />
+          ) : result.grouping === 'date' ? (
+            <DaySections days={result.days} />
+          ) : (
+            <ArtistSections
+              artists={result.artists}
+              cityName={findById(cities, query.cityId)?.name ?? null}
+            />
+          )}
         </>
       }
     />

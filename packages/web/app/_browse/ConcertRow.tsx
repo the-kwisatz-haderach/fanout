@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { concertDay, type ConcertEntry } from '@fanout/shared'
+import type { ConcertEntry } from '@fanout/shared'
 import { startTime } from '../../lib/format/format'
 import { InterestedToggle } from './InterestedToggle'
 import { nearLeadClass, NearYouLabel } from './NearYou'
@@ -22,8 +22,7 @@ const nearYouSlot = 'lg:col-start-5 lg:row-start-1'
 
 /**
  * One concert: its Day (or artist, when grouped by date), City, Venue and local start time,
- * linking to the concert, with a toggle for being interested in it. `data-day` lets the
- * sticky bar track which Days are in view.
+ * linking to the concert, with a toggle for being interested in it.
  */
 export function ConcertRow({
   entry,
@@ -35,7 +34,7 @@ export function ConcertRow({
   const { concert } = entry
 
   return (
-    <li data-day={concertDay(concert)} className="flex items-start gap-2">
+    <li className="flex items-start gap-2">
       <Link
         href={`/concerts/${concert.id}`}
         prefetch={false}
