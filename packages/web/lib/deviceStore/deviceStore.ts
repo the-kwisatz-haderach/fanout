@@ -123,3 +123,10 @@ export const savedInterestedConcertIds = deviceValue<string[]>(
   isStringArray,
   { formerKey: "fanout:marked-concert-ids" },
 );
+
+/** Whether the visitor has collapsed the side filter panel. Expanded at first. */
+export const savedFilterPanelCollapsed = deviceValue<boolean>(
+  "fanout:filter-panel-collapsed",
+  false,
+  (stored) => (typeof stored === "boolean" ? stored : null),
+);

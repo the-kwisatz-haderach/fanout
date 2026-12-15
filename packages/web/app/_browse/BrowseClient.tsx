@@ -2,6 +2,7 @@
 
 import { useMemo, useRef } from 'react'
 import {
+  activeFilterCount,
   browse,
   filterSummary,
   findById,
@@ -58,6 +59,7 @@ export function BrowseClient({
   return (
     <BrowseLayout
       summary={filterSummary(query, { genres, venues })}
+      activeFilterCount={activeFilterCount(query)}
       panel={
         <>
           <YourArtists

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { deviceValue } from "./deviceStore";
+import { deviceValue, savedFilterPanelCollapsed } from "./deviceStore";
 
 /** An in-memory stand-in for the browser's `localStorage`. */
 class MemoryStorage implements Pick<Storage, "getItem" | "setItem" | "removeItem"> {
@@ -175,5 +175,28 @@ describe("subscribe", () => {
 
     unsubscribeSecond();
     expect(removeEventListener).toHaveBeenCalledExactlyOnceWith("storage", expect.any(Function));
+  });
+});
+
+describe("savedFilterPanelCollapsed", () => {
+  it("starts expanded for a first-time visitor", () => {
+    expect(savedFilterPanelCollapsed.read()).toBe(false);
+  });
+
+  it("remembers that the visitor collapsed the panel", () => {
+    savedFilterPanelCollapsed.write(true);
+    expect(savedFilterPanelCollapsed.read()).toBe(true);
+    savedFilterPanelCollapsed.write(false);
+    expect(savedFilterPanelCollapsed.read()).toBe(false);
+  });
+
+  it("reads a collapse saved on an earlier visit", () => {
+    storage.setItem("fanout:filter-panel-collapsed", JSON.stringify(true));
+    expect(savedFilterPanelCollapsed.read()).toBe(true);
+  });
+
+  it("stays expanded when the stored value isn't a boolean", () => {
+    storage.setItem("fanout:filter-panel-collapsed", JSON.stringify("yes"));
+    expect(savedFilterPanelCollapsed.read()).toBe(false);
   });
 });

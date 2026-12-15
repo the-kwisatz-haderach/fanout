@@ -53,7 +53,7 @@ export type {
   TopSearchResult,
 } from './lib/browse/topSearch.ts'
 export { clearFilters } from './lib/browse/clearFilters.ts'
-export { filterSummary } from './lib/browse/filterSummary.ts'
+export { activeFilterCount, filterSummary } from './lib/browse/filterSummary.ts'
 export { nearMeApplies } from './lib/browse/nearMe.ts'
 export {
   BrowseQuery,
