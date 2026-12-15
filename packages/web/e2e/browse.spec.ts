@@ -240,6 +240,30 @@ test("on a narrow screen a Concert's City, start time and Venue stack one below 
   expect(venueBox.y).toBeGreaterThanOrEqual(startTimeBox.y + startTimeBox.height);
 });
 
+test("on a small screen a Concert's lead, details and Interested toggle each take their own row", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await openBrowsePage(page);
+
+  const { row, lead, city, startTime, venue } = mothParadeFirstRow(page);
+  const toggle = row.getByRole("button", { name: new RegExp(`^Interested in ${mothParade.name}`) });
+  const [leadBox, cityBox, startTimeBox, venueBox, toggleBox] = await Promise.all(
+    [lead, city, startTime, venue, toggle].map(boxOf),
+  );
+  if (!leadBox || !cityBox || !startTimeBox || !venueBox || !toggleBox) {
+    throw new Error("A slot is missing");
+  }
+  expect(cityBox.y).toBeGreaterThanOrEqual(leadBox.y + leadBox.height);
+  expect(cityBox.x).toBeCloseTo(leadBox.x, 0);
+  expect(startTimeBox.y).toBeGreaterThanOrEqual(cityBox.y + cityBox.height);
+  expect(venueBox.y).toBeGreaterThanOrEqual(startTimeBox.y + startTimeBox.height);
+  // The details have the row's width, so Venue fits on one line beside nothing.
+  expect(venueBox.height).toBeLessThan(2 * startTimeBox.height);
+  expect(toggleBox.y).toBeGreaterThanOrEqual(venueBox.y + venueBox.height);
+  expect(toggleBox.x).toBeCloseTo(leadBox.x, 0);
+});
+
 test("clicking a row's Venue opens that Concert's page", async ({ page }) => {
   await openBrowsePage(page);
 
