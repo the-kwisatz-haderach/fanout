@@ -6,7 +6,7 @@ import {
   fetchGenres,
   fetchVenues,
 } from '@/lib/api'
-import { BrowseQuery, ConcertFilters } from '@fanout/shared'
+import { ConcertFilters, parseBrowseQueryParams } from '@fanout/shared'
 import type { SearchParams } from 'next/dist/server/request/search-params'
 import { connection } from 'next/server'
 
@@ -15,14 +15,9 @@ interface Props {
 }
 
 export async function BrowseResults({ searchParams }: Props) {
-  const search = await searchParams
-  const parsedBrowseQuery =
-    await BrowseQuery.exactPartial().safeParseAsync(search)
-  if (!parsedBrowseQuery.success) {
-    console.error(parsedBrowseQuery.error)
-  }
+  const browseQuery = parseBrowseQueryParams((await searchParams) ?? {})
   const [concerts, artists, genres, venues, cities] = await Promise.all([
-    fetchConcerts(ConcertFilters.parse(parsedBrowseQuery.data ?? {})),
+    fetchConcerts(ConcertFilters.parse(browseQuery)),
     fetchArtists(),
     fetchGenres(),
     fetchVenues(),

@@ -49,6 +49,33 @@ export const BrowseQueryParams = z.object({
   venueId: BrowseQuery.shape.venueId.catch(DEFAULT_BROWSE_QUERY.venueId),
 })
 
+/** URL search params as Next gives them: a param that appears once is a string, one that repeats a list. */
+export type BrowseSearchParams = Partial<
+  Record<string, string | readonly string[] | undefined>
+>
+
+const LIST_FIELDS = new Set<keyof BrowseQuery>(['artistIds', 'genreIds'])
+
+/**
+ * The BrowseQuery a URL asks for, read the same way on the server and in the browser.
+ * Each field falls back to its default on its own, so one bad param keeps the rest.
+ */
+export function parseBrowseQueryParams(
+  params: BrowseSearchParams,
+): BrowseQuery {
+  const fields = Object.fromEntries(
+    Object.keys(BrowseQueryParams.shape).map((key) => {
+      const value = params[key]
+      const values = value === undefined ? [] : [value].flat()
+      return [
+        key,
+        LIST_FIELDS.has(key as keyof BrowseQuery) ? values : values[0],
+      ]
+    }),
+  )
+  return BrowseQueryParams.parse(fields)
+}
+
 export interface BrowseContext {
   now: IsoDatetime
 }
