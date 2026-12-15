@@ -1,3 +1,4 @@
+import type { NavigateOptions } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { useRouter, usePathname } from 'next/navigation'
 import { useCallback, useMemo } from 'react'
 
@@ -23,22 +24,25 @@ export const useUpdateQueryParam = () => {
   const pathname = usePathname()
 
   const setParam = useCallback(
-    (key: string, value: QueryParamValue) => {
-      router.replace(pathname + '?' + createQueryString(key, value))
+    (key: string, value: QueryParamValue, options?: NavigateOptions) => {
+      router.replace(pathname + '?' + createQueryString(key, value), options)
     },
     [router, pathname],
   )
 
   const deleteParam = useCallback(
-    (key: string) => {
-      router.replace(pathname + '?' + createQueryString(key, null))
+    (key: string, options?: NavigateOptions) => {
+      router.replace(pathname + '?' + createQueryString(key, null), options)
     },
     [router, pathname],
   )
 
-  const clearParams = useCallback(() => {
-    router.replace(pathname)
-  }, [router, pathname])
+  const clearParams = useCallback(
+    (options?: NavigateOptions) => {
+      router.replace(pathname, options)
+    },
+    [router, pathname],
+  )
 
   return useMemo(
     () => ({ setParam, clearParams, deleteParam }),

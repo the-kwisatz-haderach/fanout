@@ -2,7 +2,7 @@ import { Suspense } from 'react'
 
 import { BrowseLayout } from './_browse/BrowseLayout'
 import { BrowseResults } from './_browse/BrowseResults'
-import { DateRangeBar } from './_browse/DateRangeBar'
+import { StickyBar } from './_browse/StickyBar'
 import { ResultsPlaceholder } from './_browse/ResultsPlaceholder'
 import { TopBar } from '../components/TopBar'
 
@@ -16,7 +16,7 @@ export default function Home({ searchParams }: PageProps<'/'>) {
             <BrowseLayout
               results={
                 <>
-                  <DateRangeBar span={undefined} />
+                  <StickyBar />
                   <ResultsPlaceholder />
                 </>
               }
