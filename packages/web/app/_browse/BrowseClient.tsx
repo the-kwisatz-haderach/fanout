@@ -14,7 +14,7 @@ import {
 } from '@fanout/shared'
 import { ArtistSections } from './ArtistSections'
 import { BrowseLayout } from './BrowseLayout'
-import { DateRangeBar } from './DateRangeBar'
+import { StickyBar } from './StickyBar'
 import { DaySections } from './DaySections'
 import { EmptyResult } from './EmptyResult'
 import { GroupingControl } from './GroupingControl'
@@ -23,7 +23,6 @@ import { NearMeToggle } from './panel/NearMeToggle'
 import { VenueFilter } from './panel/VenueFilter'
 import { YourArtists } from './panel/YourArtists'
 import { PopularHeading } from './PopularHeading'
-import { useDaysInView } from './useDaysInView'
 import { useBrowseQueryParams } from '@/hooks/useBrowseQueryParams'
 import { useUpdateQueryParam } from '@/hooks/useUpdateQueryParam'
 
@@ -53,7 +52,6 @@ export function BrowseClient({
   )
 
   const resultsRef = useRef<HTMLDivElement>(null)
-  const inView = useDaysInView(resultsRef, result)
 
   return (
     <BrowseLayout
@@ -86,12 +84,12 @@ export function BrowseClient({
       }
       results={
         <>
-          <DateRangeBar span={result.span && (inView ?? result.span)}>
+          <StickyBar>
             <GroupingControl
               value={query.grouping}
               onChange={(grouping) => setParam('grouping', grouping)}
             />
-          </DateRangeBar>
+          </StickyBar>
           {result.source === 'popular' && <PopularHeading />}
           <div ref={resultsRef}>
             {result.empty ? (
