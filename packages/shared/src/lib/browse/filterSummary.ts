@@ -31,3 +31,15 @@ export function filterSummary(
   if (nearMeApplies(query)) parts.push('Near me')
   return parts
 }
+
+/**
+ * How many of the filter panel's filters narrow what is shown: chosen genres (as one),
+ * the chosen venue, and "near me" when it applies. Your Artists are not a filter.
+ */
+export function activeFilterCount(query: BrowseQuery): number {
+  return [
+    query.genreIds.length > 0,
+    query.venueId !== null,
+    nearMeApplies(query),
+  ].filter(Boolean).length
+}

@@ -278,3 +278,39 @@ test("a row's link spans the whole line, and the Interested toggle comes after i
   const toggleBox = await boxOf(toggle);
   expect(toggleBox.x).toBeGreaterThanOrEqual(linkBox.x + linkBox.width);
 });
+
+test("on a wide screen the filter panel collapses to a rail, and expands with its filters as they were", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openBrowsePage(page);
+
+  const panel = page.getByRole("complementary", { name: "Filters" });
+  const toggle = panel.getByRole("button", { name: /^Filters/ });
+  const nearMe = panel.getByRole("checkbox", { name: /Only concerts near me/ });
+  const results = page.getByRole("main");
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await page.getByRole("combobox", { name: "Your city" }).selectOption({ label: "Stockholm" });
+  // The filters live in the URL, so a checkbox changes once the page has navigated.
+  await nearMe.click();
+  await expect(nearMe).toBeChecked();
+  const expandedWidth = (await boxOf(results)).width;
+
+  await toggle.click();
+
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle).toHaveAccessibleName(/1 filter on/);
+  await expect(nearMe).toBeHidden();
+  await expect.poll(async () => (await boxOf(results)).width).toBeGreaterThan(expandedWidth + 150);
+
+  // The choice is remembered on this device.
+  await page.reload();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+
+  await toggle.click();
+
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(nearMe).toBeVisible();
+  await expect(nearMe).toBeChecked();
+  await expect.poll(async () => (await boxOf(results)).width).toBeCloseTo(expandedWidth, 0);
+});
