@@ -37,6 +37,11 @@ const northgateHall = venueNamed("Northgate Hall");
 const kollektiv = venueNamed("Kollektiv");
 const spreePumpwerk = venueNamed("Spree Pumpwerk");
 
+/** A City the fixture's Concerts are in. */
+export const FIXTURE_CITIES = {
+  stockholm: northgateHall.city,
+};
+
 /**
  * Each Concert's Artist, Venue and Day, counted in days from today at the Venue when the
  * stub starts. Every Concert starts at 20:00 local time, as most seeded Concerts do.

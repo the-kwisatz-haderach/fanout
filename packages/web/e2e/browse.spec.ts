@@ -1,5 +1,10 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { concertCountOf, FIXTURE_ARTISTS, FIXTURE_DAY_COUNT } from "./support/fixture.ts";
+import {
+  concertCountOf,
+  FIXTURE_ARTISTS,
+  FIXTURE_CITIES,
+  FIXTURE_DAY_COUNT,
+} from "./support/fixture.ts";
 
 const { mothParade, saltglass, inesVarga } = FIXTURE_ARTISTS;
 
@@ -166,6 +171,36 @@ test("choosing a City shows only the Concerts in that City", async ({ page }) =>
     ).toHaveCount(concertCountOf(artist, "Stockholm"));
   }
   await expect(page.getByText(/^No concerts near/)).toBeHidden();
+});
+
+const concertRowsOf = (page: Page, artistName: string) =>
+  page.getByRole("region", { name: artistName, exact: true }).getByRole("listitem");
+
+// Next hands the server a param that appears once as a string, not a list.
+test("a City with exactly one Artist shows only that Artist's Concerts in the City", async ({
+  page,
+}) => {
+  const stockholm = FIXTURE_CITIES.stockholm;
+  await page.goto(`/?cityId=${stockholm.id}&artistIds=${mothParade.id}`);
+
+  await expect(artistHeading(page, mothParade.name)).toBeVisible();
+  await expect(concertRowsOf(page, mothParade.name)).toHaveCount(
+    concertCountOf(mothParade, stockholm.name),
+  );
+  await expect(page.getByRole("combobox", { name: "Your city" })).toHaveValue(stockholm.id);
+});
+
+test("a City with exactly one Genre shows only Concerts in the City", async ({ page }) => {
+  const stockholm = FIXTURE_CITIES.stockholm;
+  const [postPunk] = mothParade.genres;
+  if (!postPunk) throw new Error(`${mothParade.name} has no Genre`);
+  await page.goto(`/?cityId=${stockholm.id}&genreIds=${postPunk.id}`);
+
+  await expect(artistHeading(page, mothParade.name)).toBeVisible();
+  await expect(concertRowsOf(page, mothParade.name)).toHaveCount(
+    concertCountOf(mothParade, stockholm.name),
+  );
+  await expect(artistHeading(page, saltglass.name)).toBeHidden();
 });
 
 /** The first Concert row in an Artist's section, and its slots found by their text. */

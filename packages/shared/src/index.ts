@@ -59,8 +59,12 @@ export {
   BrowseQuery,
   DEFAULT_BROWSE_QUERY,
   Grouping,
+  parseBrowseQueryParams,
 } from './lib/browse/query.ts'
-export type { BrowseContext } from './lib/browse/query.ts'
+export type {
+  BrowseContext,
+  BrowseSearchParams,
+} from './lib/browse/query.ts'
 export {
   BrowseFilters,
   restoreFilters,
